@@ -1,16 +1,71 @@
 # ClientClause
 
-**AI-assisted contract drafting and review for freelancers, employees, tenants, and small businesses in India.**
+**Describe a deal in plain English and get a structured contract draft. Paste or upload an existing agreement and get a clause-by-clause review.**
 
-[Open the live prototype](https://clientclause.onrender.com/)
+Built for freelancers, employees, tenants, and small businesses in India.
 
-## Screenshots
+[**Live prototype**](https://clientclause.onrender.com/) · [Report an issue](https://github.com/Garvag884/ClientClause/issues)
 
-Current landing page from the live prototype:
+> ⚠️ **ClientClause is a prototype and a drafting aid, not legal advice.** The templates have not been reviewed by a practising lawyer. Have a qualified lawyer review any important agreement before you sign it.
 
 ![ClientClause landing page](docs/images/clientclause-home.png)
 
-## Architecture
+## Contents
+
+- [Features](#features)
+- [Supported agreement types](#supported-agreement-types)
+- [How it works](#how-it-works)
+- [Privacy](#privacy)
+- [Tech stack](#tech-stack)
+- [Run locally](#run-locally)
+- [Run with Docker](#run-with-docker)
+- [Deploy on Render](#deploy-on-render)
+- [Project layout](#project-layout)
+- [Add an agreement template](#add-an-agreement-template)
+- [Limitations](#limitations)
+- [About the project](#about-the-project)
+
+## Features
+
+### Create a contract
+
+- **Plain-English input.** Describe the deal and AI identifies the agreement type and extracts the names, dates, amounts, and terms you stated. You can also dictate it with voice input (English, Hindi, or auto-detect, with optional translation to English).
+- **Guided intake.** Missing details open a short form. Confirm suggested values, fill in blanks, or clear a value to leave it undecided and marked in the draft.
+- **Template-based drafting.** The contract is assembled from a structured clause library, not written from scratch by the model.
+- **Balanced or party-favouring wording.** Compare the available clause options for each clause, then edit fields and rebuild the draft.
+- **Draft checker.** Flags missing fields, unresolved placeholders, invalid dates or numbers, and selected one-sided wording.
+- **Inline editing.** Change fields or clause wording without regenerating the whole document.
+- **Improve wording.** Get a clearer, more consistent rewrite that preserves the stated terms and lists open questions. The rewrite is shown for review and never silently replaces your draft.
+- **Version history.** Save versions in your browser, compare them clause by clause, restore an earlier one, or delete it.
+- **Final checklist and export.** Confirm key items (parties, dates, payment terms, attachments, signatures) before downloading as **PDF** or **Word (DOCX)**.
+
+### Review an existing agreement
+
+- **Paste text or upload a file.** PDF (up to 30 pages), TXT, PNG, JPG/JPEG, WEBP, or TIFF, up to 12 MB. OCR handles scanned PDFs (up to 20 pages) and images, so check extracted text against the original.
+- **Clause-level findings.** Each finding includes the quoted passage, a plain-language explanation of why it may matter, and a point to clarify.
+- **Missing topics.** A summary of the agreement plus topics it may not cover.
+- **Edit and re-run.** Correct the text and run the review again.
+- **Convert to a structured draft.** Where a supported agreement type is recognised, create a structured draft from the source and see which quoted terms may not have carried over.
+- **Optional rewrite.** Produce a clearer working draft that is designed to preserve the source terms. Review every change before using it.
+
+### State and Union Territory checklist
+
+Pick a state or Union Territory to get links to official legislation sources and a prompt to check stamp duty, registration, witnesses, notarisation, and execution method. This is a checklist only. ClientClause does not calculate fees or decide which requirements apply to your document.
+
+## Supported agreement types
+
+| | | |
+|---|---|---|
+| Consulting services | Employment | Event services |
+| Freelance services | One-time goods sale | Influencer and content creation |
+| IP assignment or licence | Loan | Maintenance and support |
+| Mutual NDA | One-way NDA | Partnership |
+| Rental | SaaS and software services | Subcontractor |
+| Supply of goods | | |
+
+That is 16 templates in total. Templates are starting points: confirm all commercial terms with the other party.
+
+## How it works
 
 ```mermaid
 flowchart LR
@@ -26,82 +81,34 @@ flowchart LR
     UI <-->|Recovery data and draft versions| LS[Browser local storage]
 ```
 
-Contract text and uploaded files are processed by the backend and may be sent to the configured AI provider. Draft versions and browser recovery data are stored locally; there is no server-side draft database in the prototype.
+1. **Describe or upload.** The browser sends your description or file to the FastAPI backend.
+2. **Classify and extract.** The backend asks the configured AI provider to identify the agreement type and pull out the stated facts.
+3. **Assemble.** The backend loads the matching JSON template and builds the draft from its clauses, then runs deterministic validation.
+4. **Review and export.** You edit, check, and export. AI is also used for contract review and optional wording improvement.
 
-ClientClause helps people prepare a clearer first draft from a plain-English description, review an existing agreement, and edit or export the result. It is a prototype and a drafting aid, not legal advice.
+Deterministic checks cannot catch every legal or factual issue, and AI findings and rewrites are suggestions to verify against the source.
 
-## What it can do
+## Privacy
 
-### Create a contract
-
-- Describe the deal in plain English. AI identifies the agreement type and extracts stated names, dates, amounts, and terms.
-- Complete guided fields for missing details. Suggested template values are shown for confirmation; clear a value to leave it undecided and marked in the draft.
-- Assemble a structured draft from the agreement's clause library. The draft checker flags missing fields, unresolved placeholders, validation issues, and selected one-sided wording.
-- Compare available balanced and party-favouring clause options, then edit fields and rebuild the draft.
-- Save versions in the current browser, compare them with the draft, or restore an earlier version.
-- Improve the wording while reviewing the proposed changes and open questions.
-- Download the structured draft as PDF or Word (DOCX).
-
-### Review an existing agreement
-
-- Paste contract text or upload a PDF, TXT, or image. Scanned PDFs and images can be read with OCR; check extracted text against the original.
-- Get clause-level findings with quoted passages, plain-language explanations, and suggested points to clarify.
-- Ask for a clearer working draft that is designed to preserve terms stated in the source. Review every change before using it.
-- Where a supported agreement type can be identified, create a structured draft and check which quoted terms from the source may not have carried over.
-
-### Check local requirements
-
-The draft includes a state and Union Territory checklist with links to official legislation sources. It prompts users to verify stamp duty, registration, and execution requirements; it does not calculate fees or decide which requirements apply.
-
-## Supported agreement types
-
-ClientClause currently includes 16 templates:
-
-- Consulting services
-- Employment
-- Event services
-- Freelance services
-- One-time goods sale
-- Influencer and content creation
-- Intellectual property assignment or licence
-- Loan
-- Maintenance and support
-- Mutual non-disclosure agreement
-- One-way non-disclosure agreement
-- Partnership
-- Rental
-- SaaS and software services
-- Subcontractor
-- Supply of goods
-
-Templates provide structured starting points. Confirm all commercial terms with the other party and have important agreements reviewed by a qualified lawyer.
-
-## How drafting and AI work
-
-- For structured contract creation, AI classifies the request and extracts facts. The agreement wording is assembled from the project's JSON clause templates and is not composed from scratch by the model.
-- AI is also used for contract review and optional wording improvement. Treat findings and rewrites as suggestions; verify them against the original agreement.
-- Deterministic checks flag missing inputs, invalid dates or numbers, unresolved fields, and selected clause risks. These checks cannot identify every legal or factual issue.
-- AI providers are configured on the server. The app can try multiple configured providers in a selected priority order if a provider is unavailable.
-
-## Privacy notes
-
-- No account is required. The app has no configured server-side contract-draft database.
-- Contract text sent for drafting, review, or improvement is sent to the configured AI provider for processing. The provider's own data-handling terms apply.
-- Review text and completed review results are kept in the browser for up to seven days. Saved draft versions are stored in the browser on that device.
-- Avoid entering sensitive personal or business information when using the public demo.
+- No account is required, and the prototype has no server-side draft database.
+- Text and files you submit for drafting, review, or improvement are processed by the backend and sent to the AI provider configured by the site operator. That provider's data-handling terms apply.
+- Saved draft versions, recovery data, and review results stay in your browser's local storage. Review text and completed review results are kept for up to seven days.
+- Avoid entering sensitive personal or business information in the public demo.
 
 ## Tech stack
 
-- **Backend:** Python 3.10+, FastAPI, Uvicorn
-- **Frontend:** HTML, CSS, and JavaScript; no frontend build step
-- **AI providers:** Groq, Google Gemini, NVIDIA NIM, and OpenRouter
-- **Document support:** PDF and DOCX generation, PDF/text extraction, and OCR for images or scanned pages
-- **Templates:** JSON files in `contract_types/`
-- **Deployment:** Docker; the included root `Dockerfile` runs the frontend and API together
+| Area | Technology |
+|---|---|
+| Backend | Python 3.10+, FastAPI, Uvicorn |
+| Frontend | HTML, CSS, and JavaScript (no build step) |
+| AI providers | Groq, Google Gemini, NVIDIA NIM, OpenRouter |
+| Documents | PDF and DOCX generation, PDF/text extraction, OCR |
+| Templates | JSON files in `contract_types/` |
+| Deployment | Docker, Render |
 
 ## Run locally
 
-You need Python 3.10 or newer and a key for at least one supported AI provider.
+**Requirements:** Python 3.10 or newer and an API key for at least one supported AI provider.
 
 ```bash
 git clone https://github.com/Garvag884/ClientClause.git
@@ -111,15 +118,13 @@ source .venv/bin/activate
 pip install -r backend/requirements.txt
 ```
 
-Create `backend/.env` and add the credentials for the provider you want to use. For example:
+Create `backend/.env` with the credentials for the provider you want to use. For example:
 
 ```dotenv
 LLM_PRIORITY=groq,nvidia,gemini,openrouter
 GROQ_API_KEY=your_groq_key
 GROQ_MODEL=your_groq_model_id
 ```
-
-Other supported settings are:
 
 | Provider | Required environment variables |
 |---|---|
@@ -128,27 +133,38 @@ Other supported settings are:
 | NVIDIA NIM | `NVIDIA_API_KEY`, `NVIDIA_MODEL` |
 | OpenRouter | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` |
 
-`LLM_PRIORITY` is a comma-separated provider order. Only providers with their required credentials and model settings are used. Get current model IDs from the provider's dashboard. Keep `backend/.env` private and never commit API keys.
+`LLM_PRIORITY` is a comma-separated provider order. Only providers with all their required variables are used, and the app falls back to the next provider if one is unavailable. Get current model IDs from each provider's dashboard.
 
-Start the app from the backend directory:
+> 🔒 Keep `backend/.env` private and never commit API keys.
+
+Start the app:
 
 ```bash
 cd backend
 uvicorn main:app --reload
 ```
 
-Open <http://127.0.0.1:8000>. The health endpoint is <http://127.0.0.1:8000/api/health>.
+Open <http://127.0.0.1:8000>. Check that the server is healthy at <http://127.0.0.1:8000/api/health>, which should return `{"ok":true}`.
+
+## Run with Docker
+
+The root `Dockerfile` runs the frontend and API together and starts Uvicorn on the `PORT` environment variable.
+
+```bash
+docker build -t clientclause .
+docker run --rm -p 8000:8000 -e PORT=8000 --env-file backend/.env clientclause
+```
 
 ## Deploy on Render
 
-The live prototype is deployed at [clientclause.onrender.com](https://clientclause.onrender.com/). To deploy your own instance:
+The live prototype runs at [clientclause.onrender.com](https://clientclause.onrender.com/). To deploy your own instance:
 
-1. Create a Render **Web Service** from the GitHub repository.
-2. Choose **Docker** as the runtime and use the repository root as the Docker build context. The root `Dockerfile` installs dependencies, copies the backend, frontend, and contract templates, and starts Uvicorn on Render's `PORT`.
-3. Add the required AI provider credentials and model ID as environment variables in Render. Set `LLM_PRIORITY` to the provider order you want.
-4. Deploy and check `https://<your-service>.onrender.com/api/health` for `{"ok":true}`.
+1. Create a Render **Web Service** from this GitHub repository.
+2. Choose **Docker** as the runtime and use the repository root as the build context.
+3. Add your AI provider credentials, model IDs, and `LLM_PRIORITY` as environment variables in Render.
+4. Deploy, then open `https://<your-service>.onrender.com/api/health` and look for `{"ok":true}`.
 
-Keep API keys in Render environment settings or secrets, never in the repository. Availability and response time depend on the selected Render plan and AI provider limits; check their current terms for your deployment.
+Keep API keys in Render's environment settings or secrets, never in the repository. Availability and response time depend on your Render plan and your AI provider's limits.
 
 ## Project layout
 
@@ -164,20 +180,26 @@ frontend/
   edit.js              Draft editing helpers
   recover.js           Local draft recovery helpers
   voice.js             Voice input
+docs/images/           README screenshots
 Dockerfile             Render and local Docker deployment
 ```
 
 ## Add an agreement template
 
-Create a JSON file in `contract_types/` with a unique `id`, party definitions, fields, validation rules, preamble, signature roles, and clauses. Clause variants can include `a`, `balanced`, and `b` options. Use `{{field_name}}` for field values. Restart the backend to load the new template.
+1. Create a JSON file in `contract_types/` with a unique `id`.
+2. Define the parties, fields, validation rules, preamble, signature roles, and clauses.
+3. Give clauses variants where useful: `a`, `balanced`, and `b`.
+4. Reference field values with `{{field_name}}`.
+5. Restart the backend to load the new template.
 
 ## Limitations
 
-- ClientClause is a prototype and does not replace advice from a qualified lawyer.
+- ClientClause does not replace advice from a qualified lawyer.
 - The templates have not been reviewed by a practising lawyer. Laws and formalities vary by agreement and location.
 - AI review, extraction, and rewriting can miss or misread details. Verify results against the original documents and confirm all terms before signing.
+- OCR can misread scanned text. Check it against the original.
 - Provider availability, response quality, and data handling depend on the configured AI service. Free provider tiers may impose rate limits or change their terms.
 
-## Project
+## About the project
 
-Built by Garv Agarwala for the HackIndia **AI for Lawyers Hackathon** (Problem Statement 3: Smart Contract Creation; tracks: AI Contract Drafting and Access to Justice).
+Built by [Garv Agarwala](https://github.com/Garvag884) for the HackIndia **AI for Lawyers Hackathon** (Problem Statement 3: Smart Contract Creation; tracks: AI Contract Drafting and Access to Justice).

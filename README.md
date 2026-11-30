@@ -1,91 +1,83 @@
-# ClientClause: AI contract copilot for Indian freelancers
 # ClientClause
 
-**An AI contract drafting assistant for freelancers, employees and small businesses in India.**
+**AI-assisted contract drafting and review for freelancers, employees, tenants, and small businesses in India.**
 
-Describe an agreement in plain language and ClientClause drafts it, checks that nothing is missing, and lets you adjust the wording of each clause before you print or save it as a PDF.
+[Open the live prototype](https://clientclause.onrender.com/) · [View the source on GitHub](https://github.com/Garvag884/ClientClause)
 
-Built for the HackIndia **AI for Lawyers Hackathon** (Problem Statement 3: Smart Contract Creation, tracks: AI Contract Drafting and Access to Justice).
+ClientClause helps people prepare a clearer first draft from a plain-English description, review an existing agreement, and edit or export the result. It is a prototype and a drafting aid, not legal advice.
 
-> Live demo: _add the public Koyeb link after deployment_
+## What it can do
 
-## The problem
+### Create a contract
 
-Freelancers, new employees and small startups often work with no written contract, or sign one supplied by the other side. Hiring a lawyer for a Rs. 50,000 project isn't practical. General AI chatbots can write contract-sounding text, but they can leave out key clauses, contradict themselves, and sound confident about things they haven't checked.
+- Describe the deal in plain English. AI identifies the agreement type and extracts stated names, dates, amounts, and terms.
+- Complete guided fields for missing details. Suggested template values are shown for confirmation; clear a value to leave it undecided and marked in the draft.
+- Assemble a structured draft from the agreement's clause library. The draft checker flags missing fields, unresolved placeholders, validation issues, and selected one-sided wording.
+- Compare available balanced and party-favouring clause options, then edit fields and rebuild the draft.
+- Save versions in the current browser, compare them with the draft, or restore an earlier version.
+- Improve the wording while reviewing the proposed changes and open questions.
+- Download the structured draft as PDF or Word (DOCX).
 
-## What ClientClause does
+### Review an existing agreement
 
-1. **Understands the request.** The AI identifies which agreement you need and pulls out names, amounts, dates and terms from your description.
-2. **Drafts from a vetted clause library.** The AI never writes the legal wording. Every clause comes from a library of clauses written for this project, with the details filled in.
-3. **Verifies the draft.** A rule-based checker flags missing details, impossible dates, out-of-range numbers, blanks still left in the text, and any default value that was assumed for you.
-4. **Lets you adjust the balance.** Risky clauses have alternative wordings (for example "Favours Freelancer", "Balanced", "Favours Client"), and the checker warns when you pick a one-sided option.
-5. **Produces a document you can use.** Indian-style amounts in figures and words (`Rs. 1,20,000/-` and "One Lakh Twenty Thousand only"), a preamble with parties and addresses, lettered sub-clauses, a signature block with witnesses, and a clean print or PDF layout with a watermark.
+- Paste contract text or upload a PDF, TXT, or image. Scanned PDFs and images can be read with OCR; check extracted text against the original.
+- Get clause-level findings with quoted passages, plain-language explanations, and suggested points to clarify.
+- Ask for a clearer working draft that is designed to preserve terms stated in the source. Review every change before using it.
+- Where a supported agreement type can be identified, create a structured draft and check which quoted terms from the source may not have carried over.
 
-Missing details are highlighted in the contract and in the checklist, and clicking one jumps to the form field that fixes it.
+### Check local requirements
 
-## Supported agreements
+The draft includes a state and Union Territory checklist with links to official legislation sources. It prompts users to verify stamp duty, registration, and execution requirements; it does not calculate fees or decide which requirements apply.
 
-| Agreement | Highlights |
-|---|---|
-| Freelance services | Scope, payment terms, GST and TDS, revisions, IP ownership, termination |
-| Non-disclosure (NDA) and mutual NDA | One-way or mutual confidentiality obligations |
-| Employment | Probation, salary, working hours, leave, benefits, conduct, notice and final settlement |
-| Rent agreement | Rent and yearly increase, security deposit, lock-in and notice, repairs, handover, stamp duty and registration |
-| Loan agreement | Lender, borrower, loan amount, interest and repayment period |
-| Supply agreement | Goods, delivery schedule, quality checks, payment and warranty |
-| Partnership agreement | Contributions, profit shares, responsibilities, decisions and exit terms |
-| Consulting services | Advisory scope, fee, timeline, deliverables and ownership |
-| Event services | Event scope, dates, fee, deliverables and cancellation terms |
-| IP assignment or licence | Covered work, rights granted, territory, duration and fee |
-| Influencer and content creation | Campaign deliverables, publishing, disclosures and reuse rights |
-| SaaS and software services | Subscription access, billing, availability, support and data handling |
-| Maintenance and support | Covered systems, service hours, response targets and exclusions |
-| Subcontractor | Delegated work, fees, confidentiality and deliverable ownership |
-| One-time goods sale | Specific quantity, price, delivery, inspection and warranty |
+## Supported agreement types
 
-## How accuracy is protected
+ClientClause currently includes 16 templates:
 
-- **The AI does not write legal text.** It classifies the request and extracts facts. All wording comes from the clause library.
-- **Nothing is invented.** Details the user didn't state are left blank and flagged, or filled with a clearly labelled standard default.
-- **Deterministic checks.** The verifier is plain Python rules, not another AI guess, so the same input always gives the same report.
-- **Always flagged for review.** The app states that it is a drafting aid and recommends review by a lawyer before signing.
+- Consulting services
+- Employment
+- Event services
+- Freelance services
+- One-time goods sale
+- Influencer and content creation
+- Intellectual property assignment or licence
+- Loan
+- Maintenance and support
+- Mutual non-disclosure agreement
+- One-way non-disclosure agreement
+- Partnership
+- Rental
+- SaaS and software services
+- Subcontractor
+- Supply of goods
 
-## AI provider fallback
+Templates provide structured starting points. Confirm all commercial terms with the other party and have important agreements reviewed by a qualified lawyer.
 
-Free AI tiers are often overloaded, so the app tries providers in a priority order and moves on when one fails:
+## How drafting and AI work
 
-- Retries temporary errors (busy, rate limited), then switches to the next provider
-- Skips providers with bad keys or retired models for a while
-- Treats empty or non-JSON answers as failures
-- Supports Groq, Gemini, NVIDIA (Nemotron) and OpenRouter, in any order, through one environment variable
+- For structured contract creation, AI classifies the request and extracts facts. The agreement wording is assembled from the project's JSON clause templates and is not composed from scratch by the model.
+- AI is also used for contract review and optional wording improvement. Treat findings and rewrites as suggestions; verify them against the original agreement.
+- Deterministic checks flag missing inputs, invalid dates or numbers, unresolved fields, and selected clause risks. These checks cannot identify every legal or factual issue.
+- AI providers are configured on the server. The app can try multiple configured providers in a selected priority order if a provider is unavailable.
+
+## Privacy notes
+
+- No account is required. The app has no configured server-side contract-draft database.
+- Contract text sent for drafting, review, or improvement is sent to the configured AI provider for processing. The provider's own data-handling terms apply.
+- Review text and completed review results are kept in the browser for up to seven days. Saved draft versions are stored in the browser on that device.
+- Avoid entering sensitive personal or business information when using the public demo.
 
 ## Tech stack
 
-- **Backend:** Python, FastAPI
-- **Frontend:** plain HTML, CSS and JavaScript (no build step)
-- **AI:** Groq, Google Gemini, NVIDIA NIM, OpenRouter (any one is enough)
-- **Contract content:** JSON files, one per agreement type
+- **Backend:** Python 3.10+, FastAPI, Uvicorn
+- **Frontend:** HTML, CSS, and JavaScript; no frontend build step
+- **AI providers:** Groq, Google Gemini, NVIDIA NIM, and OpenRouter
+- **Document support:** PDF and DOCX generation, PDF/text extraction, and OCR for images or scanned pages
+- **Templates:** JSON files in `contract_types/`
+- **Deployment:** Docker; the included root `Dockerfile` runs the frontend and API together
 
-## Project structure
+## Run locally
 
-```
-ClientClause/
-  backend/
-    main.py            API, classification, extraction, assembly, verifier
-    llm.py             AI providers and the fallback loop
-    requirements.txt
-  contract_types/      one JSON file per agreement (fields, rules, clauses)
-    freelance.json
-    nda.json
-    employment.json
-  frontend/
-    index.html         the whole web app
-    logo.png           logo and print watermark
-```
-
-## Run it locally
-
-You need Python 3.10 or newer and at least one free API key (for example from Groq or Google AI Studio).
+You need Python 3.10 or newer and a key for at least one supported AI provider.
 
 ```bash
 git clone https://github.com/Garvag884/ClientClause.git
@@ -95,68 +87,74 @@ source .venv/bin/activate
 pip install -r backend/requirements.txt
 ```
 
-Create `backend/.env` (this file is git-ignored, and keys must never be committed):
+Create `backend/.env` and add the credentials for the provider you want to use. For example:
 
-```
-LLM_PRIORITY=groq,nvidia,gemini
-GROQ_API_KEY=your_key
-GROQ_MODEL=a_chat_model_id_from_the_groq_console
-GEMINI_API_KEY=your_key
-NVIDIA_API_KEY=your_key
-NVIDIA_MODEL=a_chat_model_id_from_build.nvidia.com
+```dotenv
+LLM_PRIORITY=groq,nvidia,gemini,openrouter
+GROQ_API_KEY=your_groq_key
+GROQ_MODEL=your_groq_model_id
 ```
 
-Only the providers you list in `LLM_PRIORITY` and have keys for are used. Model names change often, so copy current ids from each provider's console.
+Other supported settings are:
 
-API request bodies are capped at 13 MB by default (`MAX_API_BODY_BYTES`). The rate limiter uses the direct connection address and ignores `X-Forwarded-For` unless the request comes from a trusted proxy. If the app runs behind a reverse proxy, set `TRUSTED_PROXY_CIDRS` to the proxy's exact IP addresses or CIDR ranges, separated by commas. Do not use a range that includes untrusted clients. Without this setting, clients routed through the same proxy may share one rate-limit bucket.
+| Provider | Required environment variables |
+|---|---|
+| Groq | `GROQ_API_KEY`, `GROQ_MODEL` |
+| Google Gemini | `GEMINI_API_KEY` |
+| NVIDIA NIM | `NVIDIA_API_KEY`, `NVIDIA_MODEL` |
+| OpenRouter | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` |
+
+`LLM_PRIORITY` is a comma-separated provider order. Only providers with their required credentials and model settings are used. Get current model IDs from the provider's dashboard. Keep `backend/.env` private and never commit API keys.
+
+Start the app from the backend directory:
 
 ```bash
 cd backend
 uvicorn main:app --reload
 ```
 
-Open http://127.0.0.1:8000 and try this (made-up details):
+Open <http://127.0.0.1:8000>. The health endpoint is <http://127.0.0.1:8000/api/health>.
 
-> I'm Riya Sharma, a freelance web developer. I'm building an e-commerce website for Acme Traders for 50,000 rupees. Work starts 1 December 2026 and is due 31 January 2027. Courts in Bengaluru.
+## Deploy on Render
 
-## Deploy a public demo on Koyeb
+The live prototype is deployed at [clientclause.onrender.com](https://clientclause.onrender.com/). To deploy your own instance:
 
-The root `Dockerfile` runs the frontend and FastAPI backend together, so both use the same public URL. To deploy:
+1. Create a Render **Web Service** from the GitHub repository.
+2. Choose **Docker** as the runtime and use the repository root as the Docker build context. The root `Dockerfile` installs dependencies, copies the backend, frontend, and contract templates, and starts Uvicorn on Render's `PORT`.
+3. Add the required AI provider credentials and model ID as environment variables in Render. Set `LLM_PRIORITY` to the provider order you want.
+4. Deploy and check `https://<your-service>.onrender.com/api/health` for `{"ok":true}`.
 
-1. Create a Koyeb Web Service from the GitHub repository's `main` branch, using the root `Dockerfile`.
-2. Select the Free instance and a supported free region (Frankfurt or Washington, D.C.). Expose port `8000` over HTTP.
-3. Add the AI provider environment variables in the Koyeb service settings. Keep API keys in Koyeb Secrets; never commit them to the repository. At least one configured provider and matching model is required. The app supports Groq (`GROQ_API_KEY`, `GROQ_MODEL`), NVIDIA (`NVIDIA_API_KEY`, `NVIDIA_MODEL`), Gemini (`GEMINI_API_KEY`), and OpenRouter (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL`). Set `LLM_PRIORITY` to the provider order you want to use.
-4. After deployment succeeds, copy the generated public HTTPS URL into the Live demo line above.
+Keep API keys in Render environment settings or secrets, never in the repository. Availability and response time depend on the selected Render plan and AI provider limits; check their current terms for your deployment.
 
-The free Koyeb instance is intended for previews and hobby projects. It has limited CPU and memory, and scales to zero after an hour without traffic, so the first request after idle may take longer.
+## Project layout
 
-## Add a new agreement type
+```text
+backend/
+  main.py              FastAPI routes, drafting, review, validation, and exports
+  llm.py               AI provider setup and fallback handling
+  pdfgen.py            PDF generation
+  requirements.txt     Python dependencies
+contract_types/        Agreement fields, rules, and clause variants (JSON)
+frontend/
+  index.html           Main application and landing page
+  edit.js              Draft editing helpers
+  recover.js           Local draft recovery helpers
+  voice.js             Voice input
+Dockerfile             Render and local Docker deployment
+```
 
-Each agreement is a data file, so adding one needs no new code. Create `contract_types/your_type.json` with:
+## Add an agreement template
 
-- `id`, `name`, `description` and the two sides (`side_a`, `side_b`)
-- `fields`: what to collect (type, whether it is required, optional defaults)
-- `rules`: checks such as `date_order`, `positive_number` and `range`
-- `preamble`: the opening lines, with `{{field}}` placeholders
-- `clauses`: each with a title and one to three variants (`a`, `balanced`, `b`)
-- `signatories` for the signature block
-
-Restart the server and it is picked up automatically.
-
-## Roadmap
-
-- Plain-English explanation of each clause
-- Review mode: paste an existing contract and get risks flagged
-- Additional industry-specific agreement templates as needed
-- State-wise stamp duty guidance and regional language output
-- A test set with measured accuracy
+Create a JSON file in `contract_types/` with a unique `id`, party definitions, fields, validation rules, preamble, signature roles, and clauses. Clause variants can include `a`, `balanced`, and `b` options. Use `{{field_name}}` for field values. Restart the backend to load the new template.
 
 ## Limitations
 
-- This is a drafting aid, **not legal advice**. Stamp duty, registration and employment rules vary by state, so have a lawyer review any contract before signing.
-- Clause wording is a general starting point and has not been reviewed by a practising lawyer.
-- Free AI tiers can be slow or rate limited, and free-tier requests may be used by the provider to improve its products. Use made-up details when testing.
+- ClientClause is a prototype and does not replace advice from a qualified lawyer.
+- The templates have not been reviewed by a practising lawyer. Laws and formalities vary by agreement and location.
+- AI review, extraction, and rewriting can miss or misread details. Verify results against the original documents and confirm all terms before signing.
+- Provider availability, response quality, and data handling depend on the configured AI service. Free provider tiers may impose rate limits or change their terms.
+- The public Render demo is intended for evaluation. Do not use real confidential or sensitive information in it.
 
-## Author
+## Project
 
-Garv Agarwala
+Built by Garv Agarwala for the HackIndia **AI for Lawyers Hackathon** (Problem Statement 3: Smart Contract Creation; tracks: AI Contract Drafting and Access to Justice).

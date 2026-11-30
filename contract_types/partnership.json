@@ -1,0 +1,223 @@
+{
+  "id": "partnership",
+  "name": "Partnership Agreement",
+  "description": "An agreement between two or more partners setting out a business purpose, contributions, profit sharing, decision-making and exit terms.",
+  "side_a": "Partner One",
+  "side_b": "Partner Two",
+  "signatories": [
+    {
+      "role": "Partner One",
+      "name_field": "partner_one"
+    },
+    {
+      "role": "Partner Two",
+      "name_field": "partner_two"
+    }
+  ],
+  "witnesses": 2,
+  "fields": [
+    {
+      "key": "partner_one",
+      "label": "First partner full name",
+      "required": true
+    },
+    {
+      "key": "partner_one_address",
+      "label": "First partner address"
+    },
+    {
+      "key": "partner_two",
+      "label": "Second partner full name",
+      "required": true
+    },
+    {
+      "key": "partner_two_address",
+      "label": "Second partner address"
+    },
+    {
+      "key": "business_name",
+      "label": "Name of the partnership business",
+      "required": true
+    },
+    {
+      "key": "business_purpose",
+      "label": "Business activity or purpose",
+      "required": true
+    },
+    {
+      "key": "business_address",
+      "label": "Principal place of business",
+      "required": true
+    },
+    {
+      "key": "contribution_one",
+      "label": "First partner contribution (rupees)",
+      "type": "number",
+      "money": true,
+      "required": true
+    },
+    {
+      "key": "contribution_two",
+      "label": "Second partner contribution (rupees)",
+      "type": "number",
+      "money": true,
+      "required": true
+    },
+    {
+      "key": "profit_share_one",
+      "label": "First partner share of profits (percent)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "profit_share_two",
+      "label": "Second partner share of profits (percent)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "start_date",
+      "label": "Partnership start date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "jurisdiction_city",
+      "label": "City whose courts will have jurisdiction",
+      "required": true
+    },
+    {
+      "key": "agreement_date",
+      "label": "Date of agreement",
+      "type": "date",
+      "default": "@today"
+    },
+    {
+      "key": "signing_place",
+      "label": "Place of signing",
+      "default_from": "jurisdiction_city"
+    }
+  ],
+  "rules": [
+    {
+      "type": "positive_number",
+      "field": "contribution_one",
+      "message": "The first contribution must be greater than zero."
+    },
+    {
+      "type": "positive_number",
+      "field": "contribution_two",
+      "message": "The second contribution must be greater than zero."
+    },
+    {
+      "type": "range",
+      "field": "profit_share_one",
+      "min": 0,
+      "max": 100,
+      "message": "Profit share must be between 0 and 100 percent."
+    },
+    {
+      "type": "range",
+      "field": "profit_share_two",
+      "min": 0,
+      "max": 100,
+      "message": "Profit share must be between 0 and 100 percent."
+    }
+  ],
+  "preamble": [
+    "This PARTNERSHIP AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}.",
+    "BETWEEN {{partner_one}}, residing at {{partner_one_address}} (\"Partner One\"),",
+    "AND {{partner_two}}, residing at {{partner_two_address}} (\"Partner Two\").",
+    "The Partners agree to carry on business under the name {{business_name}} on the terms below."
+  ],
+  "clauses": [
+    {
+      "id": "business",
+      "title": "Business and Commencement",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Partners will carry on the business of {{business_purpose}} from {{start_date}}, with its principal place of business at {{business_address}}. Neither Partner may bind the business outside the authority agreed by the Partners."
+      }
+    },
+    {
+      "id": "contributions",
+      "title": "Capital Contributions",
+      "risk": "high",
+      "variants": {
+        "balanced": "Partner One will contribute Rs. {{contribution_one}} and Partner Two will contribute Rs. {{contribution_two}} as initial capital. Any additional contribution, loan by a Partner, or change to capital accounts requires the Partners’ written agreement."
+      }
+    },
+    {
+      "id": "sharing",
+      "title": "Profit and Loss Sharing",
+      "risk": "high",
+      "variants": {
+        "balanced": "The Partners’ profit shares are Partner One: {{profit_share_one}}% and Partner Two: {{profit_share_two}}%. The Partners must confirm that these percentages total 100% before signing. Losses will be shared in the same proportions unless the Partners record a different arrangement in writing."
+      }
+    },
+    {
+      "id": "duties",
+      "title": "Roles and Responsibilities",
+      "risk": "medium",
+      "variants": {
+        "balanced": "Each Partner will act in good faith toward the business, devote the time and attention agreed between them, keep the other Partner informed of material business matters, and maintain accurate records of business transactions."
+      }
+    },
+    {
+      "id": "decisions",
+      "title": "Management and Decisions",
+      "risk": "high",
+      "variants": {
+        "balanced": "Each Partner may participate in ordinary business decisions. The Partners will discuss material decisions, including borrowing, major expenditure, admitting a new partner, or changing the nature of the business, and record their approval in writing before proceeding."
+      }
+    },
+    {
+      "id": "records",
+      "title": "Books, Accounts and Withdrawals",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The business will maintain complete financial books and supporting records at its principal place of business. Each Partner may inspect and copy them on reasonable notice. No Partner may withdraw business funds for personal use except as agreed and recorded by both Partners."
+      }
+    },
+    {
+      "id": "confidentiality",
+      "title": "Confidentiality",
+      "risk": "medium",
+      "variants": {
+        "balanced": "Each Partner will use the business’s non-public information only for the partnership and protect it from unauthorised disclosure, except where disclosure is required by law or the information is already public without breach of this Agreement."
+      }
+    },
+    {
+      "id": "transfer",
+      "title": "Transfers and New Partners",
+      "risk": "high",
+      "variants": {
+        "balanced": "No Partner may transfer an interest in the partnership or admit a new partner without the other Partner’s prior written consent. Any approved change must be documented in a written amendment signed by all Partners."
+      }
+    },
+    {
+      "id": "exit",
+      "title": "Withdrawal and Dissolution",
+      "risk": "high",
+      "variants": {
+        "balanced": "A Partner who wishes to withdraw will give written notice to the other Partner. The Partners will agree in writing on the effective date, valuation and settlement of the withdrawing Partner’s interest, and arrangements for outstanding obligations. The Partners may dissolve the partnership by written agreement, subject to applicable law."
+      }
+    },
+    {
+      "id": "disputes",
+      "title": "Governing Law and Disputes",
+      "risk": "medium",
+      "variants": {
+        "balanced": "This Agreement is governed by the laws of India. The Partners will first attempt in good faith to resolve a dispute through discussion. If unresolved, the courts at {{jurisdiction_city}} will have jurisdiction, subject to applicable law."
+      }
+    },
+    {
+      "id": "general",
+      "title": "General",
+      "risk": "low",
+      "variants": {
+        "balanced": "This Agreement records the Partners’ understanding and may be changed only in a writing signed by both Partners. If any provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law."
+      }
+    }
+  ]
+}

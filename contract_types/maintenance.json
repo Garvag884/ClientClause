@@ -1,0 +1,362 @@
+{
+  "id": "maintenance",
+  "name": "Maintenance and Support Agreement",
+  "description": "An ongoing maintenance provider supports specified software, equipment or systems with an agreed scope, coverage, response targets and fees.",
+  "side_a": "Provider",
+  "side_b": "Customer",
+  "signatories": [
+    {
+      "role": "Provider",
+      "name_field": "provider_name"
+    },
+    {
+      "role": "Customer",
+      "name_field": "customer_name"
+    }
+  ],
+  "witnesses": 2,
+  "fields": [
+    {
+      "key": "provider_name",
+      "label": "Provider's full name",
+      "required": true
+    },
+    {
+      "key": "provider_address",
+      "label": "Provider's address"
+    },
+    {
+      "key": "customer_name",
+      "label": "Customer's name (person or company)",
+      "required": true
+    },
+    {
+      "key": "customer_address",
+      "label": "Customer's address"
+    },
+    {
+      "key": "project_description",
+      "label": "Maintenance and support scope",
+      "required": true
+    },
+    {
+      "key": "total_fee",
+      "label": "Maintenance fee in rupees",
+      "type": "number",
+      "money": true,
+      "required": true
+    },
+    {
+      "key": "start_date",
+      "label": "Start date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "end_date",
+      "label": "Expected completion date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "advance_percent",
+      "label": "Advance payment (percent of the fee)",
+      "type": "number",
+      "default": "30"
+    },
+    {
+      "key": "payment_days",
+      "label": "Days allowed to pay the balance after delivery",
+      "type": "number",
+      "default": "15"
+    },
+    {
+      "key": "revision_rounds",
+      "label": "Free revision rounds included",
+      "type": "number",
+      "default": "2"
+    },
+    {
+      "key": "jurisdiction_city",
+      "label": "City whose courts will have jurisdiction",
+      "required": true
+    },
+    {
+      "key": "agreement_date",
+      "label": "Date of the agreement",
+      "type": "date",
+      "default": "@today"
+    },
+    {
+      "key": "signing_place",
+      "label": "Place of signing",
+      "default_from": "jurisdiction_city"
+    },
+    {
+      "key": "supported_systems",
+      "label": "Systems, equipment or products covered",
+      "required": true
+    },
+    {
+      "key": "support_hours",
+      "label": "Support hours and coverage",
+      "required": true
+    },
+    {
+      "key": "response_target",
+      "label": "Response target by issue priority",
+      "required": true
+    },
+    {
+      "key": "excluded_work",
+      "label": "Excluded work or work charged separately",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "type": "date_order",
+      "before": "start_date",
+      "after": "end_date",
+      "message": "The completion date must be after the start date."
+    },
+    {
+      "type": "positive_number",
+      "field": "total_fee",
+      "message": "The total fee must be a positive number."
+    },
+    {
+      "type": "range",
+      "field": "advance_percent",
+      "min": 0,
+      "max": 100,
+      "message": "The advance must be between 0 and 100 percent."
+    },
+    {
+      "type": "range",
+      "field": "payment_days",
+      "min": 0,
+      "max": 365,
+      "message": "Payment days must be between 0 and 365."
+    },
+    {
+      "type": "range",
+      "field": "revision_rounds",
+      "min": 0,
+      "max": 20,
+      "message": "Revision rounds must be between 0 and 20."
+    }
+  ],
+  "preamble": [
+    "This MAINTENANCE AND SUPPORT AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}.",
+    "BETWEEN {{provider_name}}, residing at or having its address at {{provider_address}} (the \"Provider\", which expression includes legal heirs, successors and permitted assigns),",
+    "AND {{customer_name}}, residing at or having its address at {{customer_address}} (the \"Customer\", which expression includes legal heirs, successors and permitted assigns).",
+    "The Provider and the Customer are together called the \"Parties\" and individually a \"Party\".",
+    "WHEREAS the Customer wishes to engage the Provider to provide the services described in this Agreement, and the Provider has agreed to provide them on the terms below.",
+    "NOW, THEREFORE, the Parties agree as follows:"
+  ],
+  "clauses": [
+    {
+      "id": "scope",
+      "title": "Covered Systems and Services",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Provider will maintain and support the following systems: {{supported_systems}}. The maintenance services include: {{project_description}}. Work outside the agreed scope, including {{excluded_work}}, is excluded unless the Parties agree to it and any additional fee in writing."
+      }
+    },
+    {
+      "id": "support",
+      "title": "Coverage and Response",
+      "risk": "high",
+      "variants": {
+        "balanced": "Support is available during {{support_hours}}. The Provider will acknowledge and respond to issues according to these agreed targets: {{response_target}}. The Parties should state how priority is determined, how requests are submitted, and any resolution targets or exclusions."
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline and Delays",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) The Services begin on {{start_date}} and are to be completed by {{end_date}} (the \"Completion Date\").\n(b) The Completion Date is extended by the period of any delay caused by the Customer, including late feedback, approvals, information or payments.\n(c) The Provider will tell the Customer promptly if a delay is likely."
+      }
+    },
+    {
+      "id": "payment",
+      "title": "Fee and Payment",
+      "risk": "high",
+      "variants": {
+        "a": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Customer will pay 50% of the Fee in advance before work begins, and the balance within 7 days of delivery of the final work.\n(c) The Provider will raise invoices, and any amount not paid when due carries interest at 2% per month until it is paid.\n(d) The Provider may pause the Services while any invoice is overdue, and the Completion Date is extended accordingly.",
+        "balanced": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Customer will pay {{advance_percent}}% of the Fee in advance before work begins, and the balance within {{payment_days}} days of delivery of the final work.\n(c) The Provider will raise invoices, and any amount not paid when due carries interest at 1% per month until it is paid.\n(d) If an invoice remains unpaid 7 days after a written reminder, the Provider may pause the Services until it is paid, and the Completion Date is extended accordingly.",
+        "b": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Fee is payable within 30 days of the Customer's written acceptance of the final deliverables. No advance is payable.\n(c) The Customer may withhold an amount that is genuinely in dispute if it tells the Provider in writing why, and must pay the undisputed part on time."
+      }
+    },
+    {
+      "id": "taxes",
+      "title": "Taxes",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) The Fee is exclusive of GST. If the Provider is registered under GST, the Customer will pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Customer to deduct tax at source (TDS) from any payment, the Customer may deduct it and will give the Provider the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
+      }
+    },
+    {
+      "id": "customer_duties",
+      "title": "Customer Responsibilities",
+      "risk": "low",
+      "variants": {
+        "balanced": "The Customer will give the Provider the information, access, materials and decisions reasonably needed for the Services, will give feedback within 3 working days of a request, and confirms that any material it supplies may lawfully be used for the Services."
+      }
+    },
+    {
+      "id": "revisions",
+      "title": "Revisions and Acceptance",
+      "risk": "medium",
+      "variants": {
+        "a": "(a) The Fee includes one round of minor revisions to each deliverable. Further revisions are charged at the Provider's then-current rates.\n(b) A deliverable is treated as accepted if the Customer does not give written reasons for rejecting it within 5 days of delivery.",
+        "balanced": "(a) The Fee includes up to {{revision_rounds}} rounds of reasonable revisions within the agreed scope. Further revisions are charged separately.\n(b) The Customer will review each deliverable and either accept it or give specific written feedback within 7 days of delivery. A deliverable is treated as accepted if the Customer does not respond within that time.",
+        "b": "(a) The Provider will make revisions until the work matches the description of the Services.\n(b) A deliverable is accepted only when the Customer confirms acceptance in writing."
+      }
+    },
+    {
+      "id": "ip",
+      "title": "Ownership of Work",
+      "risk": "high",
+      "variants": {
+        "a": "(a) The Provider keeps ownership of all work until the full Fee is received.\n(b) On receipt of the full Fee, the Customer receives a non-exclusive licence to use the final deliverables for their intended business purpose.\n(c) The Provider keeps ownership of its pre-existing tools, templates and know-how, and may show the work in its portfolio.",
+        "balanced": "(a) On receipt of the full Fee, ownership of the final deliverables passes to the Customer.\n(b) The Provider keeps ownership of its pre-existing tools, templates and general know-how, and grants the Customer a licence to use any of them that are built into the deliverables.\n(c) The Provider may show the work in its portfolio unless the Customer objects in writing.",
+        "b": "(a) All work created under this Agreement, in any state of completion, belongs to the Customer from the moment it is created.\n(b) The Provider assigns all rights in it to the Customer and may not reuse or display it without the Customer's written consent."
+      }
+    },
+    {
+      "id": "warranties",
+      "title": "Provider's Assurances",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) The Provider confirms that the work will be its own original work, or work it has the right to use, and that to its knowledge the work will not infringe anyone else's copyright or other rights.\n(b) The Provider will perform the Services with reasonable skill and care."
+      }
+    },
+    {
+      "id": "confidentiality",
+      "title": "Confidentiality",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party will keep the other's non-public business information confidential and use it only for this engagement, during the engagement and for two years after it ends.\n(b) This does not apply to information that is or becomes public without breach of this Agreement, or that a Party must disclose by law."
+      }
+    },
+    {
+      "id": "independent",
+      "title": "Independent Contractor",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) The Provider is an independent contractor and not an employee, partner or agent of the Customer, and cannot bind the Customer.\n(b) The Provider decides how and when to do the work, uses its own tools and is responsible for its own taxes.\n(c) The Provider may work for others, provided this does not breach this Agreement."
+      }
+    },
+    {
+      "id": "termination",
+      "title": "Term and Termination",
+      "risk": "high",
+      "variants": {
+        "a": "(a) This Agreement runs until the Services are completed and paid for, unless ended earlier.\n(b) Either Party may end it by giving 7 days' written notice.\n(c) On termination the Customer will pay for all work done up to the termination date, plus a kill fee of 20% of the unpaid part of the Fee. Advance payments are kept to the extent of work done.\n(d) Either Party may end it immediately by written notice if the other commits a serious breach and does not fix it within 7 days of notice.",
+        "balanced": "(a) This Agreement runs until the Services are completed and paid for, unless ended earlier.\n(b) Either Party may end it by giving 14 days' written notice.\n(c) On termination the Customer will pay for all work completed up to the termination date and any agreed expenses already incurred.\n(d) Either Party may end it immediately by written notice if the other commits a serious breach and does not fix it within 7 days of notice.",
+        "b": "(a) This Agreement runs until the Services are completed, unless ended earlier.\n(b) The Customer may end it at any time by written notice. The Provider may end it only if the Customer does not pay an undisputed invoice within 15 days of a written reminder.\n(c) On termination the Provider is paid only for deliverables accepted by the Customer before the termination date."
+      }
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of Liability",
+      "risk": "medium",
+      "variants": {
+        "a": "The Provider's total liability under this Agreement is limited to the fees it has actually received for the work giving rise to the claim, and excludes indirect or consequential losses such as lost profit.",
+        "balanced": "Each Party's total liability under this Agreement is limited to the Fee, except for breach of confidentiality or wilful misconduct. Neither Party is liable for indirect or consequential losses.",
+        "b": "The Provider is liable for all losses the Customer suffers because of defects in the work."
+      }
+    },
+    {
+      "id": "expenses",
+      "title": "Expenses and Third-Party Costs",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) The Fee does not include travel, stock assets, licences, software, hosting or other third-party costs unless the Parties agree in writing that the Provider will cover them.\n(b) The Provider will get the Customer's written approval before incurring any cost that the Customer is to reimburse.\n(c) The Customer will reimburse approved costs within 15 days of receiving the Provider's invoice with receipts."
+      }
+    },
+    {
+      "id": "communication",
+      "title": "Communication and Working Arrangements",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) Each Party will name one contact person for day-to-day communication on the Services.\n(b) The Parties will reply to messages about the Services within 2 working days, and the Provider will give a short written progress update on request.\n(c) The Provider will keep working files in a reasonable form so that the work can be handed over on completion."
+      }
+    },
+    {
+      "id": "subcontracting",
+      "title": "Subcontracting",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) The Provider will perform the Services personally and may use a subcontractor or assistant only with the Customer's written consent.\n(b) If consent is given, the Provider remains responsible for the subcontractor's work and for keeping the Customer's information confidential."
+      }
+    },
+    {
+      "id": "third_party",
+      "title": "Third-Party Materials and Licences",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) The Customer will pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Provider to use, unless the Parties agree otherwise in writing.\n(b) The Provider will tell the Customer about any third-party licence terms that affect how the final work may be used."
+      }
+    },
+    {
+      "id": "data_protection",
+      "title": "Personal Data and Privacy",
+      "risk": "medium",
+      "variants": {
+        "balanced": "If the Services involve personal data, each Party will handle it only as needed for the Services and in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies. The Customer will make sure it is entitled to share that data, and the Provider will keep it secure and delete or return it when the Services end."
+      }
+    },
+    {
+      "id": "force_majeure",
+      "title": "Events Beyond Control",
+      "risk": "low",
+      "variants": {
+        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. If the event lasts more than 30 days, either Party may end this Agreement by written notice."
+      }
+    },
+    {
+      "id": "indemnity",
+      "title": "Indemnity",
+      "risk": "high",
+      "variants": {
+        "balanced": "Each Party will compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation will tell the other promptly and allow it to help defend the claim. This is subject to the limit on liability in this Agreement."
+      }
+    },
+    {
+      "id": "law",
+      "title": "Governing Law and Dispute Resolution",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
+      }
+    },
+    {
+      "id": "notices",
+      "title": "Notices",
+      "risk": "low",
+      "variants": {
+        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+      }
+    },
+    {
+      "id": "general",
+      "title": "General",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) This Agreement is the entire agreement between the Parties about the Services and replaces earlier discussions.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) A failure to enforce a right is not a waiver of it.\n(f) It may be signed in counterparts, including electronically."
+      }
+    },
+    {
+      "id": "stamp",
+      "title": "Stamp Duty",
+      "risk": "low",
+      "variants": {
+        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+      }
+    }
+  ]
+}

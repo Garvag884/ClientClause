@@ -28,9 +28,20 @@ Missing details are highlighted in the contract and in the checklist, and clicki
 | Agreement | Highlights |
 |---|---|
 | Freelance services | Scope, payment terms, GST and TDS, revisions, IP ownership, termination |
-| Non-disclosure (NDA) | Definition of confidential information, permitted disclosures, exclusions, duration, remedies |
+| Non-disclosure (NDA) and mutual NDA | One-way or mutual confidentiality obligations |
 | Employment | Probation, salary, working hours, leave, benefits, conduct, notice and final settlement |
 | Rent agreement | Rent and yearly increase, security deposit, lock-in and notice, repairs, handover, stamp duty and registration |
+| Loan agreement | Lender, borrower, loan amount, interest and repayment period |
+| Supply agreement | Goods, delivery schedule, quality checks, payment and warranty |
+| Partnership agreement | Contributions, profit shares, responsibilities, decisions and exit terms |
+| Consulting services | Advisory scope, fee, timeline, deliverables and ownership |
+| Event services | Event scope, dates, fee, deliverables and cancellation terms |
+| IP assignment or licence | Covered work, rights granted, territory, duration and fee |
+| Influencer and content creation | Campaign deliverables, publishing, disclosures and reuse rights |
+| SaaS and software services | Subscription access, billing, availability, support and data handling |
+| Maintenance and support | Covered systems, service hours, response targets and exclusions |
+| Subcontractor | Delegated work, fees, confidentiality and deliverable ownership |
+| One-time goods sale | Specific quantity, price, delivery, inspection and warranty |
 
 ## How accuracy is protected
 
@@ -136,7 +147,7 @@ Restart the server and it is picked up automatically.
 
 - Plain-English explanation of each clause
 - Review mode: paste an existing contract and get risks flagged
-- More agreement types (rental, vendor, loan, partnership)
+- Additional industry-specific agreement templates as needed
 - State-wise stamp duty guidance and regional language output
 - A test set with measured accuracy
 

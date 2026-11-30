@@ -1,0 +1,262 @@
+{
+  "id": "ip_rights",
+  "name": "IP Assignment and Licence Agreement",
+  "description": "An agreement for assigning or licensing specified intellectual property and setting out permitted use, scope, payment and duration.",
+  "side_a": "Owner",
+  "side_b": "Recipient",
+  "signatories": [
+    {
+      "role": "Owner",
+      "name_field": "owner_name"
+    },
+    {
+      "role": "Recipient",
+      "name_field": "recipient_name"
+    }
+  ],
+  "witnesses": 2,
+  "fields": [
+    {
+      "key": "owner_name",
+      "label": "Owner's full name",
+      "required": true
+    },
+    {
+      "key": "owner_address",
+      "label": "Owner's address"
+    },
+    {
+      "key": "recipient_name",
+      "label": "Recipient's name (person or company)",
+      "required": true
+    },
+    {
+      "key": "recipient_address",
+      "label": "Recipient's address"
+    },
+    {
+      "key": "total_fee",
+      "label": "Agreed assignment or licence fee in rupees",
+      "type": "number",
+      "money": true,
+      "required": true
+    },
+    {
+      "key": "advance_percent",
+      "label": "Advance payment (percent of the fee)",
+      "type": "number",
+      "default": "30"
+    },
+    {
+      "key": "payment_days",
+      "label": "Days allowed to pay the balance after delivery",
+      "type": "number",
+      "default": "15"
+    },
+    {
+      "key": "jurisdiction_city",
+      "label": "City whose courts will have jurisdiction",
+      "required": true
+    },
+    {
+      "key": "agreement_date",
+      "label": "Date of the agreement",
+      "type": "date",
+      "default": "@today"
+    },
+    {
+      "key": "signing_place",
+      "label": "Place of signing",
+      "default_from": "jurisdiction_city"
+    },
+    {
+      "key": "rights_action",
+      "label": "What the owner is doing (for example, assigns or grants a licence)",
+      "required": true
+    },
+    {
+      "key": "rights_description",
+      "label": "Work and intellectual property covered, and rights granted",
+      "required": true
+    },
+    {
+      "key": "territory",
+      "label": "Territory where the rights apply",
+      "required": true
+    },
+    {
+      "key": "rights_duration",
+      "label": "Duration of the assignment or licence",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "type": "positive_number",
+      "field": "total_fee",
+      "message": "The total fee must be a positive number."
+    },
+    {
+      "type": "range",
+      "field": "advance_percent",
+      "min": 0,
+      "max": 100,
+      "message": "The advance must be between 0 and 100 percent."
+    },
+    {
+      "type": "range",
+      "field": "payment_days",
+      "min": 0,
+      "max": 365,
+      "message": "Payment days must be between 0 and 365."
+    }
+  ],
+  "preamble": [
+    "This IP ASSIGNMENT AND LICENCE AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}.",
+    "BETWEEN {{owner_name}}, residing at or having its address at {{owner_address}} (the \"Owner\", which expression includes legal heirs, successors and permitted assigns),",
+    "AND {{recipient_name}}, residing at or having its address at {{recipient_address}} (the \"Recipient\", which expression includes legal heirs, successors and permitted assigns).",
+    "The Owner and Recipient wish to record the assignment or licence of the rights described in this Agreement.",
+    "WHEREAS the Recipient wishes to engage the Owner to provide the services described in this Agreement, and the Owner has agreed to provide them on the terms below.",
+    "NOW, THEREFORE, the Parties agree as follows:"
+  ],
+  "clauses": [
+    {
+      "id": "scope",
+      "title": "Covered Work and Rights",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Owner {{rights_action}} the Recipient the following rights in the work described here: {{rights_description}}. These rights apply in {{territory}} for {{rights_duration}}. The Parties should specify whether the rights are exclusive, transferable, sublicensable, and whether any rights are reserved."
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "Effective Date and Rights Period",
+      "risk": "low",
+      "variants": {
+        "balanced": "This Agreement takes effect on {{agreement_date}}. The assignment or licence period is {{rights_duration}}, subject to any earlier termination expressly set out in this Agreement."
+      }
+    },
+    {
+      "id": "payment",
+      "title": "Fee and Payment",
+      "risk": "high",
+      "variants": {
+        "balanced": "The total fee for the rights granted is Rs. {{total_fee}} (Rupees {{total_fee_words}}). The Recipient will pay {{advance_percent}}% in advance before the rights take effect and the balance within {{payment_days}} days after the rights take effect. Any tax will be charged or deducted as required by applicable law."
+      }
+    },
+    {
+      "id": "taxes",
+      "title": "Taxes",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) The Fee is exclusive of GST. If the Owner is registered under GST, the Recipient will pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Recipient to deduct tax at source (TDS) from any payment, the Recipient may deduct it and will give the Owner the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
+      }
+    },
+    {
+      "id": "recipient_duties",
+      "title": "Recipient Responsibilities",
+      "risk": "low",
+      "variants": {
+        "balanced": "The Recipient will provide the information and cooperation reasonably needed to identify the covered work and record the agreed rights. Each Party will sign any further document reasonably required to give effect to the rights expressly agreed here."
+      }
+    },
+    {
+      "id": "ip",
+      "title": "Assignment or Licence of Rights",
+      "risk": "high",
+      "variants": {
+        "balanced": "The rights granted under this Agreement are limited to the rights expressly described in the Covered Work and Rights clause. All rights not expressly granted remain with the Owner. The Parties should confirm in writing any required attribution, source-file delivery, registration, or recordal steps."
+      }
+    },
+    {
+      "id": "warranties",
+      "title": "Owner's Assurances",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Owner confirms that it owns or is authorised to grant the rights it expressly grants in this Agreement, subject to any third-party restrictions it identifies in writing."
+      }
+    },
+    {
+      "id": "confidentiality",
+      "title": "Confidentiality",
+      "risk": "medium",
+      "variants": {
+        "balanced": "Each Party will keep the other Party’s non-public information confidential and use it only to carry out this Agreement, except where disclosure is required by law or the information becomes public without breach."
+      }
+    },
+    {
+      "id": "termination",
+      "title": "Term and Termination",
+      "risk": "high",
+      "variants": {
+        "balanced": "The Parties may terminate this Agreement by written agreement or as otherwise expressly stated here. Termination does not expand or reduce rights that have already taken effect; the Parties should state any post-termination consequences for the grant and any unpaid fee."
+      }
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of Liability",
+      "risk": "medium",
+      "variants": {
+        "a": "The Owner's total liability under this Agreement is limited to the fees it has actually received for the work giving rise to the claim, and excludes indirect or consequential losses such as lost profit.",
+        "balanced": "Each Party's total liability under this Agreement is limited to the Fee, except for breach of confidentiality or wilful misconduct. Neither Party is liable for indirect or consequential losses.",
+        "b": "The Owner is liable for all losses the Recipient suffers because of defects in the work."
+      }
+    },
+    {
+      "id": "third_party",
+      "title": "Third-Party Materials and Licences",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) The Recipient will pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Owner to use, unless the Parties agree otherwise in writing.\n(b) The Owner will tell the Recipient about any third-party licence terms that affect how the final work may be used."
+      }
+    },
+    {
+      "id": "force_majeure",
+      "title": "Events Beyond Control",
+      "risk": "low",
+      "variants": {
+        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. If the event lasts more than 30 days, either Party may end this Agreement by written notice."
+      }
+    },
+    {
+      "id": "indemnity",
+      "title": "Indemnity",
+      "risk": "high",
+      "variants": {
+        "balanced": "Each Party will compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation will tell the other promptly and allow it to help defend the claim. This is subject to the limit on liability in this Agreement."
+      }
+    },
+    {
+      "id": "law",
+      "title": "Governing Law and Dispute Resolution",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
+      }
+    },
+    {
+      "id": "notices",
+      "title": "Notices",
+      "risk": "low",
+      "variants": {
+        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+      }
+    },
+    {
+      "id": "general",
+      "title": "General",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) This Agreement is the entire agreement between the Parties about the rights described in this Agreement and replaces earlier discussions.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) A failure to enforce a right is not a waiver of it.\n(f) It may be signed in counterparts, including electronically."
+      }
+    },
+    {
+      "id": "stamp",
+      "title": "Stamp Duty",
+      "risk": "low",
+      "variants": {
+        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+      }
+    }
+  ]
+}

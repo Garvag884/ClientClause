@@ -734,6 +734,121 @@ footer { background:var(--surface-dark) }
 .footer-desc, .footer-bottom p { color:rgba(255,255,255,.65) }
 .footer-links a { color:rgba(255,255,255,.55) }
 .paper { box-shadow:0 1px 3px rgba(15,34,64,.08), 0 12px 32px rgba(15,34,64,.08) }
+
+/* ClientClause visual refresh */
+:root{--brand:#183b35;--brand-hover:#24564c;--brand-dark:#102c28;--brand-subtle:#e8f0ed;--brand-border:#c7d8d2;--brand-glow:#7ba99c36;--accent:#b88b4a;--bg-page:#f6f7f4;--surface-raised:#f1f3f0;--radius-xs:8px;--radius-sm:12px;--radius-md:16px;--radius-lg:20px;--radius-xl:24px;--radius-2xl:28px;--shadow-md:0 8px 24px rgba(21,48,42,.07);--shadow-lg:0 18px 50px rgba(21,48,42,.10)}
+body{background:#fff;color:#17201e;line-height:1.65}
+.container{max-width:1240px;padding-inline:32px}
+.site-header{background:rgba(255,255,255,.92);border-bottom:1px solid #e9ede9;box-shadow:none}
+.header-inner{height:76px;gap:24px}
+.brand{font-family:var(--ui);font-size:20px;font-weight:750;letter-spacing:-.055em;gap:11px}
+.brand-mark{height:38px;width:38px;border-radius:12px;background:var(--brand);box-shadow:0 5px 14px #183b3525}
+.brand em{color:#42816f}
+nav.main-nav{gap:8px}
+nav.main-nav a{padding:9px 13px;border-radius:10px;font-size:14px;color:#59645f}
+nav.main-nav a:hover{background:#f1f4f1;color:var(--brand)}
+.btn{border-radius:11px;font-weight:650;transition:all .2s ease}
+.btn-primary,.btn-primary-dark{background:var(--brand);border-color:var(--brand);box-shadow:0 5px 14px #183b3522}
+.btn-primary:hover,.btn-primary-dark:hover{background:var(--brand-hover);border-color:var(--brand-hover);box-shadow:0 8px 20px #183b3530;transform:translateY(-1px)}
+.btn-outline{border-radius:11px}
+.hero{padding:68px 0 48px;background:linear-gradient(180deg,#f7f8f5 0%,#f1f4ef 100%);border:0;text-align:left;overflow:hidden}
+.hero-glow{display:block;top:-250px;left:84%;width:850px;height:760px;background:radial-gradient(ellipse,#cadfd333 0%,transparent 70%)}
+.hero-content{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(390px,.96fr);grid-template-areas:"eyebrow visual" "title visual" "sub visual" "tabs visual" "form visual" "trust visual";column-gap:62px;align-items:center;text-align:left}
+.hero-eyebrow{grid-area:eyebrow;margin:0 0 16px;color:#387363;font-size:11px;letter-spacing:.13em}
+.hero-title{grid-area:title;max-width:650px;margin:0 0 18px;font-family:var(--ui);font-size:clamp(2.65rem,4.4vw,4.55rem);font-weight:740;letter-spacing:-.065em;line-height:1.02;color:#17201e}
+.hero-title .grad{font-style:normal;color:#397664;background:linear-gradient(110deg,#397664,#88a27a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{grid-area:sub;max-width:570px;margin:0 0 26px;font-size:17px;line-height:1.75;color:#5b6761;text-wrap:pretty}
+.mode-tabs{grid-area:tabs;margin:0 0 14px;padding:4px;background:#e8ece7;border:0;border-radius:12px;justify-self:start}
+.mode-tabs button{padding:10px 17px;border-radius:9px;font-size:13px}
+.mode-tabs button[aria-selected="true"]{background:#fff;color:var(--brand);box-shadow:0 2px 8px #233d3515}
+#panel-new,#panel-review{grid-area:form;min-width:0}
+.hero-box{border:1px solid #dfe5df;border-radius:18px;background:#fff;box-shadow:0 10px 35px #263f3310;overflow:hidden}
+.hero-box:focus-within{border-color:#83a99b;box-shadow:0 0 0 4px #38736316,0 12px 35px #263f3311}
+.hero-box textarea{min-height:138px;padding:20px 22px;font:15px/1.7 var(--ui);color:#26332e}
+.hero-box textarea::placeholder{color:#929b95}
+.hero-box-bar{padding:13px 16px;border-top:1px solid #eef0ed;background:#fbfcfa;gap:12px}
+.hero-hint{max-width:245px;font-size:11px;line-height:1.45;color:#738078}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid #dce5de;background:#fff;color:#4e665c;border-radius:999px;padding:7px 12px;font-size:12px}
+.chip:hover{border-color:#8cab9f;background:#f4f8f5;color:var(--brand)}
+.trust-row{grid-area:trust;justify-content:flex-start;gap:10px 20px;margin:19px 0 0;font-size:11px;color:#6b7771}
+.trust-row li{padding-left:16px}
+.trust-row li::before{color:#478573}
+.hero-visual{grid-area:visual;position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.hero-visual::before{content:"";position:absolute;inset:5% 2% 5% 8%;border-radius:48% 42% 46% 40%;background:radial-gradient(ellipse at 48% 42%,#dce9df 0%,#e6eee6 42%,#edf1e9 67%,transparent 68%);z-index:-2}
+.visual-orbit{position:absolute;border:1px solid #9cb8a355;border-radius:50%;z-index:-1;transform:rotate(-25deg)}
+.orbit-one{width:510px;height:340px}.orbit-two{width:570px;height:410px;transform:rotate(23deg)}
+.preview-card{position:relative;width:min(100%,455px);padding:13px;background:#fff;border:1px solid #e6ebe6;border-radius:24px;box-shadow:0 30px 80px #234c3c1c,0 5px 16px #234c3c0e;transform:rotate(-2deg)}
+.preview-top{height:48px;padding:0 11px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eef1ed}
+.preview-brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#24342d}
+.preview-mark{height:24px;width:24px;border-radius:8px;display:grid;place-items:center;background:#183b35;color:#fff;font-size:12px}
+.preview-status{display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:#edf6ef;color:#407755;font-size:10px;font-weight:650}
+.preview-status i{width:6px;height:6px;border-radius:50%;background:#54a16d}
+.preview-body{padding:25px 25px 13px}
+.preview-kicker{font-size:9px;font-weight:700;letter-spacing:.15em;color:#7d8a82}
+.preview-title{margin-top:9px;font:600 25px/1.18 var(--display);letter-spacing:-.035em;color:#25342d}
+.preview-meta{display:grid;gap:3px;margin-top:19px;font-size:10px;color:#8b968f}
+.preview-meta b{font-size:12px;color:#37473f;font-weight:600}
+.preview-rule{height:1px;margin:16px 0 7px;background:#e9ede9}
+.preview-section{display:grid;grid-template-columns:26px 1fr 20px;align-items:start;gap:10px;padding:12px 8px;border-bottom:1px solid #f0f2ef}
+.preview-number{font-size:10px;color:#91a098;font-weight:600}
+.preview-section b{font-size:11px;font-weight:650;color:#405048}
+.preview-lines{display:grid;gap:5px;margin-top:7px}
+.preview-lines i{height:4px;border-radius:4px;background:#e9ede9;width:90%}
+.preview-lines i.short{width:57%}
+.preview-check{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#edf6ef;color:#49825d;font-size:11px}
+.preview-highlight{margin:0 -1px;padding-inline:9px;background:#f5f8f4;border-radius:9px}
+.preview-footer{display:flex;justify-content:space-between;gap:10px;padding:15px 4px 0;color:#8a958e;font-size:9px}
+.preview-footer span:last-child{color:#548167}
+.floating-note{position:absolute;right:-3px;bottom:14%;display:flex;align-items:center;gap:10px;padding:13px 16px;background:#fff;border:1px solid #e8ede8;border-radius:15px;box-shadow:0 14px 35px #223e3018;transform:rotate(2deg)}
+.note-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#eaf4ec;color:#4d8d60;font-weight:800}
+.floating-note b,.floating-note small{display:block}.floating-note b{font-size:11px;color:#35463d}.floating-note small{font-size:9px;color:#7a877f}
+.visual-caption{position:absolute;left:9%;bottom:6%;font:italic 15px var(--display);color:#71877b}
+.stats-section{padding:25px 0 36px;background:#fff}
+.stats-row{border:1px solid #e9ede9;border-radius:18px;background:#fff;box-shadow:0 8px 25px #203c3010;padding:19px 10px}
+.stat-value{font:700 27px var(--ui);letter-spacing:-.05em;color:var(--brand)}
+.stat-label{font-size:12px;color:#737f78}
+.features-section,.how-section,.docs-section,.faq-section{padding:88px 0;background:#fff}
+.how-section,.faq-section{background:#f7f8f6}
+.section-header{margin-bottom:40px}
+.section-eyebrow{color:#478371;font-size:11px}
+.section-title,.cta-block h2{font-family:var(--ui);font-weight:700;letter-spacing:-.045em;color:#1c2923}
+.section-sub{color:#6b7770}
+.feature-card,.doc-card,.how-step,.faq-item{border:1px solid #e8ece8;border-radius:18px;background:#fff;box-shadow:0 5px 18px #203c3008;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.feature-card:hover,.doc-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #203c3013;border-color:#d2ded5}
+.feature-card{padding:27px}
+.feature-icon,.doc-card-icon{border-radius:13px;background:#edf4ef;color:#3d7966}
+.feature-icon svg,.doc-card-icon svg{stroke:currentColor}
+.feature-card h3,.how-step h3{color:#25342d}
+.feature-card p,.how-step p,.doc-desc{color:#68756e}
+.step-num{background:#eaf2ec;color:#39715f;border:0;border-radius:12px;box-shadow:none}
+.docs-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.docs-grid>.doc-card:last-child:nth-child(3n+1){grid-column:2}.doc-card{padding:24px;text-align:left}.doc-card-icon{margin-bottom:17px}.doc-cta{color:#397664}
+.faq-list{display:grid;gap:10px}.faq-item{padding:0 21px}.faq-item summary{padding:18px 32px 18px 0;color:#2c3a33}.faq-answer{padding:0 0 18px;color:#68756e}
+.cta-section{padding:10px 0 88px;background:#fff}
+.cta-block{padding:58px 32px;border:0;border-radius:24px;background:linear-gradient(125deg,#173b34,#24584a);box-shadow:0 20px 55px #183b3522}
+.cta-block h2{color:#fff}.cta-block p{color:#d5e3da}
+.btn-ghost-dark{border-color:#ffffff4d;color:#fff;border-radius:11px}.btn-ghost-dark:hover{background:#ffffff16;border-color:#ffffff80}
+footer{background:#122e29;color:#fff}footer .container{padding-top:44px;padding-bottom:25px}.footer-brand{font-family:var(--ui);font-weight:750;letter-spacing:-.05em}.footer-brand em{color:#9bc1a4;font-style:normal}.footer-col h5{color:#dce9df}.footer-col a:hover{color:#fff}.footer-bottom{border-color:#ffffff1d}
+:focus-visible{outline:3px solid #73a994;outline-offset:3px}
+@media(max-width:900px){.docs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.docs-grid>.doc-card:last-child:nth-child(3n+1){grid-column:auto}}
+@media(max-width:1000px){.hero-content{grid-template-columns:minmax(0,1fr) minmax(320px,.85fr);column-gap:32px}.hero-visual{min-height:470px}.preview-body{padding:20px}.preview-title{font-size:22px}.floating-note{right:-4px}.orbit-two{width:480px}}
+@media(max-width:760px){.container{padding-inline:22px}.header-inner{height:68px}.main-nav{display:none!important}.mobile-menu{display:block}.header-cta>.btn{display:none}.hero{padding:45px 0 34px}.hero-content{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "sub" "tabs" "form" "trust" "visual";row-gap:0}.hero-title{font-size:clamp(2.6rem,9vw,4rem);max-width:620px}.hero-sub{font-size:16px}.hero-visual{min-height:470px;margin-top:24px}.preview-card{width:min(90%,430px)}.floating-note{right:2%;bottom:11%}.visual-caption{left:5%;bottom:3%}.stats-row{grid-template-columns:repeat(2,1fr);gap:20px;padding:20px}.features-section,.how-section,.docs-section,.faq-section{padding:66px 0}.section-header{text-align:left}.feature-card{padding:22px}.cta-section{padding-bottom:65px}}
+@media(max-width:480px){.docs-grid{grid-template-columns:1fr}.container{padding-inline:18px}.hero-title{font-size:2.55rem}.hero-eyebrow{font-size:10px}.mode-tabs{width:100%}.mode-tabs button{font-size:12px;padding:10px 8px}.hero-box textarea{min-height:128px;padding:17px}.hero-box-bar{align-items:flex-start}.hero-box-bar>div{width:100%;justify-content:flex-end!important}.hero-hint{max-width:100%}.hero-visual{min-height:390px}.preview-card{width:94%;padding:9px;border-radius:20px}.preview-body{padding:19px 16px 11px}.preview-title{font-size:21px}.preview-footer{font-size:8px}.floating-note{right:0;bottom:8%;padding:10px 12px}.visual-caption{font-size:13px}.stats-row{gap:18px 10px}.stat-value{font-size:23px}.stat-label{font-size:11px}.section-title{font-size:1.9rem}.feature-card h3{font-size:16px}.doc-card{padding:20px}.cta-block{padding:40px 22px}.cta-block .btn-group{flex-direction:column;align-items:stretch}.footer-top{gap:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Restore the previous ClientClause typography and copy styling */
+.hero-title,.choice-title,.section-title,.cta-block h2,.page-banner h2,.footer-brand{font-family:var(--display);font-weight:600;letter-spacing:-.015em}
+.hero-title{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.12}
+.section-title,.cta-block h2{font-size:clamp(1.65rem,3.4vw,2.2rem);line-height:1.2}
+.page-banner h2{font-size:26px}
+.brand{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.01em}
+.hero-title .grad,.choice-title .grad,.stat-value .grad{background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:currentColor;color:var(--brand);font-style:italic}
+.stat-value{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+.stat-value .grad{font-style:normal}
+.footer-brand{font-family:var(--display);font-weight:600;letter-spacing:-.015em}
+@media(max-width:760px){.hero-title{font-size:clamp(2.2rem,7.6vw,3.5rem)}}
+@media(max-width:480px){.hero-title{font-size:2.35rem}}
+
 </style>
 <link rel="stylesheet" href="voice.css">
 <link rel="stylesheet" href="legal.css">
@@ -850,6 +965,24 @@ footer { background:var(--surface-dark) }
           <li>Not stored by ClientClause</li>
           <li>A drafting aid, not legal advice</li>
         </ul>
+        <aside class="hero-visual" aria-label="Preview of a ClientClause contract draft">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="preview-card">
+            <div class="preview-top"><span class="preview-brand"><span class="preview-mark">C</span> ClientClause</span><span class="preview-status"><i></i> Draft ready</span></div>
+            <div class="preview-body">
+              <div class="preview-kicker">FREELANCE SERVICES AGREEMENT</div>
+              <div class="preview-title">A clearer agreement,<br>from the very first draft.</div>
+              <div class="preview-meta"><span>Prepared for</span><b>Riya Sharma &amp; Acme Traders</b></div>
+              <div class="preview-rule"></div>
+              <div class="preview-section"><span class="preview-number">01</span><div><b>Scope of work</b><div class="preview-lines"><i></i><i></i><i class="short"></i></div></div><span class="preview-check">✓</span></div>
+              <div class="preview-section"><span class="preview-number">02</span><div><b>Payment terms</b><div class="preview-lines"><i></i><i class="short"></i></div></div><span class="preview-check">✓</span></div>
+              <div class="preview-section preview-highlight"><span class="preview-number">03</span><div><b>Intellectual property</b><div class="preview-lines"><i></i><i class="short"></i></div></div><span class="preview-check">✓</span></div>
+              <div class="preview-footer"><span>Clause library checked</span><span>● Ready to review</span></div>
+            </div>
+          </div>
+          <div class="floating-note"><span class="note-icon">✓</span><span><b>Nothing important missed</b><small>Key terms flagged for review</small></span></div>
+          <div class="visual-caption">Thoughtful drafts. Clear next steps.</div>
+        </aside>
       </div>
     </div>
 
@@ -862,7 +995,7 @@ footer { background:var(--surface-dark) }
             <div class="stat-label">Average draft time</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value"><span class="grad">4+</span></div>
+            <div class="stat-value"><span class="grad">16</span></div>
             <div class="stat-label">Contract types supported</div>
           </div>
           <div class="stat-item">
@@ -978,6 +1111,78 @@ footer { background:var(--surface-dark) }
             <div class="doc-card-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
             <span class="doc-title">Rent Agreement</span>
             <span class="doc-desc">Residential tenancy contracts with rent, deposit, and maintenance terms.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Loan')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <span class="doc-title">Loan Agreement</span>
+            <span class="doc-desc">Record a personal or business loan, repayment period, and any agreed interest.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Supply')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><path d="M3 7h18l-2 13H5L3 7zM8 7V5a4 4 0 0 1 8 0v2M8 12h8"/></svg></div>
+            <span class="doc-title">Supply Agreement</span>
+            <span class="doc-desc">Set out recurring goods orders, delivery, quality checks, and payment terms.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Mutual NDA')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/><path d="M8 12h8"/></svg></div>
+            <span class="doc-title">Mutual NDA</span>
+            <span class="doc-desc">Protect information when both sides share it during a potential collaboration.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Partnership')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><circle cx="17" cy="9" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M17 15a5 5 0 0 1 5 5v1"/></svg></div>
+            <span class="doc-title">Partnership Agreement</span>
+            <span class="doc-desc">Document partners’ contributions, profit shares, responsibilities, and exit terms.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Consulting')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h7"/></svg></div>
+            <span class="doc-title">Consulting Agreement</span>
+            <span class="doc-desc">Agree on advisory work, timelines, fees, deliverables, and ownership.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Event Services')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h7"/></svg></div>
+            <span class="doc-title">Event Services Agreement</span>
+            <span class="doc-desc">Plan event scope, delivery dates, fees, approvals, and cancellation terms.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('IP Rights')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-4 8h8L7 7zm10 0-4 8h8l-4-8zM8 21h8"/></svg></div>
+            <span class="doc-title">IP Assignment or Licence</span>
+            <span class="doc-desc">Set out the work covered, rights granted, territory, duration, and fee.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Influencer')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></div>
+            <span class="doc-title">Influencer &amp; Content Creation</span>
+            <span class="doc-desc">Agree on content, publishing, disclosure, compensation, and reuse rights.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('SaaS')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8M12 18v4M7 9h10M7 13h6"/></svg></div>
+            <span class="doc-title">SaaS &amp; Software Services</span>
+            <span class="doc-desc">Define subscription access, billing, availability, support, and data terms.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Maintenance')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7z"/><path d="m15 3 6 6"/></svg></div>
+            <span class="doc-title">Maintenance &amp; Support</span>
+            <span class="doc-desc">Set covered systems, service hours, response targets, and exclusions.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Subcontractor')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M17 11h6"/></svg></div>
+            <span class="doc-title">Subcontractor Agreement</span>
+            <span class="doc-desc">Document delegated work, fees, confidentiality, ownership, and handover.</span>
+            <span class="doc-cta">Start with an example</span>
+          </button>
+          <button type="button" class="doc-card" onclick="useSample('Goods Sale')">
+            <div class="doc-card-icon"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10M7.5 5 16 9"/></svg></div>
+            <span class="doc-title">One-Time Goods Sale</span>
+            <span class="doc-desc">Record a specific goods order, price, delivery, inspection, and defects process.</span>
             <span class="doc-cta">Start with an example</span>
           </button>
         </div>
@@ -1317,6 +1522,42 @@ const SAMPLES={
     "Metro Electronics supplies 500 LED panels to BrightHomes over 8 months from 15 January 2027, total Rs. 18,00,000, payment in 30 days, delivery in 10 days, 12 months warranty. Courts in Delhi.",
     "FreshFarm Produce supplies vegetables daily to GreenBowl Restaurants.",
     "Kumar Steel will supply steel rods to BuildRight Constructions for 2 years."
+  ],
+  "Partnership":[
+    "A partnership agreement between Asha Rao and Dev Mehta to run a design studio called Studio North in Bengaluru starting 1 January 2027. Asha contributes Rs. 2,00,000 and Dev contributes Rs. 1,00,000. They share profits equally. Courts in Bengaluru.",
+    "Neha Kapoor and Rohan Das will start a catering partnership called Table & Co in Pune from 1 February 2027. Neha contributes Rs. 1,50,000, Rohan Rs. 1,50,000, and each receives 50% of profits. Courts in Pune."
+  ],
+  "Consulting":[
+    "Consulting agreement: I'm an independent strategy consultant, Maya Shah, advising Cedar Grove Foods on its supply chain for 8 weeks starting 1 February 2027. Fee Rs. 1,20,000, paid in two milestones. Client is Cedar Grove Foods. Courts in Mumbai.",
+    "Prepare a consulting services agreement for Rahul Mehta to help BrightPath Solutions with a 3-month product launch plan from 1 January 2027. Fee Rs. 2,40,000, two revision rounds, 30% advance, balance within 15 days. Courts in Delhi."
+  ],
+  "Event Services":[
+    "Event services agreement: Event planner Mira Sen will plan and coordinate a company conference for Blue Oak Design in Jaipur on 15 March 2027. Fee Rs. 1,80,000, 40% advance, balance within 7 days after the event. Courts in Jaipur.",
+    "Hire Summit Events to organize a product launch for NovaCart in Bengaluru on 20 February 2027 for Rs. 3,00,000. Event services start 1 January 2027. 50% advance, remaining payment within 10 days after delivery. Courts in Bengaluru."
+  ],
+  "IP Rights":[
+    "IP licence agreement: Priya Nair owns the source code for a mobile app and grants Orbit Retail a non-exclusive licence to use and modify it in India for 3 years. Licence fee Rs. 2,00,000. Courts in Bengaluru.",
+    "IP assignment agreement: Designer Asha Rao assigns to Cedar Grove Foods the copyright in a packaging design after payment of Rs. 75,000. Identify the final files and any excluded fonts or stock materials. Courts in Mumbai."
+  ],
+  "Influencer":[
+    "Influencer content agreement: Creator Meera Shah will publish 2 Instagram reels and 3 stories for Blue Oak Skincare in January 2027. Fee Rs. 40,000, 50% advance, balance within 7 days. Brand may repost organically for 6 months in India. Creator will use platform disclosure labels. Courts in Mumbai.",
+    "Content creation agreement between creator Rohan Das and NovaCart for 4 YouTube shorts on its product launch. Campaign runs 1 February to 15 March 2027. Fee Rs. 60,000, two revision rounds. Brand reuse rights are limited to its owned social channels for 3 months. Courts in Delhi."
+  ],
+  "SaaS":[
+    "SaaS agreement: CloudLedger, Bengaluru, provides hosted accounting software to Maple Street Design from 1 January 2027 for Rs. 2,500 per month, billed monthly. State the agreed availability target, support response, customer data handled, and termination terms. Courts in Bengaluru.",
+    "Software services agreement: Northstar CRM provides its hosted customer platform to Cedar Grove Resorts for Rs. 48,000 per year from 1 April 2027, billed annually. Availability target 99.5%, support response within one business day. Describe customer data and deletion terms. Courts in Mumbai."
+  ],
+  "Maintenance":[
+    "Maintenance and support agreement: TechCare will maintain Riverbend Foods' office network from 1 January to 31 December 2027 for Rs. 1,20,000. Support Monday to Friday, 9am to 6pm; respond to critical issues within 2 hours and normal issues within 1 business day. Exclude hardware replacement. Courts in Pune.",
+    "Support agreement between PixelWorks and BrightPath Solutions for its website and hosting from 1 February to 31 July 2027, fee Rs. 60,000. Coverage 10am to 6pm on weekdays; urgent response within 4 hours. New features are excluded. Courts in Delhi."
+  ],
+  "Subcontractor":[
+    "Subcontractor agreement: Main contractor Asha Rao hires developer Kunal Shah to build the payment module for a client project from 1 January to 28 February 2027 for Rs. 90,000. Confidentiality applies and project-specific code transfers to Asha after full payment. Courts in Bengaluru.",
+    "Studio North engages freelance illustrator Meera Nair to create 8 campaign illustrations for its client from 1 March to 31 March 2027 for Rs. 40,000, paid within 15 days of delivery. No direct client contact without written consent. Courts in Mumbai."
+  ],
+  "Goods Sale":[
+    "One-time goods sale: Seller Greenfield Packaging sells 2,000 printed cartons to Nova Foods for Rs. 1,20,000, delivered to Pune by 20 January 2027. Buyer will inspect within 7 days; defective items will be replaced. Payment due within 15 days of delivery. Courts in Pune.",
+    "Purchase order sale: Apex Components sells 500 circuit boards to Kestrel Systems for Rs. 3,75,000, delivery by 15 February 2027 to Bengaluru. Include quantity, specifications, inspection period, warranty period and payment timing as agreed. Courts in Bengaluru."
   ],
   "Mutual NDA":[
     "Tidal Analytics and Brightwave Labs will both share product roadmaps and customer data while exploring a joint venture. Keep it confidential for 3 years. Courts in Gurugram.",

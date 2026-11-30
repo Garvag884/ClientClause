@@ -1,0 +1,276 @@
+{
+  "id": "saas",
+  "name": "SaaS and Software Services Agreement",
+  "description": "A software provider supplies hosted software to a customer under a subscription, covering access, fees, support, service availability and data handling.",
+  "side_a": "Provider",
+  "side_b": "Customer",
+  "signatories": [
+    {
+      "role": "Provider",
+      "name_field": "provider_name"
+    },
+    {
+      "role": "Customer",
+      "name_field": "customer_name"
+    }
+  ],
+  "witnesses": 2,
+  "fields": [
+    {
+      "key": "provider_name",
+      "label": "Provider's full name",
+      "required": true
+    },
+    {
+      "key": "provider_address",
+      "label": "Provider's address"
+    },
+    {
+      "key": "customer_name",
+      "label": "Customer's name (person or company)",
+      "required": true
+    },
+    {
+      "key": "customer_address",
+      "label": "Customer's address"
+    },
+    {
+      "key": "start_date",
+      "label": "Start date",
+      "type": "date",
+      "required": true
+    },
+    {
+      "key": "payment_days",
+      "label": "Days allowed to pay the balance after delivery",
+      "type": "number",
+      "default": "15"
+    },
+    {
+      "key": "jurisdiction_city",
+      "label": "City whose courts will have jurisdiction",
+      "required": true
+    },
+    {
+      "key": "agreement_date",
+      "label": "Date of the agreement",
+      "type": "date",
+      "default": "@today"
+    },
+    {
+      "key": "signing_place",
+      "label": "Place of signing",
+      "default_from": "jurisdiction_city"
+    },
+    {
+      "key": "software_service",
+      "label": "Hosted software and service description",
+      "required": true
+    },
+    {
+      "key": "subscription_fee",
+      "label": "Subscription fee per billing period in rupees",
+      "type": "number",
+      "money": true,
+      "required": true
+    },
+    {
+      "key": "billing_period",
+      "label": "Billing period (for example monthly or annually)",
+      "required": true
+    },
+    {
+      "key": "service_availability",
+      "label": "Any agreed service availability target, or state none",
+      "required": true
+    },
+    {
+      "key": "support_response",
+      "label": "Support coverage and response target, or state none",
+      "required": true
+    },
+    {
+      "key": "customer_data",
+      "label": "Customer data handled and agreed responsibilities",
+      "required": true
+    },
+    {
+      "key": "subscription_term",
+      "label": "Subscription length, renewal and non-renewal terms",
+      "required": true
+    },
+    {
+      "key": "termination_terms",
+      "label": "Suspension, termination, notice and refund terms",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "type": "range",
+      "field": "payment_days",
+      "min": 0,
+      "max": 365,
+      "message": "Payment days must be between 0 and 365."
+    },
+    {
+      "type": "positive_number",
+      "field": "subscription_fee",
+      "message": "The subscription fee must be a positive number."
+    }
+  ],
+  "preamble": [
+    "This SAAS AND SOFTWARE SERVICES AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}.",
+    "BETWEEN {{provider_name}}, residing at or having its address at {{provider_address}} (the \"Provider\", which expression includes legal heirs, successors and permitted assigns),",
+    "AND {{customer_name}}, residing at or having its address at {{customer_address}} (the \"Customer\", which expression includes legal heirs, successors and permitted assigns).",
+    "WHEREAS the Provider supplies hosted software and the Customer wishes to subscribe to the service described below.",
+    "WHEREAS the Customer wishes to engage the Provider to provide the services described in this Agreement, and the Provider has agreed to provide them on the terms below.",
+    "NOW, THEREFORE, the Parties agree as follows:"
+  ],
+  "clauses": [
+    {
+      "id": "scope",
+      "title": "Subscription and Access",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Provider will make the hosted software described as {{software_service}} available to the Customer from {{start_date}}. The subscription fee is Rs. {{subscription_fee}} per {{billing_period}}. The Customer may use the service for its internal business purposes, subject to this Agreement."
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "Subscription Term",
+      "risk": "low",
+      "variants": {
+        "balanced": "The subscription begins on {{start_date}} and continues under this arrangement: {{subscription_term}}. Renewal, non-renewal notice, suspension and termination arrangements should be confirmed by the Parties in writing."
+      }
+    },
+    {
+      "id": "payment",
+      "title": "Fee and Payment",
+      "risk": "high",
+      "variants": {
+        "balanced": "The Customer will pay the subscription fee of Rs. {{subscription_fee}} per {{billing_period}} against a valid invoice. Payment is due within {{payment_days}} days after receipt of the invoice. Any tax will be charged as required by applicable law. The Provider will give written notice of any proposed price change before the next billing period."
+      }
+    },
+    {
+      "id": "taxes",
+      "title": "Taxes",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) The Fee is exclusive of GST. If the Provider is registered under GST, the Customer will pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Customer to deduct tax at source (TDS) from any payment, the Customer may deduct it and will give the Provider the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
+      }
+    },
+    {
+      "id": "customer_duties",
+      "title": "Customer Responsibilities",
+      "risk": "low",
+      "variants": {
+        "balanced": "The Customer will provide accurate account information and use the service only as permitted by this Agreement and applicable law. The Customer is responsible for activity through its accounts, subject to any security duties agreed by the Provider."
+      }
+    },
+    {
+      "id": "ip",
+      "title": "Software and Intellectual Property",
+      "risk": "high",
+      "variants": {
+        "balanced": "The Provider and its licensors retain ownership of the software, documentation and related intellectual property. The Customer receives a limited, non-transferable right to access and use the service during the subscription term for the purposes stated in this Agreement. Customer materials and data remain the Customer’s, subject to the permissions needed to provide the service."
+      }
+    },
+    {
+      "id": "availability",
+      "title": "Availability and Support",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The agreed service availability target is {{service_availability}}. Support coverage and response target are {{support_response}}. The Parties should specify the measurement method, maintenance windows, service credits, escalation process and exclusions before signing."
+      }
+    },
+    {
+      "id": "data",
+      "title": "Customer Data and Security",
+      "risk": "high",
+      "variants": {
+        "balanced": "The Customer data involved and the Parties’ agreed responsibilities are: {{customer_data}}. Each Party will handle personal data only as permitted by applicable law and this Agreement. The Parties should specify security measures, retention and deletion, subprocessors, incident notice, and any required data processing terms."
+      }
+    },
+    {
+      "id": "warranties",
+      "title": "Provider Assurances",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Provider will provide the service with reasonable skill and care and will tell the Customer about material service changes that may affect use of the subscribed features."
+      }
+    },
+    {
+      "id": "confidentiality",
+      "title": "Confidentiality",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party will keep the other's non-public business information confidential and use it only for this engagement, during the engagement and for two years after it ends.\n(b) This does not apply to information that is or becomes public without breach of this Agreement, or that a Party must disclose by law."
+      }
+    },
+    {
+      "id": "termination",
+      "title": "Suspension and Termination",
+      "risk": "high",
+      "variants": {
+        "balanced": "The Parties’ agreed arrangements for suspension, termination, notice and any fees or refunds on termination are: {{termination_terms}}. The Parties should specify how customer data will be exported or deleted after termination, subject to legal retention requirements."
+      }
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of Liability",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Parties should expressly agree any financial cap, excluded categories of loss, and exceptions to those limits before signing. No liability cap or exclusion is supplied by this template."
+      }
+    },
+    {
+      "id": "data_protection",
+      "title": "Personal Data and Privacy",
+      "risk": "medium",
+      "variants": {
+        "balanced": "If the Services involve personal data, each Party will handle it only as needed for the Services and in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies. The Customer will make sure it is entitled to share that data, and the Provider will keep it secure and delete or return it when the Services end."
+      }
+    },
+    {
+      "id": "indemnity",
+      "title": "Indemnity",
+      "risk": "high",
+      "variants": {
+        "balanced": "The Parties should expressly agree who will handle third-party claims, notice and defence procedures, and any indemnity obligations before signing. This template does not supply an indemnity amount or scope."
+      }
+    },
+    {
+      "id": "law",
+      "title": "Governing Law and Dispute Resolution",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
+      }
+    },
+    {
+      "id": "notices",
+      "title": "Notices",
+      "risk": "low",
+      "variants": {
+        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+      }
+    },
+    {
+      "id": "general",
+      "title": "General",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) This Agreement is the entire agreement between the Parties about the subscription and hosted software and replaces earlier discussions.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) A failure to enforce a right is not a waiver of it.\n(f) It may be signed in counterparts, including electronically."
+      }
+    },
+    {
+      "id": "stamp",
+      "title": "Stamp Duty",
+      "risk": "low",
+      "variants": {
+        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+      }
+    }
+  ]
+}

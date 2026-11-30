@@ -1,0 +1,309 @@
+{
+  "id": "goods_sale",
+  "name": "One-Time Goods Sale Agreement",
+  "description": "An agreement for a one-time sale and delivery of specified goods, covering quantity, price, delivery, inspection, defects and payment.",
+  "side_a": "Supplier",
+  "side_b": "Buyer",
+  "signatories": [
+    {
+      "role": "Supplier",
+      "name_field": "supplier_name"
+    },
+    {
+      "role": "Buyer",
+      "name_field": "buyer_name"
+    }
+  ],
+  "witnesses": 2,
+  "fields": [
+    {
+      "key": "supplier_name",
+      "label": "Supplier's name",
+      "required": true
+    },
+    {
+      "key": "supplier_address",
+      "label": "Supplier's address"
+    },
+    {
+      "key": "buyer_name",
+      "label": "Buyer's name",
+      "required": true
+    },
+    {
+      "key": "buyer_address",
+      "label": "Buyer's address"
+    },
+    {
+      "key": "goods_description",
+      "label": "Goods or materials to be supplied",
+      "required": true
+    },
+    {
+      "key": "contract_value",
+      "label": "Total sale price in rupees",
+      "type": "number",
+      "money": true,
+      "required": true
+    },
+    {
+      "key": "delivery_days",
+      "label": "Delivery days after order",
+      "type": "number",
+      "default": "7"
+    },
+    {
+      "key": "payment_days",
+      "label": "Days to pay after delivery and invoice",
+      "type": "number",
+      "default": "30"
+    },
+    {
+      "key": "warranty_months",
+      "label": "Warranty period in months",
+      "type": "number",
+      "default": "6"
+    },
+    {
+      "key": "jurisdiction_city",
+      "label": "City whose courts will have jurisdiction",
+      "required": true
+    },
+    {
+      "key": "agreement_date",
+      "label": "Date of the agreement",
+      "type": "date",
+      "default": "@today"
+    },
+    {
+      "key": "signing_place",
+      "label": "Place of signing",
+      "default_from": "jurisdiction_city"
+    },
+    {
+      "key": "quantity",
+      "label": "Quantity and units of goods",
+      "required": true
+    }
+  ],
+  "rules": [
+    {
+      "type": "positive_number",
+      "field": "contract_value",
+      "message": "The supply value must be a positive number."
+    },
+    {
+      "type": "range",
+      "field": "delivery_days",
+      "min": 0,
+      "max": 180,
+      "message": "Delivery time should be between 0 and 180 days."
+    },
+    {
+      "type": "range",
+      "field": "payment_days",
+      "min": 0,
+      "max": 180,
+      "message": "Payment time should be between 0 and 180 days."
+    },
+    {
+      "type": "range",
+      "field": "warranty_months",
+      "min": 0,
+      "max": 60,
+      "message": "The warranty should be between 0 and 60 months."
+    }
+  ],
+  "preamble": [
+    "This SUPPLY AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}",
+    "BETWEEN {{supplier_name}}, having its address at {{supplier_address}} (the \"Supplier\", which expression includes its successors and permitted assigns),",
+    "AND {{buyer_name}}, having its address at {{buyer_address}} (the \"Buyer\", which expression includes its successors and permitted assigns).",
+    "The Supplier and the Buyer are together called the \"Parties\" and individually a \"Party\".",
+    "WHEREAS the Supplier has agreed to sell, and the Buyer has agreed to purchase, the goods described below on the terms of this Agreement.",
+    "NOW, THEREFORE, the Parties agree as follows:"
+  ],
+  "clauses": [
+    {
+      "id": "supply",
+      "title": "Supply of Goods",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Supplier will sell and deliver, and the Buyer will purchase, {{quantity}} of the following goods: {{goods_description}} (the \"Goods\"). The total sale price is Rs. {{contract_value}} (Rupees {{contract_value_words}}). The Buyer’s order is binding once the Supplier confirms it in writing."
+      }
+    },
+    {
+      "id": "price",
+      "title": "Price and Payment",
+      "risk": "high",
+      "variants": {
+        "balanced": "The sale price is Rs. {{contract_value}} (Rupees {{contract_value_words}}). The Buyer will pay within {{payment_days}} days of receiving a valid invoice and delivery of the Goods. Any tax will be charged as required by applicable law."
+      }
+    },
+    {
+      "id": "taxes",
+      "title": "Taxes",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Prices are exclusive of GST. The Buyer will pay GST at the applicable rate against a valid tax invoice.\n(b) If the law requires the Buyer to deduct tax at source, it may do so and will give the Supplier the deduction certificate.\n(c) Each Party is responsible for its own income tax."
+      }
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Supplier will deliver the Goods to the address stated in the order within {{delivery_days}} days after confirming the order, unless the Parties agree to a different delivery date in writing. Each delivery will include a delivery note listing the Goods and quantities. The Supplier will pack the Goods so they reach the Buyer undamaged."
+      }
+    },
+    {
+      "id": "inspection",
+      "title": "Inspection and Rejection",
+      "risk": "medium",
+      "variants": {
+        "a": "(a) The Buyer will inspect each delivery within 3 days of receipt and tell the Supplier in writing about any shortage, damage or defect.\n(b) Goods not rejected within that time are treated as accepted.",
+        "balanced": "(a) The Buyer will inspect each delivery within 7 days of receipt and tell the Supplier in writing about any shortage, damage or defect, with supporting details.\n(b) Goods not rejected within that time are treated as accepted, except for hidden defects covered by the warranty.\n(c) The Supplier will, at its choice, replace or repair rejected Goods or credit their price, at its own cost, within a reasonable time.",
+        "b": "(a) The Buyer may inspect each delivery within 15 days of receipt and reject Goods that are short, damaged, defective or different from the order.\n(b) The Supplier will collect rejected Goods at its own cost and, at the Buyer's choice, replace them or refund their price within 15 days."
+      }
+    },
+    {
+      "id": "warranty",
+      "title": "Quality and Warranty",
+      "risk": "high",
+      "variants": {
+        "a": "(a) The Supplier confirms that the Goods will match the agreed description and be of reasonable quality.\n(b) The Supplier will, at its choice, replace or repair Goods that fail within {{warranty_months}} months of delivery because of a manufacturing defect. This is the Buyer's only remedy for defective Goods.\n(c) The warranty does not cover misuse, wrong storage or normal wear and tear.",
+        "balanced": "(a) The Supplier confirms that the Goods will match the agreed description, be of reasonable quality, be fit for their normal use, and be free from any third-party claims.\n(b) The Supplier will replace or repair, at its own cost, Goods that fail within {{warranty_months}} months of delivery because of a defect in material or workmanship.\n(c) The warranty does not cover misuse, wrong storage or normal wear and tear.",
+        "b": "(a) The Supplier confirms that the Goods will match the agreed description and any samples or specifications, be of good quality, be fit for their intended use, comply with applicable law, and be free from any third-party claims.\n(b) The Supplier will replace or repair, at its own cost and within 15 days, Goods that fail within {{warranty_months}} months of delivery, and will compensate the Buyer for direct losses caused by the defect."
+      }
+    },
+    {
+      "id": "risk",
+      "title": "Risk and Ownership",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) The risk of loss or damage to the Goods passes to the Buyer on delivery.\n(b) Ownership of the Goods passes to the Buyer when the Buyer has paid for them in full."
+      }
+    },
+    {
+      "id": "delay",
+      "title": "Late Delivery",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) If the Supplier delivers late, except for reasons outside its control or caused by the Buyer, the Buyer may claim a reduction of 0.5% of the order value for each full week of delay, up to 5% of that order value.\n(b) If delivery is more than 30 days late, the Buyer may cancel that order without further liability."
+      }
+    },
+    {
+      "id": "forcemajeure",
+      "title": "Events Beyond Control",
+      "risk": "low",
+      "variants": {
+        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. If the event prevents delivery, the Parties will discuss in good faith whether to reschedule or cancel the affected order."
+      }
+    },
+    {
+      "id": "confidentiality",
+      "title": "Confidentiality",
+      "risk": "medium",
+      "variants": {
+        "balanced": "Each Party will keep the other’s non-public business information confidential and use it only for this sale. This duty does not apply to information that is public without breach or that must be disclosed by law."
+      }
+    },
+    {
+      "id": "termination",
+      "title": "Completion and Termination",
+      "risk": "high",
+      "variants": {
+        "balanced": "This Agreement applies to the one-time sale described above. Either Party may cancel an order only as agreed in writing or as permitted by applicable law. Any confirmed order, payment, delivery, inspection or warranty obligations that remain outstanding will continue until completed."
+      }
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of Liability",
+      "risk": "medium",
+      "variants": {
+        "a": "The Supplier's total liability under this Agreement is limited to the price of the Goods that caused the claim, and it is not liable for indirect or consequential losses such as lost profit.",
+        "balanced": "Each Party's total liability for a claim under this Agreement is limited to the value of the order that caused the claim, except for breach of confidentiality, wilful misconduct, or liability that the law does not allow to be limited. Neither Party is liable for indirect or consequential losses.",
+        "b": "The Supplier is liable for all direct losses the Buyer suffers because of defective Goods or late delivery, in addition to the remedies in this Agreement."
+      }
+    },
+    {
+      "id": "compliance",
+      "title": "Compliance with Laws and Standards",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Supplier will make sure that the Goods and their packaging, labelling and sale comply with the laws, licences and standards that apply in India, and will give the Buyer copies of relevant certificates, test reports or licences on request."
+      }
+    },
+    {
+      "id": "ip_branding",
+      "title": "Intellectual Property and Branding",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party keeps its own intellectual property. This Agreement gives the Buyer no right to the Supplier's trademarks or designs, except to resell the Goods in the form supplied.\n(b) Any specifications, artwork or brand material that the Buyer provides remain the Buyer's property, and the Supplier will use them only to make and supply the Goods to the Buyer.\n(c) The Supplier confirms that the Goods do not infringe anyone else's intellectual property rights."
+      }
+    },
+    {
+      "id": "subcontracting",
+      "title": "Subcontracting",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Supplier will not subcontract the making or delivery of the Goods without the Buyer's written consent, and remains responsible for the work of any subcontractor."
+      }
+    },
+    {
+      "id": "recall",
+      "title": "Defects and Recall",
+      "risk": "medium",
+      "variants": {
+        "balanced": "If any batch of Goods turns out to be unsafe or non-compliant, the Supplier will tell the Buyer immediately, cooperate in any recall or withdrawal, and bear the reasonable cost of recalling and replacing the affected Goods."
+      }
+    },
+    {
+      "id": "transit_insurance",
+      "title": "Insurance and Transit",
+      "risk": "low",
+      "variants": {
+        "balanced": "The Supplier will keep the Goods in transit insured against loss and damage up to delivery, and will keep any other insurance that the law or the order requires."
+      }
+    },
+    {
+      "id": "ethics",
+      "title": "Ethical Conduct",
+      "risk": "medium",
+      "variants": {
+        "balanced": "Each Party will follow the laws on bribery and corruption, will not offer or accept improper payments or gifts in connection with this Agreement, and will not use forced or child labour in making or delivering the Goods."
+      }
+    },
+    {
+      "id": "law",
+      "title": "Governing Law and Dispute Resolution",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+      }
+    },
+    {
+      "id": "notices",
+      "title": "Notices",
+      "risk": "low",
+      "variants": {
+        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+      }
+    },
+    {
+      "id": "general",
+      "title": "General",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) This Agreement is the entire agreement between the Parties about the supply of the Goods and replaces earlier discussions.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) A failure to enforce a right is not a waiver of it.\n(f) It may be signed in counterparts, including electronically."
+      }
+    },
+    {
+      "id": "stamp",
+      "title": "Stamp Duty",
+      "risk": "low",
+      "variants": {
+        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+      }
+    }
+  ]
+}

@@ -9,3 +9,4 @@ pypdfium2
 pillow
 pytesseract
 reportlab
+python-docx

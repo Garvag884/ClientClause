@@ -1420,6 +1420,40 @@ Client:   ______________________________    Date: ______________`;
 fetch((window.API_BASE||"")+"/api/health").catch(()=>{});
 let S=null;
 let reviewSourceText="",reviewIssues=[];
+const CC_VERSION_KEY="clientclause.draftVersions.v1";
+function getVersions(){try{return JSON.parse(localStorage.getItem(CC_VERSION_KEY)||"[]").filter(v=>v&&v.type_id===S?.type_id).slice(0,20)}catch(e){return []}}
+function versionSnapshot(label){
+  if(!S)return;
+  const fields={...S.fields};S.field_defs.forEach(f=>{const el=$("f_"+f.key);if(el)fields[f.key]=el.value.trim()});
+  const all=[];try{all.push(...JSON.parse(localStorage.getItem(CC_VERSION_KEY)||"[]"))}catch(e){}
+  all.unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),label:label||"Saved version",type_id:S.type_id,name:S.type_name,fields,variants:{...S.variants},custom:S.custom||{}});
+  try{localStorage.setItem(CC_VERSION_KEY,JSON.stringify(all.slice(0,20)))}catch(e){const m=$("workmsg");if(m)m.textContent="Browser storage is full; this version could not be saved."}
+}
+function saveDraftVersion(){versionSnapshot("Manual save");render();const m=$("workmsg");if(m)m.textContent="Version saved on this device."}
+function compareDraftVersion(){
+  const versions=getVersions(),id=$("versionSelect")?.value,v=versions.find(x=>x.id===id);if(!v)return;
+  const now={...S.fields};S.field_defs.forEach(f=>{const el=$("f_"+f.key);if(el)now[f.key]=el.value.trim()});
+  const changed=S.field_defs.filter(f=>String(v.fields[f.key]??"")!==String(now[f.key]??""));
+  const prefs=Object.keys({...v.variants,...(S.variants||{})}).filter(k=>((v.variants||{})[k]||"balanced")!==((S.variants||{})[k]||"balanced"));
+  const customChanged=JSON.stringify(v.custom||{})!==JSON.stringify(S.custom||{});
+  const box=$("versionCompare");box.innerHTML=changed.length||prefs.length||customChanged?`<b>Changed since this version</b><ul>${changed.map(f=>`<li><b>${esc(f.label)}:</b> “${esc(v.fields[f.key]||"(blank)")}” → “${esc(now[f.key]||"(blank)")}”</li>`).join("")}${prefs.map(k=>`<li>Wording preference changed for ${esc(S.clauses.find(c=>c.id===k)?.title||k)}.</li>`).join("")}${customChanged?"<li>Custom clause edits changed.</li>":""}</ul>`:`No changes since this version.`;
+}
+async function restoreDraftVersion(){
+  const versions=getVersions(),v=versions.find(x=>x.id===$("versionSelect")?.value);if(!v)return;
+  try{const d=await post("/api/build",{type_id:v.type_id,fields:v.fields,variants:v.variants,custom:v.custom});S={...d,variants:v.variants||{},custom:v.custom||{}};render();$("workmsg").textContent="Saved version restored. Save it as a new version after editing."}
+  catch(e){const m=$("workmsg");if(m)m.textContent=e.message}
+}
+async function downloadContract(format){
+  const fields={...S.fields};S.field_defs.forEach(f=>{const el=$("f_"+f.key);if(el)fields[f.key]=el.value.trim()});
+  try{const r=await fetch((window.API_BASE||"")+`/api/${format}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type_id:S.type_id,fields,variants:S.variants||{},custom:S.custom||{}})});if(!r.ok){let d={};try{d=await r.json()}catch(e){}throw new Error(d.detail||"Could not create the file.")};const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(S.type_name||"contract").toLowerCase().replace(/[^a-z0-9]+/g,"-")+ (format==="docx"?".docx":".pdf");a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){const m=$("workmsg");if(m)m.textContent=e.message}
+}
+function renderStateChecklist(){
+ const states=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
+ let remembered="";try{remembered=localStorage.getItem("clientclause.legalState")||""}catch(e){}
+ const state=$("legalState")?.value||remembered;const query=encodeURIComponent(state?`${state} stamp act registration act`:"state stamp act registration act");
+ const box=$("stateChecklist");if(!box)return;
+ box.innerHTML=`<p class="sub">Use the state where the agreement is executed or the relevant property is located. This checklist flags what to verify; it does not decide whether a fee or registration is required.</p><label for="legalState">State / Union Territory</label><select id="legalState" onchange="try{localStorage.setItem('clientclause.legalState',this.value)}catch(e){};renderStateChecklist()"><option value="">Choose a state</option>${states.map(x=>`<option ${x===state?"selected":""}>${esc(x)}</option>`).join("")}</select><ul class="items"><li class="warn"><span class="ico">!</span><span>Confirm the correct instrument classification and current stamp duty with the state authority before signing.</span></li><li class="warn"><span class="ico">!</span><span>Check whether registration, notarisation, witnesses, or a particular execution method applies to this agreement.</span></li><li class="warn"><span class="ico">!</span><span>For electronic signatures or documents executed across states, verify the applicable location and timing rules.</span></li></ul><small>Sources checked 30 Nov 2026: <a target="_blank" rel="noopener" href="https://www.indiacode.nic.in/bitstream/123456789/9184/1/indian_stamp_act_1899.pdf">India Code — Indian Stamp Act, 1899</a>; <a target="_blank" rel="noopener" href="https://www.indiacode.nic.in/bitstream/123456789/5753/1/indian_registration_act_1908_searchable.pdf">India Code — Registration Act, 1908</a>; <a target="_blank" rel="noopener" href="https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=${query}">Search India Code for ${esc(state||"state")}-specific legislation</a>. Confirm amendments and fee schedules with your state registration / stamps department.</small>`;
+}
 function renderReviewResults(d, sourceText){
   reviewSourceText=String(sourceText||d.source_text||"");reviewIssues=arr(d.issues);
   const missing=arr(d.missing_topics),lawyerQs=arr(d.questions_for_lawyer);
@@ -1427,7 +1461,7 @@ function renderReviewResults(d, sourceText){
   h+=`<div class="panel"><h3>Review summary</h3><p>${esc(d.summary)}</p><small>AI issue spotting only — not a legal validation. Have a qualified lawyer review before signing.</small></div>`;
   h+=`<div class="review-controls panel"><h3>Reviewed contract</h3><p class="sub">Edit the contract text and update the review to check the revised wording.</p><button type="button" class="btn btn-outline btn-md" onclick="toggleReviewEdit(true)">Edit reviewed contract</button><div class="review-editbox" id="reviewEditBox" hidden><label for="reviewEditText">Contract text</label><textarea id="reviewEditText" aria-describedby="reviewEditHelp"></textarea><small id="reviewEditHelp">Updating will run the review again on your edited text.</small><div class="reviewbar"><button type="button" class="btn btn-primary btn-md" onclick="updateReviewedContract()">Update review</button><button type="button" class="btn btn-outline btn-md" onclick="toggleReviewEdit(false)">Cancel</button></div></div></div>`;
   h+=`<div class="review-controls" style="display:flex;justify-content:flex-end"><button type="button" class="btn btn-outline btn-md" onclick="printReview()">Print / Save as PDF</button></div>`;
-  if(reviewIssues.length)h+=reviewIssues.map(i=>`<article class="issue"><span class="badge badge-${esc(i.priority)}">${esc(i.priority)} priority · ${esc(i.category)}</span><h4>${esc(i.title)}</h4>${i.excerpt?`<p><b>Text:</b> "${esc(i.excerpt)}"</p>`:""}<p><b>Why it may matter:</b> ${esc(i.why_it_matters)}</p><p><b>Suggested next step:</b> ${esc(i.suggestion)}</p></article>`).join("");
+  if(reviewIssues.length)h+=reviewIssues.map(i=>`<article class="issue"><span class="badge badge-${esc(i.priority)}">${esc(i.priority)} priority · ${esc(i.category)}</span><h4>${esc(i.title)}</h4>${i.excerpt?`<p><b>Relevant passage:</b> “${esc(i.excerpt)}”</p>`:`<p><b>Relevant passage:</b> This point appears to be missing; no text was quoted.</p>`}<p><b>Why it may matter:</b> ${esc(i.why_it_matters)}</p><p><b>What to clarify:</b> ${esc(i.suggestion)}</p></article>`).join("");
   else h+=`<div class="issue">No specific issues were returned. This is not a legal validation.</div>`;
   if(missing.length)h+=`<div class="panel"><h3>Topics to check</h3><ul style="margin-top:8px;padding-left:18px">${missing.map(x=>`<li style="font-size:14px;color:var(--text-secondary);margin-bottom:4px">${esc(x)}</li>`).join("")}</ul></div>`;
   if(lawyerQs.length)h+=`<div class="panel"><h3>Questions for a lawyer</h3><ul style="margin-top:8px;padding-left:18px">${lawyerQs.map(x=>`<li style="font-size:14px;color:var(--text-secondary);margin-bottom:4px">${esc(x)}</li>`).join("")}</ul></div>`;
@@ -1603,19 +1637,34 @@ const post=(url,body)=>api(url,{method:"POST",headers:{"Content-Type":"applicati
 const arr=x=>Array.isArray(x)?x:[];
 
 /* ── Draft ── */
+let pendingDraftText="",pendingIntake=null;
+function showDraftIntake(text,data){
+  pendingDraftText=text;pendingIntake=data;const missing=arr(data.missing);
+  const host=$("msg");host.className="msg-error";host.innerHTML=`<div class="panel" style="text-align:left"><h3>A few details would make this draft more complete</h3><p class="sub">Answer what you can. Leave anything undecided blank and it will remain clearly marked in the draft.</p>${missing.map(f=>`<label for="intake_${esc(f.key)}">${esc(f.label)}${f.required?" *":""}</label><input id="intake_${esc(f.key)}" type="${f.type==="date"?"date":"text"}" placeholder="Leave blank if not decided">`).join("")}<div class="row"><button type="button" class="btn btn-primary btn-md" onclick="continueDraft()">Continue to draft</button><button type="button" class="btn btn-outline btn-md" onclick="cancelDraftIntake()">Back</button></div></div>`;
+  host.scrollIntoView({behavior:smooth(),block:"center"});
+}
+function cancelDraftIntake(){pendingDraftText="";pendingIntake=null;$("msg").textContent="";$("go").disabled=false;$("go").textContent="Draft contract"}
+async function continueDraft(){
+  if(!pendingIntake)return;const fields={...pendingIntake.fields};$("go").disabled=true;$("go").textContent="Drafting…";
+  arr(pendingIntake.missing).forEach(f=>{const el=$("intake_"+f.key);if(el&&el.value.trim())fields[f.key]=el.value.trim()});
+  const text=pendingDraftText,type_id=pendingIntake.type_id;pendingIntake=null;pendingDraftText="";
+  try{S=await post("/api/draft",{text,fields,type_id});S.variants={};render();document.body.classList.add("has-draft");$("work").scrollIntoView({behavior:smooth()})}
+  catch(e){$("msg").textContent=e.message;$("go").disabled=false;$("go").textContent="Draft contract"}
+}
 async function draft(){
   if($("go").disabled) return;
   const text=$("desc").value.trim();
   if(!text){$("msg").textContent="Describe your agreement first, or try one of the examples above.";$("desc").focus();return;}
   if(text.length<25){$("msg").textContent="Add a few more details: who is involved, what is being done, how much, and for how long.";$("desc").focus();return;}
-  $("msg").textContent="";$("go").disabled=true;$("go").textContent="Drafting…";
+  $("msg").textContent="";$("go").disabled=true;$("go").textContent="Checking details…";
   try{
-    S=await post("/api/draft",{text});S.variants={};render();
-    document.body.classList.add("has-draft");
-    $("work").scrollIntoView({behavior:smooth()});
+    const intake=await post("/api/intake",{text});
+    if(arr(intake.missing).length){showDraftIntake(text,intake);return;}
+    S=await post("/api/draft",{text,fields:intake.fields||{},type_id:intake.type_id});S.variants={};render();
+    document.body.classList.add("has-draft");$("work").scrollIntoView({behavior:smooth()});
   }catch(e){$("msg").textContent=e.message;}
   finally{
-    $("go").disabled=false;
+    if(!pendingIntake)$("go").disabled=false;
     $("go").innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Draft contract';
   }
 }
@@ -1744,6 +1793,21 @@ async function makeBetter(){
   finally{clearTimeout(timeoutId);clearTimeout(progressId);btn.disabled=false;btn.textContent="Rewrite my own text";}
 }
 
+async function polishCurrentDraft(){
+  const out=$("polishout");if(!out||!S)return;
+  versionSnapshot("Before wording improvement");
+  const text=[...S.preamble,...S.clauses.map(c=>`${c.number}. ${c.title}\n${c.text}`),S.signature.closing].join("\n\n");
+  out.innerHTML='<p class="sub" role="status">Improving clarity and consistency while preserving the stated terms…</p>';
+  try{
+    const d=await post("/api/review/improve",{text,issues:[]});
+    out.innerHTML=`<div class="issue"><b>Clearer wording draft</b><p>${esc(d.change_summary)}</p><small>Compare this version against the structured draft. No change is applied automatically.</small>${arr(d.open_questions).length?`<p><b>Still needs input</b></p><ul>${arr(d.open_questions).map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`:""}<textarea id="polishedDraft" aria-label="Polished contract text" style="width:100%;min-height:360px;margin-top:12px;padding:14px;border:1.5px solid var(--border-strong);border-radius:var(--radius-md);font:14px/1.65 Georgia,serif">${esc(d.revised_text)}</textarea><button type="button" class="btn btn-outline btn-md" onclick="downloadPolished()">Download polished text</button></div>`;
+  }catch(e){out.innerHTML=`<p class="msg-error" role="alert">${esc(e.message)}</p>`}
+}
+function downloadPolished(){
+  const text=$("polishedDraft")?.value||"";if(!text)return;
+  const blob=new Blob([text],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="clientclause-polished-draft.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 async function copyImproved(){
   const m=$("reviewmsg");
   try{await navigator.clipboard.writeText($("improvedtext").value);m.className="msg-error msg-ok";m.textContent="Revised draft copied.";}
@@ -1765,6 +1829,7 @@ $("reviewfileclear").addEventListener("click",()=>{$("reviewfile").value="";sync
 
 /* ── Rebuild ── */
 async function rebuild(){
+  versionSnapshot("Before edit");
   S.field_defs.forEach(f=>{const el=$("f_"+f.key);if(el)S.fields[f.key]=el.value.trim();});
   const y=window.scrollY;
   try{const d=await post("/api/build",{type_id:S.type_id,fields:S.fields,variants:S.variants,custom:S.custom||{}});S={...S,...d};render();window.scrollTo(0,y);}
@@ -1823,12 +1888,18 @@ function render(){
   banner.innerHTML=`<div class="page-banner"><div class="container page-banner-inner"><div><h2>${esc(s.type_name)}</h2><p>Edit the fields in the sidebar, then update the contract.</p></div><button class="btn btn-ghost-dark btn-md" onclick="backToChoice()">← Back</button></div></div>`;
   $("work").parentNode.insertBefore(banner,$("work"));
 
-  let h=`<aside class="side noprint"><div class="panel"><h3>${esc(s.type_name)}</h3><p class="sub">Edit details, then update.</p>`;
+  let h=`<aside class="side noprint"><div class="panel"><h3>${esc(s.type_name)}</h3><p class="sub">Guided intake · fill the key details below. Items left blank or marked in brackets remain undecided.</p>`;
   s.field_defs.forEach(f=>{
     const v=s.fields[f.key]??"",need=f.required&&!String(v).trim();
     h+=`<label for="f_${f.key}">${esc(f.label)}${f.required?" *":""}</label><input id="f_${f.key}" ${f.type==="date"?'type="date"':'type="text"'} class="${need?"need":""}" value="${esc(v)}">`;
   });
-  h+=`<div class="row"><button class="btn btn-primary btn-md" onclick="rebuild()">Update contract</button><button class="btn btn-outline btn-md" onclick="window.print()">Print / PDF</button></div><div class="msg-error" id="workmsg" role="alert" style="text-align:left"></div></div>`;
+  const defaults=s.report.filter(r=>r.message.startsWith("Standard defaults were filled in for:"));
+  if(defaults.length)h+=`<div class="issue"><b>Still to decide</b><p>${esc(defaults.map(r=>r.message.replace(/^Standard defaults were filled in for: /,"").replace(/\. Review them before signing\.?$/,"")).join("; "))}</p><small>These are template defaults, not terms you confirmed. Review and change them in the fields above.</small></div>`;
+  const versions=getVersions();
+  h+=`<div class="row"><button class="btn btn-primary btn-md" onclick="rebuild()">Update contract</button><button class="btn btn-outline btn-md" onclick="downloadContract('pdf')">Download PDF</button><button class="btn btn-outline btn-md" onclick="downloadContract('docx')">Download Word</button></div><div class="msg-error" id="workmsg" role="alert" style="text-align:left"></div></div>`;
+  h+=`<div class="panel"><h3>Draft versions</h3><p class="sub">Versions stay in this browser on this device.</p><button type="button" class="btn btn-outline btn-md" onclick="saveDraftVersion()">Save version</button>${versions.length?`<label for="versionSelect">Saved versions</label><select id="versionSelect">${versions.map(v=>`<option value="${esc(v.id)}">${esc(v.label)} · ${new Date(v.at).toLocaleString()}</option>`).join("")}</select><div class="row"><button class="btn btn-outline btn-md" onclick="compareDraftVersion()">Compare with current</button><button class="btn btn-outline btn-md" onclick="restoreDraftVersion()">Restore</button></div><div id="versionCompare" class="sub"></div>`:`<p class="sub">No saved versions yet.</p>`}</div>`;
+  h+=`<div class="panel"><h3>Local requirements checklist</h3><div id="stateChecklist"></div></div>`;
+  h+=`<div class="panel"><h3>Improve the wording</h3><p class="sub">Create a clearer, more consistent version while keeping the stated deal terms. Review every change before using it.</p><button type="button" class="btn btn-outline btn-md" onclick="polishCurrentDraft()">Polish draft language</button><div id="polishout"></div></div>`;
   h+=`<div class="panel"><div class="status"><span class="dot ${head[1]}"></span>${head[0]}</div><ul class="items">${[...errs,...warns,...s.report.filter(r=>r.level==="ok")].map(item).join("")}</ul></div></aside>`;
   h+=`<article class="paper" id="paper"><h2>${esc(s.type_name)}</h2><p class="docmeta">Agreement between the parties identified below</p>`;
   s.preamble.forEach((p,i)=>{h+=`<p class="pre"${i===0?' id="c0"':''}>${rich(p)}</p>`;});
@@ -1843,6 +1914,7 @@ function render(){
 
   $("work").innerHTML=h;
   $("work").hidden=false;
+  renderStateChecklist();
 }
 </script>
 <script src="voice.js"></script>

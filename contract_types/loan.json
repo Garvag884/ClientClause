@@ -60,6 +60,36 @@
       "required": true
     },
     {
+      "key": "repayment_schedule",
+      "label": "Repayment schedule (instalment amounts and due dates)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "late_payment_grace_days",
+      "label": "Days after an instalment due date before late interest applies",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "late_interest_percent",
+      "label": "Monthly interest on overdue instalments (enter 0 for none)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "missed_installments_to_default",
+      "label": "Consecutive missed instalments before default notice",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "default_cure_days",
+      "label": "Days to cure a notified payment default",
+      "type": "number",
+      "required": true
+    },
+    {
       "key": "purpose",
       "label": "What the loan is for",
       "default": "the Borrower's personal needs"
@@ -100,6 +130,34 @@
       "min": 0,
       "max": 36,
       "message": "The interest rate should be between 0 and 36 percent a year."
+    },
+    {
+      "type": "range",
+      "field": "late_payment_grace_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days after an instalment due date before late interest applies must be between 0 and 365."
+    },
+    {
+      "type": "range",
+      "field": "late_interest_percent",
+      "min": 0,
+      "max": 100,
+      "message": "Monthly interest on overdue instalments (enter 0 for none) must be between 0 and 100."
+    },
+    {
+      "type": "range",
+      "field": "missed_installments_to_default",
+      "min": 1,
+      "max": 24,
+      "message": "Consecutive missed instalments before default notice must be between 1 and 24."
+    },
+    {
+      "type": "range",
+      "field": "default_cure_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days to cure a notified payment default must be between 0 and 365."
     }
   ],
   "preamble": [
@@ -116,7 +174,7 @@
       "title": "The Loan",
       "risk": "high",
       "variants": {
-        "balanced": "(a) The Lender lends to the Borrower Rs. {{loan_amount}} (Rupees {{loan_amount_words}}) (the \"Loan\").\n(b) The Lender will pay the Loan by bank transfer or another traceable method to the Borrower's bank account, and the Borrower confirms by signing this Agreement that it has received the Loan, or will receive it on the date the transfer is made.\n(c) The Borrower will use the Loan only for {{purpose}} and not for any unlawful purpose."
+        "balanced": "(a) The Lender lends to the Borrower Rs. {{loan_amount}} (Rupees {{loan_amount_words}}) (the \"Loan\").\n(b) The Lender shall pay the Loan by bank transfer or another traceable method to the Borrower's bank account, and the Borrower confirms by signing this Agreement that it has received the Loan, or shall receive it on the date the transfer is made.\n(c) The Borrower shall use the Loan only for {{purpose}} and not for any unlawful purpose."
       }
     },
     {
@@ -134,7 +192,7 @@
       "title": "Repayment",
       "risk": "high",
       "variants": {
-        "balanced": "(a) The Borrower will repay the Loan, with interest, in equal monthly instalments over {{tenure_months}} months, the first instalment falling due on {{first_repayment_date}} and each later one on the same day of each following month.\n(b) Each instalment is the total of the principal and interest divided by the number of months, and the Parties will record the instalment amount in writing, such as in a message or a signed schedule, when the Loan is paid.\n(c) The Borrower will pay by bank transfer or another traceable method, and the Lender will confirm each payment in writing or by the bank record."
+        "balanced": "(a) The Borrower shall repay the Loan and agreed interest according to this written schedule: {{repayment_schedule}}.\n(b) The Parties shall confirm the schedule before the Loan is disbursed. No instalment amount, payment frequency or calculation method is implied if it is not stated in the schedule.\n(c) The Borrower shall pay by bank transfer or another traceable method. The Lender shall confirm each payment in writing or by bank record."
       }
     },
     {
@@ -142,9 +200,9 @@
       "title": "Early Repayment",
       "risk": "medium",
       "variants": {
-        "a": "The Borrower may repay the Loan early only with the Lender's written consent, and will then also pay the interest due for the whole month in which it pays.",
+        "a": "The Borrower may repay the Loan early only with the Lender's written consent, and shall then also pay the interest due for the whole month in which it pays.",
         "balanced": "The Borrower may repay all or part of the Loan early at any time without any penalty. Interest stops on the amount repaid from the date of repayment.",
-        "b": "The Borrower may repay all or part of the Loan early at any time without any penalty or extra charge, and the Lender will confirm the payment in writing within 7 days."
+        "b": "The Borrower may repay all or part of the Loan early at any time without any penalty or extra charge, and the Lender shall confirm the payment in writing within 7 days."
       }
     },
     {
@@ -153,8 +211,8 @@
       "risk": "medium",
       "variants": {
         "a": "An instalment not paid within 3 days of its due date carries a late charge of 2% per month on the overdue amount until it is paid.",
-        "balanced": "An instalment not paid within 7 days of its due date carries a late charge of 1% per month on the overdue amount until it is paid.",
-        "b": "An instalment not paid within 15 days of its due date carries a late charge of 0.5% per month on the overdue amount until it is paid. The Lender will first give a written reminder."
+        "balanced": "An instalment not paid within {{late_payment_grace_days}} days of its due date shall carry any late interest agreed by the Parties, at {{late_interest_percent}}% per month on the overdue amount.",
+        "b": "An instalment not paid within 15 days of its due date carries a late charge of 0.5% per month on the overdue amount until it is paid. The Lender shall first give a written reminder."
       }
     },
     {
@@ -163,8 +221,8 @@
       "risk": "high",
       "variants": {
         "a": "If the Borrower misses one instalment and does not pay it within 7 days after a written reminder, the Lender may demand immediate repayment of the whole outstanding amount.",
-        "balanced": "If the Borrower misses two instalments in a row and does not pay them within 15 days after a written notice, the Lender may demand immediate repayment of the whole outstanding amount.",
-        "b": "If the Borrower misses three instalments in a row and does not pay them within 30 days after a written notice, the Lender may demand repayment of the whole outstanding amount. The Lender will first discuss a revised repayment plan in good faith."
+        "balanced": "If the Borrower misses {{missed_installments_to_default}} consecutive instalments and does not cure the default within {{default_cure_days}} days after written notice, the Lender may demand repayment of the outstanding amount, subject to applicable law.",
+        "b": "If the Borrower misses three instalments in a row and does not pay them within 30 days after a written notice, the Lender may demand repayment of the whole outstanding amount. The Lender shall first discuss a revised repayment plan in good faith."
       }
     },
     {
@@ -172,7 +230,7 @@
       "title": "Borrower's Assurances",
       "risk": "medium",
       "variants": {
-        "balanced": "The Borrower confirms that the information it has given about itself is true, and that it will tell the Lender promptly if its address or contact details change, or if it cannot pay an instalment on time."
+        "balanced": "The Borrower confirms that the information it has given about itself is true, and that it shall tell the Lender promptly if its address or contact details change, or if it anticipates difficulty paying an instalment when due."
       }
     },
     {
@@ -180,7 +238,7 @@
       "title": "Records",
       "risk": "low",
       "variants": {
-        "balanced": "Each Party will keep records of the Loan and each payment, such as bank statements and messages, and will give the other a copy on request. The Lender will give a written confirmation when the Loan has been repaid in full."
+        "balanced": "Each Party shall keep records of the Loan and each payment, such as bank statements and messages, and shall give the other a copy on request. The Lender shall give a written confirmation when the Loan has been repaid in full."
       }
     },
     {
@@ -196,7 +254,7 @@
       "title": "Mode of Payment",
       "risk": "medium",
       "variants": {
-        "balanced": "The Loan and every repayment will be made through a bank transfer or another traceable banking method, and not in cash, so that each payment can be proved. The Parties will keep the transaction records."
+        "balanced": "The Loan and every repayment shall be made through a bank transfer or another traceable banking method, and not in cash, so that each payment can be proved. The Parties shall keep the transaction records."
       }
     },
     {
@@ -204,7 +262,7 @@
       "title": "Taxes on Interest",
       "risk": "low",
       "variants": {
-        "balanced": "The Lender is responsible for any income tax on the interest it earns, and will deduct tax at source from interest where the law requires. Each Party will keep the records needed for its own tax filings."
+        "balanced": "The Lender is responsible for any income tax on the interest it earns, and shall deduct tax at source from interest where the law requires. Each Party shall keep the records needed for its own tax filings."
       }
     },
     {
@@ -212,7 +270,7 @@
       "title": "Death or Incapacity",
       "risk": "medium",
       "variants": {
-        "balanced": "If the Borrower dies, the unpaid amount remains payable from the Borrower's estate, and the Parties will treat the Borrower's legal heirs in good faith, within the limits of the law. If the Lender dies, the Borrower will repay the Lender's legal heirs on the same terms, after they provide proof of their entitlement."
+        "balanced": "If the Borrower dies, the unpaid amount remains payable from the Borrower's estate, and the Parties shall treat the Borrower's legal heirs in good faith, within the limits of the law. If the Lender dies, the Borrower shall repay the Lender's legal heirs on the same terms, after they provide proof of their entitlement."
       }
     },
     {
@@ -228,9 +286,9 @@
       "title": "Costs of Recovery",
       "risk": "medium",
       "variants": {
-        "a": "If the Lender needs to take legal steps to recover an overdue amount, the Borrower will pay the Lender's reasonable legal costs.",
-        "balanced": "If the Lender needs to take legal steps to recover an overdue amount, the Borrower will pay the reasonable costs of recovery that a court awards.",
-        "b": "Each Party will bear its own costs of any legal steps unless a court orders otherwise."
+        "a": "If the Lender needs to take legal steps to recover an overdue amount, the Borrower shall pay the Lender's reasonable legal costs.",
+        "balanced": "If the Lender needs to take legal steps to recover an overdue amount, the Borrower shall pay the reasonable costs of recovery that a court awards.",
+        "b": "Each Party shall bear its own costs of any legal steps unless a court orders otherwise."
       }
     },
     {
@@ -238,7 +296,7 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
       }
     },
     {
@@ -246,7 +304,23 @@
       "title": "Notices",
       "risk": "low",
       "variants": {
-        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address or phone number that the Parties have confirmed in writing. A notice sent by email or message is treated as received on the next working day."
+        "balanced": "Notices under this Agreement shall be in writing and sent to the addresses at the start of this Agreement, or to an email address or phone number that the Parties have confirmed in writing. The sender shall retain reasonable evidence of delivery."
+      }
+    },
+    {
+      "id": "security",
+      "title": "Security",
+      "risk": "low",
+      "variants": {
+        "balanced": "This Agreement does not by itself create a mortgage, pledge, guarantee or other security interest. Any security arrangement shall be set out in a separate written instrument signed by the affected parties."
+      }
+    },
+    {
+      "id": "written_records",
+      "title": "Written Approvals and Records",
+      "risk": "low",
+      "variants": {
+        "balanced": "Each Party shall retain copies of written approvals, instructions, notices, invoices and payment records relevant to this Agreement. A record of an operational instruction does not amend this Agreement unless the change is made in the manner required by the General clause."
       }
     },
     {
@@ -262,7 +336,7 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be borne by the Borrower unless the Parties agree otherwise in writing."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
   ]

@@ -93,7 +93,7 @@
       "title": "Obligations of Each Party",
       "risk": "high",
       "variants": {
-        "balanced": "Each Party, as Receiving Party, will protect the other's Confidential Information with at least reasonable care, use it only for the Purpose, and not disclose it to anyone except as this Agreement allows."
+        "balanced": "Each Party, as Receiving Party, shall protect the other's Confidential Information with at least reasonable care, use it only for the Purpose, and not disclose it to anyone except as this Agreement allows."
       }
     },
     {
@@ -101,7 +101,7 @@
       "title": "Permitted Disclosures",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) A Receiving Party may share Confidential Information with its directors, employees and professional advisers who need to know it for the Purpose and who are bound by confidentiality duties at least as strict as this Agreement. It is responsible for any breach by them.\n(b) If the law, a court or a government authority requires disclosure, the Receiving Party will, where lawful, give the Disclosing Party prompt written notice and disclose only what is required."
+        "balanced": "(a) A Receiving Party may share Confidential Information with its directors, employees and professional advisers who need to know it for the Purpose and who are bound by confidentiality duties at least as strict as this Agreement. It is responsible for any breach by them.\n(b) If the law, a court or a government authority requires disclosure, the Receiving Party shall, where lawful, give the Disclosing Party prompt written notice and disclose only what is required."
       }
     },
     {
@@ -125,7 +125,7 @@
       "title": "Notice of Unauthorised Use",
       "risk": "medium",
       "variants": {
-        "balanced": "A Receiving Party will tell the Disclosing Party promptly in writing if it becomes aware of any unauthorised use or disclosure of the Confidential Information, and will cooperate to limit the harm."
+        "balanced": "A Receiving Party shall tell the Disclosing Party promptly in writing if it becomes aware of any unauthorised use or disclosure of the Confidential Information, and shall cooperate to limit the harm."
       }
     },
     {
@@ -133,7 +133,7 @@
       "title": "Return or Destruction",
       "risk": "low",
       "variants": {
-        "balanced": "On written request, or when the Purpose ends, each Party will return or delete the other's Confidential Information and confirm this in writing, except for copies it must keep by law or in routine backups, which remain subject to this Agreement."
+        "balanced": "On written request, or when the Purpose ends, each Party shall return or delete the other's Confidential Information and confirm this in writing, except for copies it shall keep by law or in routine backups, which remain subject to this Agreement."
       }
     },
     {
@@ -157,7 +157,7 @@
       "title": "Security Measures",
       "risk": "medium",
       "variants": {
-        "balanced": "Each Party, as Receiving Party, will keep the other's Confidential Information secure, limit copies to what the Purpose needs, keep it separate from its other material where possible, and label copies as confidential."
+        "balanced": "Each Party, as Receiving Party, shall keep the other's Confidential Information secure, limit copies to what the Purpose needs, keep it separate from its other material where possible, and label copies as confidential."
       }
     },
     {
@@ -165,7 +165,7 @@
       "title": "No Reverse Engineering",
       "risk": "medium",
       "variants": {
-        "balanced": "Neither Party will copy, reverse engineer, decompile or analyse any prototype, software, sample or product shared by the other in order to find out how it works or to make something similar, except as the other Party permits in writing."
+        "balanced": "Neither Party shall copy, reverse engineer, decompile or analyse any prototype, software, sample or product shared by the other in order to find out how it works or to make something similar, except as the other Party permits in writing."
       }
     },
     {
@@ -173,7 +173,7 @@
       "title": "No Public Statements",
       "risk": "low",
       "variants": {
-        "balanced": "Neither Party will announce or publicise the fact of these discussions, or use the other Party's name or logo, without its written consent."
+        "balanced": "Neither Party shall announce or publicise the fact of these discussions, or use the other Party's name or logo, without its written consent."
       }
     },
     {
@@ -181,7 +181,7 @@
       "title": "Personal Data",
       "risk": "medium",
       "variants": {
-        "balanced": "If a Party shares personal data as Confidential Information, the Receiving Party will use it only for the Purpose, keep it secure, and handle it in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies."
+        "balanced": "If a Party shares personal data as Confidential Information, the Receiving Party shall use it only for the Purpose, keep it secure, and handle it in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies."
       }
     },
     {
@@ -197,7 +197,7 @@
       "title": "Notices",
       "risk": "low",
       "variants": {
-        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+        "balanced": "Notices under this Agreement shall be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. The sender shall retain reasonable evidence of delivery."
       }
     },
     {
@@ -205,7 +205,23 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+      }
+    },
+    {
+      "id": "no_commitment",
+      "title": "No Commitment to Proceed",
+      "risk": "low",
+      "variants": {
+        "balanced": "Neither Party is required by this Agreement to proceed with a proposed transaction, make an offer, or disclose any particular information. Disclosure of Confidential Information does not grant a licence or other right except as expressly stated in this Agreement."
+      }
+    },
+    {
+      "id": "written_records",
+      "title": "Written Approvals and Records",
+      "risk": "low",
+      "variants": {
+        "balanced": "Each Party shall retain copies of written approvals, instructions, notices, invoices and payment records relevant to this Agreement. A record of an operational instruction does not amend this Agreement unless the change is made in the manner required by the General clause."
       }
     },
     {
@@ -221,7 +237,7 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
   ]

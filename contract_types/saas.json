@@ -52,6 +52,12 @@
       "required": true
     },
     {
+      "key": "confidentiality_years",
+      "label": "Confidentiality period after the engagement, in years",
+      "type": "number",
+      "required": true
+    },
+    {
       "key": "agreement_date",
       "label": "Date of the agreement",
       "type": "date",
@@ -117,6 +123,13 @@
       "type": "positive_number",
       "field": "subscription_fee",
       "message": "The subscription fee must be a positive number."
+    },
+    {
+      "type": "range",
+      "field": "confidentiality_years",
+      "min": 1,
+      "max": 25,
+      "message": "The confidentiality period must be between 1 and 25 years."
     }
   ],
   "preamble": [
@@ -133,7 +146,7 @@
       "title": "Subscription and Access",
       "risk": "medium",
       "variants": {
-        "balanced": "The Provider will make the hosted software described as {{software_service}} available to the Customer from {{start_date}}. The subscription fee is Rs. {{subscription_fee}} per {{billing_period}}. The Customer may use the service for its internal business purposes, subject to this Agreement."
+        "balanced": "The Provider shall make the hosted software described as {{software_service}} available to the Customer from {{start_date}}. The subscription fee is Rs. {{subscription_fee}} per {{billing_period}}. The Customer may use the service for its internal business purposes, subject to this Agreement."
       }
     },
     {
@@ -149,7 +162,7 @@
       "title": "Fee and Payment",
       "risk": "high",
       "variants": {
-        "balanced": "The Customer will pay the subscription fee of Rs. {{subscription_fee}} per {{billing_period}} against a valid invoice. Payment is due within {{payment_days}} days after receipt of the invoice. Any tax will be charged as required by applicable law. The Provider will give written notice of any proposed price change before the next billing period."
+        "balanced": "The Customer shall pay the subscription fee of Rs. {{subscription_fee}} per {{billing_period}} against a valid invoice. Payment is due within {{payment_days}} days after receipt of the invoice. Any tax shall be charged as required by applicable law. The Provider shall give written notice of any proposed price change before the next billing period."
       }
     },
     {
@@ -157,7 +170,7 @@
       "title": "Taxes",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Fee is exclusive of GST. If the Provider is registered under GST, the Customer will pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Customer to deduct tax at source (TDS) from any payment, the Customer may deduct it and will give the Provider the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
+        "balanced": "(a) The Fee is exclusive of GST. If the Provider is registered under GST, the Customer shall pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Customer to deduct tax at source (TDS) from any payment, the Customer may deduct it and shall give the Provider the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
       }
     },
     {
@@ -165,7 +178,7 @@
       "title": "Customer Responsibilities",
       "risk": "low",
       "variants": {
-        "balanced": "The Customer will provide accurate account information and use the service only as permitted by this Agreement and applicable law. The Customer is responsible for activity through its accounts, subject to any security duties agreed by the Provider."
+        "balanced": "The Customer shall provide accurate account information and use the service only as permitted by this Agreement and applicable law. The Customer is responsible for activity through its accounts, subject to any security duties agreed by the Provider."
       }
     },
     {
@@ -189,7 +202,7 @@
       "title": "Customer Data and Security",
       "risk": "high",
       "variants": {
-        "balanced": "The Customer data involved and the Parties’ agreed responsibilities are: {{customer_data}}. Each Party will handle personal data only as permitted by applicable law and this Agreement. The Parties should specify security measures, retention and deletion, subprocessors, incident notice, and any required data processing terms."
+        "balanced": "The Customer data involved and the Parties’ agreed responsibilities are: {{customer_data}}. Each Party shall handle personal data only as permitted by applicable law and this Agreement. The Parties should specify security measures, retention and deletion, subprocessors, incident notice, and any required data processing terms."
       }
     },
     {
@@ -197,7 +210,7 @@
       "title": "Provider Assurances",
       "risk": "medium",
       "variants": {
-        "balanced": "The Provider will provide the service with reasonable skill and care and will tell the Customer about material service changes that may affect use of the subscribed features."
+        "balanced": "The Provider shall provide the service with reasonable skill and care and shall tell the Customer about material service changes that may affect use of the subscribed features."
       }
     },
     {
@@ -205,7 +218,7 @@
       "title": "Confidentiality",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) Each Party will keep the other's non-public business information confidential and use it only for this engagement, during the engagement and for two years after it ends.\n(b) This does not apply to information that is or becomes public without breach of this Agreement, or that a Party must disclose by law."
+        "balanced": "(a) Each Party shall keep the other's non-public business information confidential and use it only for this engagement, during the engagement and for {{confidentiality_years}} years after it ends.\n(b) This does not apply to information that is or becomes public without breach of this Agreement, or that a Party is required to disclose by law."
       }
     },
     {
@@ -213,7 +226,7 @@
       "title": "Suspension and Termination",
       "risk": "high",
       "variants": {
-        "balanced": "The Parties’ agreed arrangements for suspension, termination, notice and any fees or refunds on termination are: {{termination_terms}}. The Parties should specify how customer data will be exported or deleted after termination, subject to legal retention requirements."
+        "balanced": "The Parties’ agreed arrangements for suspension, termination, notice and any fees or refunds on termination are: {{termination_terms}}. The Parties should specify how customer data shall be exported or deleted after termination, subject to legal retention requirements."
       }
     },
     {
@@ -229,7 +242,7 @@
       "title": "Personal Data and Privacy",
       "risk": "medium",
       "variants": {
-        "balanced": "If the Services involve personal data, each Party will handle it only as needed for the Services and in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies. The Customer will make sure it is entitled to share that data, and the Provider will keep it secure and delete or return it when the Services end."
+        "balanced": "If the Services involve personal data, each Party shall handle it only as needed for the Services and in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies. The Customer shall make sure it is entitled to share that data, and the Provider shall keep it secure and delete or return it when the Services end."
       }
     },
     {
@@ -237,7 +250,7 @@
       "title": "Indemnity",
       "risk": "high",
       "variants": {
-        "balanced": "The Parties should expressly agree who will handle third-party claims, notice and defence procedures, and any indemnity obligations before signing. This template does not supply an indemnity amount or scope."
+        "balanced": "The Parties should expressly agree who shall handle third-party claims, notice and defence procedures, and any indemnity obligations before signing. This template does not supply an indemnity amount or scope."
       }
     },
     {
@@ -245,7 +258,7 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
       }
     },
     {
@@ -253,7 +266,23 @@
       "title": "Notices",
       "risk": "low",
       "variants": {
-        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+        "balanced": "Notices under this Agreement shall be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. The sender shall retain reasonable evidence of delivery."
+      }
+    },
+    {
+      "id": "service_changes",
+      "title": "Service Changes and Maintenance",
+      "risk": "low",
+      "variants": {
+        "balanced": "The Provider shall describe any material change to the Service and planned maintenance that may materially affect access, giving notice where reasonably practicable. Any service level, service credit or remedy for a material reduction in functionality shall be the one expressly stated in the Availability and Support or Termination clause."
+      }
+    },
+    {
+      "id": "written_records",
+      "title": "Written Approvals and Records",
+      "risk": "low",
+      "variants": {
+        "balanced": "Each Party shall retain copies of written approvals, instructions, notices, invoices and payment records relevant to this Agreement. A record of an operational instruction does not amend this Agreement unless the change is made in the manner required by the General clause."
       }
     },
     {
@@ -269,7 +298,7 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
   ]

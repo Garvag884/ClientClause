@@ -59,6 +59,30 @@
       "default": "30"
     },
     {
+      "key": "inspection_days",
+      "label": "Days allowed to inspect and report visible issues",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "late_delivery_weekly_percent",
+      "label": "Price reduction per full week of late delivery (percent)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "late_delivery_cap_percent",
+      "label": "Maximum late-delivery price reduction (percent)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "late_delivery_cancel_days",
+      "label": "Days of delay after which the Buyer may cancel",
+      "type": "number",
+      "required": true
+    },
+    {
       "key": "warranty_months",
       "label": "Warranty period in months",
       "type": "number",
@@ -112,6 +136,34 @@
       "min": 0,
       "max": 60,
       "message": "The warranty should be between 0 and 60 months."
+    },
+    {
+      "type": "range",
+      "field": "inspection_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days allowed to inspect and report visible issues must be between 0 and 365."
+    },
+    {
+      "type": "range",
+      "field": "late_delivery_weekly_percent",
+      "min": 0,
+      "max": 100,
+      "message": "Price reduction per full week of late delivery (percent) must be between 0 and 100."
+    },
+    {
+      "type": "range",
+      "field": "late_delivery_cap_percent",
+      "min": 0,
+      "max": 100,
+      "message": "Maximum late-delivery price reduction (percent) must be between 0 and 100."
+    },
+    {
+      "type": "range",
+      "field": "late_delivery_cancel_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days of delay after which the Buyer may cancel must be between 0 and 365."
     }
   ],
   "preamble": [
@@ -128,7 +180,7 @@
       "title": "Supply of Goods",
       "risk": "medium",
       "variants": {
-        "balanced": "The Supplier will sell and deliver, and the Buyer will purchase, {{quantity}} of the following goods: {{goods_description}} (the \"Goods\"). The total sale price is Rs. {{contract_value}} (Rupees {{contract_value_words}}). The Buyer’s order is binding once the Supplier confirms it in writing."
+        "balanced": "The Supplier shall sell and deliver, and the Buyer shall purchase, {{quantity}} of the following goods: {{goods_description}} (the \"Goods\"). The total sale price is Rs. {{contract_value}} (Rupees {{contract_value_words}}). The Buyer’s order is binding once the Supplier confirms it in writing."
       }
     },
     {
@@ -136,7 +188,7 @@
       "title": "Price and Payment",
       "risk": "high",
       "variants": {
-        "balanced": "The sale price is Rs. {{contract_value}} (Rupees {{contract_value_words}}). The Buyer will pay within {{payment_days}} days of receiving a valid invoice and delivery of the Goods. Any tax will be charged as required by applicable law."
+        "balanced": "The sale price is Rs. {{contract_value}} (Rupees {{contract_value_words}}). The Buyer shall pay within {{payment_days}} days of receiving a valid invoice and delivery of the Goods. Any tax shall be charged as required by applicable law."
       }
     },
     {
@@ -144,7 +196,7 @@
       "title": "Taxes",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) Prices are exclusive of GST. The Buyer will pay GST at the applicable rate against a valid tax invoice.\n(b) If the law requires the Buyer to deduct tax at source, it may do so and will give the Supplier the deduction certificate.\n(c) Each Party is responsible for its own income tax."
+        "balanced": "(a) Prices are exclusive of GST. The Buyer shall pay GST at the applicable rate against a valid tax invoice.\n(b) If the law requires the Buyer to deduct tax at source, it may do so and shall give the Supplier the deduction certificate.\n(c) Each Party is responsible for its own income tax."
       }
     },
     {
@@ -152,7 +204,7 @@
       "title": "Delivery",
       "risk": "medium",
       "variants": {
-        "balanced": "The Supplier will deliver the Goods to the address stated in the order within {{delivery_days}} days after confirming the order, unless the Parties agree to a different delivery date in writing. Each delivery will include a delivery note listing the Goods and quantities. The Supplier will pack the Goods so they reach the Buyer undamaged."
+        "balanced": "The Supplier shall deliver the Goods to the address stated in the order within {{delivery_days}} days after confirming the order, unless the Parties agree to a different delivery date in writing. Each delivery shall include a delivery note listing the Goods and quantities. The Supplier shall pack the Goods so they reach the Buyer undamaged."
       }
     },
     {
@@ -160,9 +212,9 @@
       "title": "Inspection and Rejection",
       "risk": "medium",
       "variants": {
-        "a": "(a) The Buyer will inspect each delivery within 3 days of receipt and tell the Supplier in writing about any shortage, damage or defect.\n(b) Goods not rejected within that time are treated as accepted.",
-        "balanced": "(a) The Buyer will inspect each delivery within 7 days of receipt and tell the Supplier in writing about any shortage, damage or defect, with supporting details.\n(b) Goods not rejected within that time are treated as accepted, except for hidden defects covered by the warranty.\n(c) The Supplier will, at its choice, replace or repair rejected Goods or credit their price, at its own cost, within a reasonable time.",
-        "b": "(a) The Buyer may inspect each delivery within 15 days of receipt and reject Goods that are short, damaged, defective or different from the order.\n(b) The Supplier will collect rejected Goods at its own cost and, at the Buyer's choice, replace them or refund their price within 15 days."
+        "a": "(a) The Buyer shall inspect each delivery within 3 days of receipt and tell the Supplier in writing about any shortage, damage or defect.\n(b) Goods not rejected within that time are treated as accepted.",
+        "balanced": "(a) The Buyer shall inspect each delivery within {{inspection_days}} days of receipt and notify the Supplier in writing of any shortage, damage or visible defect, with supporting details.\n(b) Failure to report a visible issue within that period does not limit rights concerning hidden defects covered by the warranty.\n(c) The Supplier shall repair, replace or credit rejected Goods as the Parties agree in writing.",
+        "b": "(a) The Buyer may inspect each delivery within 15 days of receipt and reject Goods that are short, damaged, defective or different from the order.\n(b) The Supplier shall collect rejected Goods at its own cost and, at the Buyer's choice, replace them or refund their price within 15 days."
       }
     },
     {
@@ -170,9 +222,9 @@
       "title": "Quality and Warranty",
       "risk": "high",
       "variants": {
-        "a": "(a) The Supplier confirms that the Goods will match the agreed description and be of reasonable quality.\n(b) The Supplier will, at its choice, replace or repair Goods that fail within {{warranty_months}} months of delivery because of a manufacturing defect. This is the Buyer's only remedy for defective Goods.\n(c) The warranty does not cover misuse, wrong storage or normal wear and tear.",
-        "balanced": "(a) The Supplier confirms that the Goods will match the agreed description, be of reasonable quality, be fit for their normal use, and be free from any third-party claims.\n(b) The Supplier will replace or repair, at its own cost, Goods that fail within {{warranty_months}} months of delivery because of a defect in material or workmanship.\n(c) The warranty does not cover misuse, wrong storage or normal wear and tear.",
-        "b": "(a) The Supplier confirms that the Goods will match the agreed description and any samples or specifications, be of good quality, be fit for their intended use, comply with applicable law, and be free from any third-party claims.\n(b) The Supplier will replace or repair, at its own cost and within 15 days, Goods that fail within {{warranty_months}} months of delivery, and will compensate the Buyer for direct losses caused by the defect."
+        "a": "(a) The Supplier confirms that the Goods shall match the agreed description and be of reasonable quality.\n(b) The Supplier shall, at its choice, replace or repair Goods that fail within {{warranty_months}} months of delivery because of a manufacturing defect. This is the Buyer's only remedy for defective Goods.\n(c) The warranty does not cover misuse, wrong storage or normal wear and tear.",
+        "balanced": "(a) The Supplier confirms that the Goods shall match the agreed description, be of reasonable quality, be fit for their normal use, and be free from any third-party claims.\n(b) The Supplier shall replace or repair, at its own cost, Goods that fail within {{warranty_months}} months of delivery because of a defect in material or workmanship.\n(c) The warranty does not cover misuse, wrong storage or normal wear and tear.",
+        "b": "(a) The Supplier confirms that the Goods shall match the agreed description and any samples or specifications, be of good quality, be fit for their intended use, comply with applicable law, and be free from any third-party claims.\n(b) The Supplier shall replace or repair, at its own cost and within 15 days, Goods that fail within {{warranty_months}} months of delivery, and shall compensate the Buyer for direct losses caused by the defect."
       }
     },
     {
@@ -188,7 +240,7 @@
       "title": "Late Delivery",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) If the Supplier delivers late, except for reasons outside its control or caused by the Buyer, the Buyer may claim a reduction of 0.5% of the order value for each full week of delay, up to 5% of that order value.\n(b) If delivery is more than 30 days late, the Buyer may cancel that order without further liability."
+        "balanced": "(a) For each full week of delay not caused by the Buyer or an event beyond the Supplier's reasonable control, the Buyer may claim a price reduction of {{late_delivery_weekly_percent}}% of the affected order value, subject to a total cap of {{late_delivery_cap_percent}}%.\n(b) If delivery is delayed by more than {{late_delivery_cancel_days}} days, the Buyer may cancel the affected order by written notice. The Parties shall settle amounts paid for undelivered Goods, subject to any rights that shall not be limited by law."
       }
     },
     {
@@ -196,7 +248,7 @@
       "title": "Events Beyond Control",
       "risk": "low",
       "variants": {
-        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. If the event prevents delivery, the Parties will discuss in good faith whether to reschedule or cancel the affected order."
+        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. If the event prevents delivery, the Parties shall discuss in good faith whether to reschedule or cancel the affected order."
       }
     },
     {
@@ -204,7 +256,7 @@
       "title": "Confidentiality",
       "risk": "medium",
       "variants": {
-        "balanced": "Each Party will keep the other’s non-public business information confidential and use it only for this sale. This duty does not apply to information that is public without breach or that must be disclosed by law."
+        "balanced": "Each Party shall keep the other’s non-public business information confidential and use it only for this sale. This duty does not apply to information that is public without breach or that shall be disclosed by law."
       }
     },
     {
@@ -212,7 +264,7 @@
       "title": "Completion and Termination",
       "risk": "high",
       "variants": {
-        "balanced": "This Agreement applies to the one-time sale described above. Either Party may cancel an order only as agreed in writing or as permitted by applicable law. Any confirmed order, payment, delivery, inspection or warranty obligations that remain outstanding will continue until completed."
+        "balanced": "This Agreement applies to the one-time sale described above. Either Party may cancel an order only as agreed in writing or as permitted by applicable law. Any confirmed order, payment, delivery, inspection or warranty obligations that remain outstanding shall continue until completed."
       }
     },
     {
@@ -221,7 +273,7 @@
       "risk": "medium",
       "variants": {
         "a": "The Supplier's total liability under this Agreement is limited to the price of the Goods that caused the claim, and it is not liable for indirect or consequential losses such as lost profit.",
-        "balanced": "Each Party's total liability for a claim under this Agreement is limited to the value of the order that caused the claim, except for breach of confidentiality, wilful misconduct, or liability that the law does not allow to be limited. Neither Party is liable for indirect or consequential losses.",
+        "balanced": "Before signing, the Parties should expressly agree any liability cap, excluded categories of loss and exceptions to those limits, including how any agreed limit applies to an affected order. This Agreement supplies no liability cap or exclusion.",
         "b": "The Supplier is liable for all direct losses the Buyer suffers because of defective Goods or late delivery, in addition to the remedies in this Agreement."
       }
     },
@@ -230,7 +282,7 @@
       "title": "Compliance with Laws and Standards",
       "risk": "medium",
       "variants": {
-        "balanced": "The Supplier will make sure that the Goods and their packaging, labelling and sale comply with the laws, licences and standards that apply in India, and will give the Buyer copies of relevant certificates, test reports or licences on request."
+        "balanced": "The Supplier shall make sure that the Goods and their packaging, labelling and sale comply with the laws, licences and standards that apply in India, and shall give the Buyer copies of relevant certificates, test reports or licences on request."
       }
     },
     {
@@ -238,7 +290,7 @@
       "title": "Intellectual Property and Branding",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) Each Party keeps its own intellectual property. This Agreement gives the Buyer no right to the Supplier's trademarks or designs, except to resell the Goods in the form supplied.\n(b) Any specifications, artwork or brand material that the Buyer provides remain the Buyer's property, and the Supplier will use them only to make and supply the Goods to the Buyer.\n(c) The Supplier confirms that the Goods do not infringe anyone else's intellectual property rights."
+        "balanced": "(a) Each Party keeps its own intellectual property. This Agreement gives the Buyer no right to the Supplier's trademarks or designs, except to resell the Goods in the form supplied.\n(b) Any specifications, artwork or brand material that the Buyer provides remain the Buyer's property, and the Supplier shall use them only to make and supply the Goods to the Buyer.\n(c) The Supplier confirms that the Goods do not infringe anyone else's intellectual property rights."
       }
     },
     {
@@ -246,7 +298,7 @@
       "title": "Subcontracting",
       "risk": "medium",
       "variants": {
-        "balanced": "The Supplier will not subcontract the making or delivery of the Goods without the Buyer's written consent, and remains responsible for the work of any subcontractor."
+        "balanced": "The Supplier shall not subcontract the making or delivery of the Goods without the Buyer's written consent, and remains responsible for the work of any subcontractor."
       }
     },
     {
@@ -254,7 +306,7 @@
       "title": "Defects and Recall",
       "risk": "medium",
       "variants": {
-        "balanced": "If any batch of Goods turns out to be unsafe or non-compliant, the Supplier will tell the Buyer immediately, cooperate in any recall or withdrawal, and bear the reasonable cost of recalling and replacing the affected Goods."
+        "balanced": "If any batch of Goods turns out to be unsafe or non-compliant, the Supplier shall tell the Buyer immediately, cooperate in any recall or withdrawal, and bear the reasonable cost of recalling and replacing the affected Goods."
       }
     },
     {
@@ -262,7 +314,7 @@
       "title": "Insurance and Transit",
       "risk": "low",
       "variants": {
-        "balanced": "The Supplier will keep the Goods in transit insured against loss and damage up to delivery, and will keep any other insurance that the law or the order requires."
+        "balanced": "The Supplier shall keep the Goods in transit insured against loss and damage up to delivery, and shall keep any other insurance that the law or the order requires."
       }
     },
     {
@@ -270,7 +322,7 @@
       "title": "Ethical Conduct",
       "risk": "medium",
       "variants": {
-        "balanced": "Each Party will follow the laws on bribery and corruption, will not offer or accept improper payments or gifts in connection with this Agreement, and will not use forced or child labour in making or delivering the Goods."
+        "balanced": "Each Party shall follow the laws on bribery and corruption, shall not offer or accept improper payments or gifts in connection with this Agreement, and shall not use forced or child labour in making or delivering the Goods."
       }
     },
     {
@@ -278,7 +330,7 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
       }
     },
     {
@@ -286,7 +338,23 @@
       "title": "Notices",
       "risk": "low",
       "variants": {
-        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+        "balanced": "Notices under this Agreement shall be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. The sender shall retain reasonable evidence of delivery."
+      }
+    },
+    {
+      "id": "purchase_orders",
+      "title": "Purchase Orders and Changes",
+      "risk": "low",
+      "variants": {
+        "balanced": "A purchase order or written order confirmation shall identify the Goods, quantity, price, delivery location and requested delivery date. A forecast is non-binding unless the Parties expressly accept it as an order in writing. A change to a confirmed order requires written agreement."
+      }
+    },
+    {
+      "id": "written_records",
+      "title": "Written Approvals and Records",
+      "risk": "low",
+      "variants": {
+        "balanced": "Each Party shall retain copies of written approvals, instructions, notices, invoices and payment records relevant to this Agreement. A record of an operational instruction does not amend this Agreement unless the change is made in the manner required by the General clause."
       }
     },
     {
@@ -302,7 +370,7 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
   ]

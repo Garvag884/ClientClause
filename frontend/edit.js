@@ -72,7 +72,7 @@
     try {
       var r = await fetch(API() + "/api/build", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type_id: S.type_id, fields: S.fields, variants: S.variants || {}, custom: S.custom || {} })
+        body: JSON.stringify({ type_id: S.type_id, fields: S.fields, variants: S.variants || {}, custom: S.custom || {}, use_defaults: false })
       });
       var d = await r.json();
       if (!r.ok) throw new Error(d.detail || "Something went wrong.");

@@ -74,7 +74,7 @@
     try {
       var r = await fetch(api() + "/api/build", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type_id: sn.type_id, fields: sn.fields || {}, variants: sn.variants || {}, custom: sn.custom || {} })
+        body: JSON.stringify({ type_id: sn.type_id, fields: sn.fields || {}, variants: sn.variants || {}, custom: sn.custom || {}, use_defaults: false })
       });
       var d = await r.json();
       if (!r.ok) throw new Error(d.detail || "Could not restore the draft.");

@@ -136,7 +136,7 @@
       "title": "Business and Commencement",
       "risk": "medium",
       "variants": {
-        "balanced": "The Partners will carry on the business of {{business_purpose}} from {{start_date}}, with its principal place of business at {{business_address}}. Neither Partner may bind the business outside the authority agreed by the Partners."
+        "balanced": "The Partners shall carry on the business of {{business_purpose}} from {{start_date}}, with its principal place of business at {{business_address}}. Neither Partner may bind the business outside the authority agreed by the Partners."
       }
     },
     {
@@ -144,7 +144,7 @@
       "title": "Capital Contributions",
       "risk": "high",
       "variants": {
-        "balanced": "Partner One will contribute Rs. {{contribution_one}} and Partner Two will contribute Rs. {{contribution_two}} as initial capital. Any additional contribution, loan by a Partner, or change to capital accounts requires the Partners’ written agreement."
+        "balanced": "Partner One shall contribute Rs. {{contribution_one}} and Partner Two shall contribute Rs. {{contribution_two}} as initial capital. Any additional contribution, loan by a Partner, or change to capital accounts requires the Partners’ written agreement."
       }
     },
     {
@@ -152,7 +152,7 @@
       "title": "Profit and Loss Sharing",
       "risk": "high",
       "variants": {
-        "balanced": "The Partners’ profit shares are Partner One: {{profit_share_one}}% and Partner Two: {{profit_share_two}}%. The Partners must confirm that these percentages total 100% before signing. Losses will be shared in the same proportions unless the Partners record a different arrangement in writing."
+        "balanced": "The Partners’ profit shares are Partner One: {{profit_share_one}}% and Partner Two: {{profit_share_two}}%. The Partners shall confirm that these percentages total 100% before signing. Losses shall be shared in the same proportions unless the Partners record a different arrangement in writing."
       }
     },
     {
@@ -160,7 +160,7 @@
       "title": "Roles and Responsibilities",
       "risk": "medium",
       "variants": {
-        "balanced": "Each Partner will act in good faith toward the business, devote the time and attention agreed between them, keep the other Partner informed of material business matters, and maintain accurate records of business transactions."
+        "balanced": "Each Partner shall act in good faith toward the business, devote the time and attention agreed between them, keep the other Partner informed of material business matters, and maintain accurate records of business transactions."
       }
     },
     {
@@ -168,7 +168,7 @@
       "title": "Management and Decisions",
       "risk": "high",
       "variants": {
-        "balanced": "Each Partner may participate in ordinary business decisions. The Partners will discuss material decisions, including borrowing, major expenditure, admitting a new partner, or changing the nature of the business, and record their approval in writing before proceeding."
+        "balanced": "Each Partner may participate in ordinary business decisions. The Partners shall discuss material decisions, including borrowing, major expenditure, admitting a new partner, or changing the nature of the business, and record their approval in writing before proceeding."
       }
     },
     {
@@ -176,7 +176,7 @@
       "title": "Books, Accounts and Withdrawals",
       "risk": "medium",
       "variants": {
-        "balanced": "The business will maintain complete financial books and supporting records at its principal place of business. Each Partner may inspect and copy them on reasonable notice. No Partner may withdraw business funds for personal use except as agreed and recorded by both Partners."
+        "balanced": "The business shall maintain complete financial books and supporting records at its principal place of business. Each Partner may inspect and copy them on reasonable notice. No Partner may withdraw business funds for personal use except as agreed and recorded by both Partners."
       }
     },
     {
@@ -184,7 +184,7 @@
       "title": "Confidentiality",
       "risk": "medium",
       "variants": {
-        "balanced": "Each Partner will use the business’s non-public information only for the partnership and protect it from unauthorised disclosure, except where disclosure is required by law or the information is already public without breach of this Agreement."
+        "balanced": "Each Partner shall use the business’s non-public information only for the partnership and protect it from unauthorised disclosure, except where disclosure is required by law or the information is already public without breach of this Agreement."
       }
     },
     {
@@ -192,7 +192,7 @@
       "title": "Transfers and New Partners",
       "risk": "high",
       "variants": {
-        "balanced": "No Partner may transfer an interest in the partnership or admit a new partner without the other Partner’s prior written consent. Any approved change must be documented in a written amendment signed by all Partners."
+        "balanced": "No Partner may transfer an interest in the partnership or admit a new partner without the other Partner’s prior written consent. Any approved change shall be documented in a written amendment signed by all Partners."
       }
     },
     {
@@ -200,7 +200,7 @@
       "title": "Withdrawal and Dissolution",
       "risk": "high",
       "variants": {
-        "balanced": "A Partner who wishes to withdraw will give written notice to the other Partner. The Partners will agree in writing on the effective date, valuation and settlement of the withdrawing Partner’s interest, and arrangements for outstanding obligations. The Partners may dissolve the partnership by written agreement, subject to applicable law."
+        "balanced": "A Partner who wishes to withdraw shall give written notice to the other Partner. The Partners shall agree in writing on the effective date, valuation and settlement of the withdrawing Partner’s interest, and arrangements for outstanding obligations. The Partners may dissolve the partnership by written agreement, subject to applicable law."
       }
     },
     {
@@ -208,7 +208,23 @@
       "title": "Governing Law and Disputes",
       "risk": "medium",
       "variants": {
-        "balanced": "This Agreement is governed by the laws of India. The Partners will first attempt in good faith to resolve a dispute through discussion. If unresolved, the courts at {{jurisdiction_city}} will have jurisdiction, subject to applicable law."
+        "balanced": "This Agreement is governed by the laws of India. The Partners shall first attempt in good faith to resolve a dispute through discussion. If unresolved, the courts at {{jurisdiction_city}} shall have jurisdiction, subject to applicable law."
+      }
+    },
+    {
+      "id": "additional_capital",
+      "title": "Additional Capital and Partner Advances",
+      "risk": "medium",
+      "variants": {
+        "balanced": "No Partner is required to contribute additional capital or lend money to the Partnership unless both Partners record the amount, timing, treatment and any repayment terms in a signed writing. An additional contribution does not change the profit or loss shares unless the Partners expressly amend this Agreement in writing."
+      }
+    },
+    {
+      "id": "written_records",
+      "title": "Written Approvals and Records",
+      "risk": "low",
+      "variants": {
+        "balanced": "Each Party shall retain copies of written approvals, instructions, notices, invoices and payment records relevant to this Agreement. A record of an operational instruction does not amend this Agreement unless the change is made in the manner required by the General clause."
       }
     },
     {

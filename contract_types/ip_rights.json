@@ -116,7 +116,6 @@
     "BETWEEN {{owner_name}}, residing at or having its address at {{owner_address}} (the \"Owner\", which expression includes legal heirs, successors and permitted assigns),",
     "AND {{recipient_name}}, residing at or having its address at {{recipient_address}} (the \"Recipient\", which expression includes legal heirs, successors and permitted assigns).",
     "The Owner and Recipient wish to record the assignment or licence of the rights described in this Agreement.",
-    "WHEREAS the Recipient wishes to engage the Owner to provide the services described in this Agreement, and the Owner has agreed to provide them on the terms below.",
     "NOW, THEREFORE, the Parties agree as follows:"
   ],
   "clauses": [
@@ -141,7 +140,7 @@
       "title": "Fee and Payment",
       "risk": "high",
       "variants": {
-        "balanced": "The total fee for the rights granted is Rs. {{total_fee}} (Rupees {{total_fee_words}}). The Recipient will pay {{advance_percent}}% in advance before the rights take effect and the balance within {{payment_days}} days after the rights take effect. Any tax will be charged or deducted as required by applicable law."
+        "balanced": "The total fee for the rights granted is Rs. {{total_fee}} (Rupees {{total_fee_words}}). The Recipient shall pay {{advance_percent}}% in advance before the rights take effect and the balance within {{payment_days}} days after the rights take effect. Any tax shall be charged or deducted as required by applicable law."
       }
     },
     {
@@ -149,7 +148,7 @@
       "title": "Taxes",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Fee is exclusive of GST. If the Owner is registered under GST, the Recipient will pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Recipient to deduct tax at source (TDS) from any payment, the Recipient may deduct it and will give the Owner the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
+        "balanced": "(a) The Fee is exclusive of GST. If the Owner is registered under GST, the Recipient shall pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Recipient to deduct tax at source (TDS) from any payment, the Recipient may deduct it and shall give the Owner the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
       }
     },
     {
@@ -157,7 +156,7 @@
       "title": "Recipient Responsibilities",
       "risk": "low",
       "variants": {
-        "balanced": "The Recipient will provide the information and cooperation reasonably needed to identify the covered work and record the agreed rights. Each Party will sign any further document reasonably required to give effect to the rights expressly agreed here."
+        "balanced": "The Recipient shall provide the information and cooperation reasonably needed to identify the covered work and record the agreed rights. Each Party shall sign any further document reasonably required to give effect to the rights expressly agreed here."
       }
     },
     {
@@ -181,7 +180,7 @@
       "title": "Confidentiality",
       "risk": "medium",
       "variants": {
-        "balanced": "Each Party will keep the other Party’s non-public information confidential and use it only to carry out this Agreement, except where disclosure is required by law or the information becomes public without breach."
+        "balanced": "Each Party shall keep the other Party’s non-public information confidential and use it only to carry out this Agreement, except where disclosure is required by law or the information becomes public without breach."
       }
     },
     {
@@ -198,7 +197,7 @@
       "risk": "medium",
       "variants": {
         "a": "The Owner's total liability under this Agreement is limited to the fees it has actually received for the work giving rise to the claim, and excludes indirect or consequential losses such as lost profit.",
-        "balanced": "Each Party's total liability under this Agreement is limited to the Fee, except for breach of confidentiality or wilful misconduct. Neither Party is liable for indirect or consequential losses.",
+        "balanced": "Before signing, the Parties should expressly agree any liability cap, excluded categories of loss and exceptions to those limits. This Agreement supplies no liability cap or exclusion.",
         "b": "The Owner is liable for all losses the Recipient suffers because of defects in the work."
       }
     },
@@ -207,7 +206,7 @@
       "title": "Third-Party Materials and Licences",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Recipient will pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Owner to use, unless the Parties agree otherwise in writing.\n(b) The Owner will tell the Recipient about any third-party licence terms that affect how the final work may be used."
+        "balanced": "(a) The Recipient shall pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Owner to use, unless the Parties agree otherwise in writing.\n(b) The Owner shall tell the Recipient about any third-party licence terms that affect how the final work may be used."
       }
     },
     {
@@ -215,7 +214,7 @@
       "title": "Events Beyond Control",
       "risk": "low",
       "variants": {
-        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. If the event lasts more than 30 days, either Party may end this Agreement by written notice."
+        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. The Parties shall discuss in good faith any reasonable change to the schedule or scope. Any termination shall be governed by the Term and Termination clause or a written agreement between the Parties."
       }
     },
     {
@@ -223,7 +222,7 @@
       "title": "Indemnity",
       "risk": "high",
       "variants": {
-        "balanced": "Each Party will compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation will tell the other promptly and allow it to help defend the claim. This is subject to the limit on liability in this Agreement."
+        "balanced": "Each Party shall compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation shall tell the other promptly and allow it to help defend the claim. Any limitation of liability applies only if the Parties expressly agree it in the Liability clause."
       }
     },
     {
@@ -231,7 +230,7 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
       }
     },
     {
@@ -239,7 +238,23 @@
       "title": "Notices",
       "risk": "low",
       "variants": {
-        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+        "balanced": "Notices under this Agreement shall be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. The sender shall retain reasonable evidence of delivery."
+      }
+    },
+    {
+      "id": "further_assurances",
+      "title": "Delivery and Further Assurances",
+      "risk": "low",
+      "variants": {
+        "balanced": "The Owner shall provide the materials identified as deliverables in this Agreement. Each Party shall sign further documents reasonably necessary to record the assignment or licence expressly described here, provided those documents do not expand the scope, territory, duration or rights granted."
+      }
+    },
+    {
+      "id": "written_records",
+      "title": "Written Approvals and Records",
+      "risk": "low",
+      "variants": {
+        "balanced": "Each Party shall retain copies of written approvals, instructions, notices, invoices and payment records relevant to this Agreement. A record of an operational instruction does not amend this Agreement unless the change is made in the manner required by the General clause."
       }
     },
     {
@@ -255,7 +270,7 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
   ]

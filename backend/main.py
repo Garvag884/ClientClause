@@ -135,6 +135,7 @@ class DraftIn(BaseModel):
     text: str
     fields: dict = {}
     type_id: str | None = None
+    use_defaults: bool = True
 
 
 class ReviewIn(BaseModel):
@@ -779,6 +780,7 @@ class BuildIn(BaseModel):
     fields: dict = {}
     variants: dict = {}
     custom: dict = {}
+    use_defaults: bool = True
 
 
 # ---------- Indian number formatting ----------
@@ -970,7 +972,7 @@ def classify_and_extract(text):
 
 
 # ---------- Step 3: defaults, display values, assembly ----------
-def apply_defaults(t, fields):
+def apply_defaults(t, fields, include_terms=True):
     fields = dict(fields)
     for f in t["fields"]:
         k = f["key"]
@@ -979,6 +981,8 @@ def apply_defaults(t, fields):
         d = f.get("default")
         if d == "@today":
             fields[k] = date.today().isoformat()
+        elif not include_terms:
+            continue
         elif "default_from" in f and fields.get(f["default_from"]) not in (None, ""):
             fields[k] = fields[f["default_from"]]
         elif d is not None:
@@ -1168,7 +1172,8 @@ def custom_notes(clauses, gone):
 
 
 def package(t, fields, variants, custom=None, use_defaults=True):
-    fields = apply_defaults(t, fields) if use_defaults else dict(fields)
+    defaults_used = defaulted_labels(t, apply_defaults(t, fields)) if use_defaults else []
+    fields = apply_defaults(t, fields, include_terms=use_defaults)
     shown = shown_values(t, fields)
     preamble = [fill(p, shown) for p in t.get("preamble", [])]
     clauses, gone = apply_custom(build(t, fields, shown, variants), custom)
@@ -1181,7 +1186,7 @@ def package(t, fields, variants, custom=None, use_defaults=True):
                     for sg in t.get("signatories", [])],
         "witnesses": t.get("witnesses", 2),
     }
-    report = verify(t, fields, clauses, preamble, defaulted_labels(t, fields)) + custom_notes(clauses, gone)
+    report = verify(t, fields, clauses, preamble, defaults_used) + custom_notes(clauses, gone)
     return {
         "type_id": t["id"], "type_name": t["name"],
         "side_a": t["side_a"], "side_b": t["side_b"],
@@ -1211,7 +1216,7 @@ def draft(body: DraftIn, request: Request):
         raise
     except Exception as e:
         raise HTTPException(502, friendly(e))
-    return package(t, fields, {})
+    return package(t, fields, {}, use_defaults=body.use_defaults)
 
 
 @app.post("/api/intake")
@@ -1232,7 +1237,11 @@ def draft_intake(body: ReviewIn, request: Request):
         raise
     except Exception as e:
         raise HTTPException(502, friendly(e))
-    missing = [f for f in t["fields"] if f.get("required") and fields.get(f["key"]) in (None, "")]
+    missing = [f for f in t["fields"] if (
+        (f.get("required") and fields.get(f["key"]) in (None, ""))
+        or (f.get("default") not in (None, "@today") and fields.get(f["key"]) in (None, ""))
+        or (f.get("default_from") and fields.get(f["key"]) in (None, ""))
+    )]
     defaults = [f for f in t["fields"] if f.get("default") not in (None, "@today") and fields.get(f["key"]) in (None, "")]
     return {"type_id": type_id, "type_name": t["name"], "fields": fields,
             "missing": missing, "suggested": [{"key": f["key"], "label": f["label"], "value": f.get("default", "")}
@@ -1244,7 +1253,7 @@ def rebuild(body: BuildIn):
     t = TYPES.get(body.type_id)
     if not t:
         raise HTTPException(400, "Unknown contract type")
-    return package(t, body.fields, body.variants, body.custom)
+    return package(t, body.fields, body.variants, body.custom, use_defaults=body.use_defaults)
 
 
 @app.post("/api/transcribe")
@@ -1283,6 +1292,7 @@ class PdfIn(BaseModel):
     fields: dict = {}
     variants: dict = {}
     custom: dict = {}
+    use_defaults: bool = True
 
 
 @app.post("/api/pdf")
@@ -1291,7 +1301,7 @@ def make_pdf(body: PdfIn, request: Request):
     t = TYPES.get(body.type_id)
     if not t:
         raise HTTPException(400, "Unknown contract type")
-    data = package(t, body.fields, body.variants, body.custom)
+    data = package(t, body.fields, body.variants, body.custom, use_defaults=body.use_defaults)
     try:
         from pdfgen import build_pdf
         pdf = build_pdf(data, ROOT / "frontend" / "logo.png")
@@ -1308,7 +1318,7 @@ def make_docx(body: PdfIn, request: Request):
     t = TYPES.get(body.type_id)
     if not t:
         raise HTTPException(400, "Unknown contract type")
-    data = package(t, body.fields, body.variants, body.custom)
+    data = package(t, body.fields, body.variants, body.custom, use_defaults=body.use_defaults)
     try:
         from docx import Document
         from docx.shared import Inches, Pt
@@ -1363,7 +1373,7 @@ def edit_contract(body: EditIn, request: Request):
     t = TYPES.get(body.type_id)
     if not t:
         raise HTTPException(400, "Unknown contract type")
-    cur = package(t, body.fields, body.variants, body.custom)
+    cur = package(t, body.fields, body.variants, body.custom, use_defaults=False)
     lib = {c["id"]: c for c in t["clauses"]}
     ids = {c["id"]: c for c in cur["clauses"]}
     fdefs = {f["key"]: f for f in t["fields"]}

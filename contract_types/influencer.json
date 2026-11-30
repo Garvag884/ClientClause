@@ -62,19 +62,37 @@
       "key": "advance_percent",
       "label": "Advance payment (percent of the fee)",
       "type": "number",
-      "default": "30"
+      "required": true
     },
     {
       "key": "payment_days",
       "label": "Days allowed to pay the balance after delivery",
       "type": "number",
-      "default": "15"
+      "required": true
+    },
+    {
+      "key": "late_interest_percent",
+      "label": "Monthly interest on overdue payments (enter 0 for none)",
+      "type": "number",
+      "required": true
     },
     {
       "key": "revision_rounds",
       "label": "Free revision rounds included",
       "type": "number",
-      "default": "2"
+      "required": true
+    },
+    {
+      "key": "termination_notice_days",
+      "label": "Days of notice either party must give to terminate",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "breach_cure_days",
+      "label": "Days allowed to fix a serious breach after notice",
+      "type": "number",
+      "required": true
     },
     {
       "key": "jurisdiction_city",
@@ -145,6 +163,27 @@
       "min": 0,
       "max": 20,
       "message": "Revision rounds must be between 0 and 20."
+    },
+    {
+      "type": "range",
+      "field": "late_interest_percent",
+      "min": 0,
+      "max": 100,
+      "message": "Monthly interest on overdue payments (enter 0 for none) must be between 0 and 100."
+    },
+    {
+      "type": "range",
+      "field": "termination_notice_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days of notice either party must give to terminate must be between 0 and 365."
+    },
+    {
+      "type": "range",
+      "field": "breach_cure_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days allowed to fix a serious breach after notice must be between 0 and 365."
     }
   ],
   "preamble": [
@@ -161,7 +200,7 @@
       "title": "Campaign and Deliverables",
       "risk": "medium",
       "variants": {
-        "balanced": "The Creator will create and publish the following content for the Brand: {{campaign_deliverables}}. The campaign purpose and brief are: {{project_description}}. The agreed platforms and accounts are {{platforms}}. Publication will take place on {{publication_dates}}. Any additional deliverables or changes must be agreed in writing."
+        "balanced": "The Creator shall create and publish the following content for the Brand: {{campaign_deliverables}}. The campaign purpose and brief are: {{project_description}}. The agreed platforms and accounts are {{platforms}}. Publication shall take place on {{publication_dates}}. Any additional deliverables or changes shall be agreed in writing."
       }
     },
     {
@@ -169,7 +208,7 @@
       "title": "Timeline and Delays",
       "risk": "low",
       "variants": {
-        "balanced": "(a) The Services begin on {{start_date}} and are to be completed by {{end_date}} (the \"Completion Date\").\n(b) The Completion Date is extended by the period of any delay caused by the Brand, including late feedback, approvals, information or payments.\n(c) The Creator will tell the Brand promptly if a delay is likely."
+        "balanced": "(a) The Services begin on {{start_date}} and are to be completed by {{end_date}} (the \"Completion Date\").\n(b) The Completion Date is extended by the period of any delay caused by the Brand, including late feedback, approvals, information or payments.\n(c) The Creator shall tell the Brand promptly if a delay is likely."
       }
     },
     {
@@ -177,9 +216,9 @@
       "title": "Fee and Payment",
       "risk": "high",
       "variants": {
-        "a": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Brand will pay 50% of the Fee in advance before work begins, and the balance within 7 days of delivery of the final work.\n(c) The Creator will raise invoices, and any amount not paid when due carries interest at 2% per month until it is paid.\n(d) The Creator may pause the Services while any invoice is overdue, and the Completion Date is extended accordingly.",
-        "balanced": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Brand will pay {{advance_percent}}% of the Fee in advance before work begins, and the balance within {{payment_days}} days of delivery of the final work.\n(c) The Creator will raise invoices, and any amount not paid when due carries interest at 1% per month until it is paid.\n(d) If an invoice remains unpaid 7 days after a written reminder, the Creator may pause the Services until it is paid, and the Completion Date is extended accordingly.",
-        "b": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Fee is payable within 30 days of the Brand's written acceptance of the final deliverables. No advance is payable.\n(c) The Brand may withhold an amount that is genuinely in dispute if it tells the Creator in writing why, and must pay the undisputed part on time."
+        "a": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Brand shall pay 50% of the Fee in advance before work begins, and the balance within 7 days of delivery of the final work.\n(c) The Creator shall raise invoices, and any amount not paid when due carries interest at 2% per month until it is paid.\n(d) The Creator may pause the Services while any invoice is overdue, and the Completion Date is extended accordingly.",
+        "balanced": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Brand shall pay {{advance_percent}}% of the Fee in advance before work begins, and the balance within {{payment_days}} days after delivery of the final work and receipt of an invoice.\n(c) The Creator shall raise invoices. Any interest expressly agreed by the Parties on an overdue amount shall be {{late_interest_percent}}% per month.\n(d) The Creator may pause the Services after written notice of an overdue invoice. The schedule shall be adjusted for any resulting delay.",
+        "b": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Fee is payable within 30 days of the Brand's written acceptance of the final deliverables. No advance is payable.\n(c) The Brand may withhold an amount that is genuinely in dispute if it tells the Creator in writing why, and shall pay the undisputed part on time."
       }
     },
     {
@@ -187,7 +226,7 @@
       "title": "Taxes",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Fee is exclusive of GST. If the Creator is registered under GST, the Brand will pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Brand to deduct tax at source (TDS) from any payment, the Brand may deduct it and will give the Creator the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
+        "balanced": "(a) The Fee is exclusive of GST. If the Creator is registered under GST, the Brand shall pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Brand to deduct tax at source (TDS) from any payment, the Brand may deduct it and shall give the Creator the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
       }
     },
     {
@@ -195,7 +234,7 @@
       "title": "Brand Responsibilities",
       "risk": "low",
       "variants": {
-        "balanced": "The Brand will give the Creator the information, access, materials and decisions reasonably needed for the Services, will give feedback within 3 working days of a request, and confirms that any material it supplies may lawfully be used for the Services."
+        "balanced": "The Brand shall give the Creator the information, access, materials and decisions reasonably needed for the Services, shall give feedback promptly after a request, and confirms that any material it supplies may lawfully be used for the Services."
       }
     },
     {
@@ -204,8 +243,8 @@
       "risk": "medium",
       "variants": {
         "a": "(a) The Fee includes one round of minor revisions to each deliverable. Further revisions are charged at the Creator's then-current rates.\n(b) A deliverable is treated as accepted if the Brand does not give written reasons for rejecting it within 5 days of delivery.",
-        "balanced": "(a) The Fee includes up to {{revision_rounds}} rounds of reasonable revisions within the agreed scope. Further revisions are charged separately.\n(b) The Brand will review each deliverable and either accept it or give specific written feedback within 7 days of delivery. A deliverable is treated as accepted if the Brand does not respond within that time.",
-        "b": "(a) The Creator will make revisions until the work matches the description of the Services.\n(b) A deliverable is accepted only when the Brand confirms acceptance in writing."
+        "balanced": "(a) The Fee includes up to {{revision_rounds}} rounds of reasonable revisions within the agreed scope. Further revisions require the Parties to agree in writing on any additional fee and schedule change.\n(b) The Brand shall review each deliverable and provide any specific written feedback. A deliverable is accepted only when the Brand confirms acceptance in writing.",
+        "b": "(a) The Creator shall make revisions until the work matches the description of the Services.\n(b) A deliverable is accepted only when the Brand confirms acceptance in writing."
       }
     },
     {
@@ -213,7 +252,7 @@
       "title": "Advertising Disclosures",
       "risk": "high",
       "variants": {
-        "balanced": "The Creator will clearly disclose the commercial relationship in each post where disclosure is required by applicable law or platform rules, using the required label or tool. The Brand will provide accurate product claims and substantiation for any claims it asks the Creator to make. Neither Party will require the other to publish a claim it knows is misleading."
+        "balanced": "The Creator shall clearly disclose the commercial relationship in each post where disclosure is required by applicable law or platform rules, using the required label or tool. The Brand shall provide accurate product claims and substantiation for any claims it asks the Creator to make. Neither Party shall require the other to publish a claim it knows is misleading."
       }
     },
     {
@@ -229,7 +268,7 @@
       "title": "Creator's Assurances",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Creator confirms that the work will be its own original work, or work it has the right to use, and that to its knowledge the work will not infringe anyone else's copyright or other rights.\n(b) The Creator will perform the Services with reasonable skill and care."
+        "balanced": "(a) The Creator confirms that the work is original or is used with permission, and that, to its knowledge, it does not infringe another person's copyright or other rights.\n(b) The Creator shall perform the Services with reasonable skill and care."
       }
     },
     {
@@ -237,7 +276,7 @@
       "title": "Confidentiality",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) Each Party will keep the other's non-public business information confidential and use it only for this engagement, during the engagement and for two years after it ends.\n(b) This does not apply to information that is or becomes public without breach of this Agreement, or that a Party must disclose by law."
+        "balanced": "(a) Each Party shall protect the other Party's non-public information and use it only to perform or receive the Services. These duties continue after this Agreement ends for as long as the information remains non-public.\n(b) These duties do not apply to information that becomes public without breach of this Agreement or that a Party is required by law to disclose."
       }
     },
     {
@@ -245,7 +284,7 @@
       "title": "Independent Contractor",
       "risk": "low",
       "variants": {
-        "balanced": "(a) The Creator is an independent contractor and not an employee, partner or agent of the Brand, and cannot bind the Brand.\n(b) The Creator decides how and when to do the work, uses its own tools and is responsible for its own taxes.\n(c) The Creator may work for others, provided this does not breach this Agreement."
+        "balanced": "(a) The Creator is an independent contractor and not an employee, partner or agent of the Brand, and shall not bind the Brand.\n(b) The Creator decides how and when to do the work, uses its own tools and is responsible for its own taxes.\n(c) The Creator may work for others, provided this does not breach this Agreement."
       }
     },
     {
@@ -253,8 +292,8 @@
       "title": "Term and Termination",
       "risk": "high",
       "variants": {
-        "a": "(a) This Agreement runs until the Services are completed and paid for, unless ended earlier.\n(b) Either Party may end it by giving 7 days' written notice.\n(c) On termination the Brand will pay for all work done up to the termination date, plus a kill fee of 20% of the unpaid part of the Fee. Advance payments are kept to the extent of work done.\n(d) Either Party may end it immediately by written notice if the other commits a serious breach and does not fix it within 7 days of notice.",
-        "balanced": "(a) This Agreement runs until the Services are completed and paid for, unless ended earlier.\n(b) Either Party may end it by giving 14 days' written notice.\n(c) On termination the Brand will pay for all work completed up to the termination date and any agreed expenses already incurred.\n(d) Either Party may end it immediately by written notice if the other commits a serious breach and does not fix it within 7 days of notice.",
+        "a": "(a) This Agreement runs until the Services are completed and paid for, unless ended earlier.\n(b) Either Party may end it by giving 7 days' written notice.\n(c) On termination the Brand shall pay for all work done up to the termination date, plus a kill fee of 20% of the unpaid part of the Fee. Advance payments are kept to the extent of work done.\n(d) Either Party may end it immediately by written notice if the other commits a serious breach and does not fix it within 7 days of notice.",
+        "balanced": "(a) This Agreement continues until the Services are completed and paid for, unless ended earlier under this clause.\n(b) Either Party may terminate this Agreement by giving {{termination_notice_days}} days' written notice.\n(c) On termination, the Brand shall pay for work completed up to the termination date and any expenses approved in writing.\n(d) Either Party may terminate this Agreement for a serious breach if the other Party does not remedy it within {{breach_cure_days}} days after written notice describing the breach.",
         "b": "(a) This Agreement runs until the Services are completed, unless ended earlier.\n(b) The Brand may end it at any time by written notice. The Creator may end it only if the Brand does not pay an undisputed invoice within 15 days of a written reminder.\n(c) On termination the Creator is paid only for deliverables accepted by the Brand before the termination date."
       }
     },
@@ -264,7 +303,7 @@
       "risk": "medium",
       "variants": {
         "a": "The Creator's total liability under this Agreement is limited to the fees it has actually received for the work giving rise to the claim, and excludes indirect or consequential losses such as lost profit.",
-        "balanced": "Each Party's total liability under this Agreement is limited to the Fee, except for breach of confidentiality or wilful misconduct. Neither Party is liable for indirect or consequential losses.",
+        "balanced": "Before signing, the Parties should expressly agree any liability cap, excluded categories of loss and exceptions to those limits. This Agreement supplies no liability cap or exclusion.",
         "b": "The Creator is liable for all losses the Brand suffers because of defects in the work."
       }
     },
@@ -273,7 +312,7 @@
       "title": "Expenses and Third-Party Costs",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Fee does not include travel, stock assets, licences, software, hosting or other third-party costs unless the Parties agree in writing that the Creator will cover them.\n(b) The Creator will get the Brand's written approval before incurring any cost that the Brand is to reimburse.\n(c) The Brand will reimburse approved costs within 15 days of receiving the Creator's invoice with receipts."
+        "balanced": "(a) The Fee does not include travel, stock assets, licences, software, hosting or other third-party costs unless the Parties agree in writing that the Creator shall cover them.\n(b) The Creator shall get the Brand's written approval before incurring any cost that the Brand is to reimburse.\n(c) The Brand shall reimburse approved costs within the payment period set out in the Fee and Payment clause after receiving the Creator's invoice with receipts."
       }
     },
     {
@@ -281,7 +320,7 @@
       "title": "Communication and Working Arrangements",
       "risk": "low",
       "variants": {
-        "balanced": "(a) Each Party will name one contact person for day-to-day communication on the Services.\n(b) The Parties will reply to messages about the Services within 2 working days, and the Creator will give a short written progress update on request.\n(c) The Creator will keep working files in a reasonable form so that the work can be handed over on completion."
+        "balanced": "(a) Each Party shall name one contact person for day-to-day communication on the Services.\n(b) The Parties shall reply to messages about the Services promptly, and the Creator shall give a short written progress update on request.\n(c) The Creator shall keep working files in a reasonable form so that the work can be handed over on completion."
       }
     },
     {
@@ -289,7 +328,7 @@
       "title": "Subcontracting",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Creator will perform the Services personally and may use a subcontractor or assistant only with the Brand's written consent.\n(b) If consent is given, the Creator remains responsible for the subcontractor's work and for keeping the Brand's information confidential."
+        "balanced": "(a) The Creator shall perform the Services personally and may use a subcontractor or assistant only with the Brand's written consent.\n(b) If consent is given, the Creator remains responsible for the subcontractor's work and for keeping the Brand's information confidential."
       }
     },
     {
@@ -297,7 +336,7 @@
       "title": "Third-Party Materials and Licences",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Brand will pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Creator to use, unless the Parties agree otherwise in writing.\n(b) The Creator will tell the Brand about any third-party licence terms that affect how the final work may be used."
+        "balanced": "(a) The Brand shall pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Creator to use, unless the Parties agree otherwise in writing.\n(b) The Creator shall tell the Brand about any third-party licence terms that affect how the final work may be used."
       }
     },
     {
@@ -305,7 +344,7 @@
       "title": "Personal Data and Privacy",
       "risk": "medium",
       "variants": {
-        "balanced": "If the Services involve personal data, each Party will handle it only as needed for the Services and in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies. The Brand will make sure it is entitled to share that data, and the Creator will keep it secure and delete or return it when the Services end."
+        "balanced": "If the Services involve personal data, each Party shall handle it only as needed for the Services and in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies. The Brand shall make sure it is entitled to share that data, and the Creator shall keep it secure and delete or return it when the Services end."
       }
     },
     {
@@ -313,7 +352,7 @@
       "title": "Events Beyond Control",
       "risk": "low",
       "variants": {
-        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. If the event lasts more than 30 days, either Party may end this Agreement by written notice."
+        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. The Parties shall discuss in good faith any reasonable change to the schedule or scope. Any termination shall be governed by the Term and Termination clause or a written agreement between the Parties."
       }
     },
     {
@@ -321,7 +360,7 @@
       "title": "Indemnity",
       "risk": "high",
       "variants": {
-        "balanced": "Each Party will compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation will tell the other promptly and allow it to help defend the claim. This is subject to the limit on liability in this Agreement."
+        "balanced": "Each Party shall compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation shall tell the other promptly and allow it to help defend the claim. Any limitation of liability applies only if the Parties expressly agree it in the Liability clause."
       }
     },
     {
@@ -329,7 +368,7 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
       }
     },
     {
@@ -337,7 +376,31 @@
       "title": "Notices",
       "risk": "low",
       "variants": {
-        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+        "balanced": "Notices under this Agreement shall be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. The sender shall retain reasonable evidence of delivery."
+      }
+    },
+    {
+      "id": "change_control",
+      "title": "Change Control and Written Approvals",
+      "risk": "medium",
+      "variants": {
+        "balanced": "Any change to the Services, deliverables, schedule, fees or acceptance criteria shall be recorded in a writing approved by both Parties before the changed work begins. A change to one item does not change any other term unless the writing expressly says so."
+      }
+    },
+    {
+      "id": "content_approval",
+      "title": "Content Approval and Publication",
+      "risk": "medium",
+      "variants": {
+        "balanced": "The Parties shall use the platforms, deliverables, usage rights and publication dates stated in this Agreement. Any required approval shall be given in writing before publication. A change to approved content, platform, publication date or usage rights shall be agreed in writing, including any effect on the fee or schedule."
+      }
+    },
+    {
+      "id": "written_records",
+      "title": "Written Approvals and Records",
+      "risk": "low",
+      "variants": {
+        "balanced": "Each Party shall retain copies of written approvals, instructions, notices, invoices and payment records relevant to this Agreement. A record of an operational instruction does not amend this Agreement unless the change is made in the manner required by the General clause."
       }
     },
     {
@@ -353,7 +416,7 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
   ]

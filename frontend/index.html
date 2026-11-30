@@ -1440,12 +1440,12 @@ function compareDraftVersion(){
 }
 async function restoreDraftVersion(){
   const versions=getVersions(),v=versions.find(x=>x.id===$("versionSelect")?.value);if(!v)return;
-  try{const d=await post("/api/build",{type_id:v.type_id,fields:v.fields,variants:v.variants,custom:v.custom});S={...d,variants:v.variants||{},custom:v.custom||{}};render();$("workmsg").textContent="Saved version restored. Save it as a new version after editing."}
+  try{const d=await post("/api/build",{type_id:v.type_id,fields:v.fields,variants:v.variants,custom:v.custom,use_defaults:false});S={...d,variants:v.variants||{},custom:v.custom||{}};render();$("workmsg").textContent="Saved version restored. Save it as a new version after editing."}
   catch(e){const m=$("workmsg");if(m)m.textContent=e.message}
 }
 async function downloadContract(format){
   const fields={...S.fields};S.field_defs.forEach(f=>{const el=$("f_"+f.key);if(el)fields[f.key]=el.value.trim()});
-  try{const r=await fetch((window.API_BASE||"")+`/api/${format}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type_id:S.type_id,fields,variants:S.variants||{},custom:S.custom||{}})});if(!r.ok){let d={};try{d=await r.json()}catch(e){}throw new Error(d.detail||"Could not create the file.")};const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(S.type_name||"contract").toLowerCase().replace(/[^a-z0-9]+/g,"-")+ (format==="docx"?".docx":".pdf");a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){const m=$("workmsg");if(m)m.textContent=e.message}
+  try{const r=await fetch((window.API_BASE||"")+`/api/${format}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type_id:S.type_id,fields,variants:S.variants||{},custom:S.custom||{},use_defaults:false})});if(!r.ok){let d={};try{d=await r.json()}catch(e){}throw new Error(d.detail||"Could not create the file.")};const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(S.type_name||"contract").toLowerCase().replace(/[^a-z0-9]+/g,"-")+ (format==="docx"?".docx":".pdf");a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){const m=$("workmsg");if(m)m.textContent=e.message}
 }
 function renderStateChecklist(){
  const states=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
@@ -1640,7 +1640,7 @@ const arr=x=>Array.isArray(x)?x:[];
 let pendingDraftText="",pendingIntake=null;
 function showDraftIntake(text,data){
   pendingDraftText=text;pendingIntake=data;const missing=arr(data.missing);
-  const host=$("msg");host.className="msg-error";host.innerHTML=`<div class="panel" style="text-align:left"><h3>A few details would make this draft more complete</h3><p class="sub">Answer what you can. Leave anything undecided blank and it will remain clearly marked in the draft.</p>${missing.map(f=>`<label for="intake_${esc(f.key)}">${esc(f.label)}${f.required?" *":""}</label><input id="intake_${esc(f.key)}" type="${f.type==="date"?"date":"text"}" placeholder="Leave blank if not decided">`).join("")}<div class="row"><button type="button" class="btn btn-primary btn-md" onclick="continueDraft()">Continue to draft</button><button type="button" class="btn btn-outline btn-md" onclick="cancelDraftIntake()">Back</button></div></div>`;
+  const host=$("msg");host.className="msg-error";host.innerHTML=`<div class="panel" style="text-align:left"><h3>Confirm key details before drafting</h3><p class="sub">Review the suggested values shown below. They are not agreed terms unless you leave them in place and continue. Clear anything undecided; it will remain blank and flagged in the draft.</p>${missing.map(f=>{const suggested=f.default&&f.default!=="@today"?f.default:(f.default_from?(data.fields||{})[f.default_from]||""):"";const value=(data.fields||{})[f.key]||suggested;const inputType=f.type==="date"?"date":f.type==="number"?"number":"text";return `<label for="intake_${esc(f.key)}">${esc(f.label)}${f.required?" *":""}</label><input id="intake_${esc(f.key)}" type="${inputType}" ${f.type==="number"?'step="any"':''} value="${esc(value)}" placeholder="Leave blank if not decided">${suggested?`<small class="sub">Suggested template value — confirm, change, or clear it.</small>`:""}`}).join("")}<div class="row"><button type="button" class="btn btn-primary btn-md" onclick="continueDraft()">Continue to draft</button><button type="button" class="btn btn-outline btn-md" onclick="cancelDraftIntake()">Back</button></div></div>`;
   host.scrollIntoView({behavior:smooth(),block:"center"});
 }
 function cancelDraftIntake(){pendingDraftText="";pendingIntake=null;$("msg").textContent="";$("go").disabled=false;$("go").textContent="Draft contract"}
@@ -1648,7 +1648,7 @@ async function continueDraft(){
   if(!pendingIntake)return;const fields={...pendingIntake.fields};$("go").disabled=true;$("go").textContent="Drafting…";
   arr(pendingIntake.missing).forEach(f=>{const el=$("intake_"+f.key);if(el&&el.value.trim())fields[f.key]=el.value.trim()});
   const text=pendingDraftText,type_id=pendingIntake.type_id;pendingIntake=null;pendingDraftText="";
-  try{S=await post("/api/draft",{text,fields,type_id});S.variants={};render();document.body.classList.add("has-draft");$("work").scrollIntoView({behavior:smooth()})}
+  try{S=await post("/api/draft",{text,fields,type_id,use_defaults:false});S.variants={};render();document.body.classList.add("has-draft");$("work").scrollIntoView({behavior:smooth()})}
   catch(e){$("msg").textContent=e.message;$("go").disabled=false;$("go").textContent="Draft contract"}
 }
 async function draft(){
@@ -1660,7 +1660,7 @@ async function draft(){
   try{
     const intake=await post("/api/intake",{text});
     if(arr(intake.missing).length){showDraftIntake(text,intake);return;}
-    S=await post("/api/draft",{text,fields:intake.fields||{},type_id:intake.type_id});S.variants={};render();
+    S=await post("/api/draft",{text,fields:intake.fields||{},type_id:intake.type_id,use_defaults:false});S.variants={};render();
     document.body.classList.add("has-draft");$("work").scrollIntoView({behavior:smooth()});
   }catch(e){$("msg").textContent=e.message;}
   finally{
@@ -1832,7 +1832,7 @@ async function rebuild(){
   versionSnapshot("Before edit");
   S.field_defs.forEach(f=>{const el=$("f_"+f.key);if(el)S.fields[f.key]=el.value.trim();});
   const y=window.scrollY;
-  try{const d=await post("/api/build",{type_id:S.type_id,fields:S.fields,variants:S.variants,custom:S.custom||{}});S={...S,...d};render();window.scrollTo(0,y);}
+  try{const d=await post("/api/build",{type_id:S.type_id,fields:S.fields,variants:S.variants,custom:S.custom||{},use_defaults:false});S={...S,...d};render();window.scrollTo(0,y);}
   catch(e){const m=$("workmsg");if(m)m.textContent=e.message;}
 }
 function setVar(id,v){S.variants[id]=v;rebuild();}
@@ -1891,7 +1891,7 @@ function render(){
   let h=`<aside class="side noprint"><div class="panel"><h3>${esc(s.type_name)}</h3><p class="sub">Guided intake · fill the key details below. Items left blank or marked in brackets remain undecided.</p>`;
   s.field_defs.forEach(f=>{
     const v=s.fields[f.key]??"",need=f.required&&!String(v).trim();
-    h+=`<label for="f_${f.key}">${esc(f.label)}${f.required?" *":""}</label><input id="f_${f.key}" ${f.type==="date"?'type="date"':'type="text"'} class="${need?"need":""}" value="${esc(v)}">`;
+    h+=`<label for="f_${f.key}">${esc(f.label)}${f.required?" *":""}</label><input id="f_${f.key}" type="${f.type==="date"?"date":f.type==="number"?"number":"text"}" ${f.type==="number"?'step="any"':''} class="${need?"need":""}" value="${esc(v)}">`;
   });
   const defaults=s.report.filter(r=>r.message.startsWith("Standard defaults were filled in for:"));
   if(defaults.length)h+=`<div class="issue"><b>Still to decide</b><p>${esc(defaults.map(r=>r.message.replace(/^Standard defaults were filled in for: /,"").replace(/\. Review them before signing\.?$/,"")).join("; "))}</p><small>These are template defaults, not terms you confirmed. Review and change them in the fields above.</small></div>`;

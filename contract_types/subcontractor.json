@@ -62,19 +62,37 @@
       "key": "advance_percent",
       "label": "Advance payment (percent of the fee)",
       "type": "number",
-      "default": "30"
+      "required": true
     },
     {
       "key": "payment_days",
       "label": "Days allowed to pay the balance after delivery",
       "type": "number",
-      "default": "15"
+      "required": true
+    },
+    {
+      "key": "late_interest_percent",
+      "label": "Monthly interest on overdue payments (enter 0 for none)",
+      "type": "number",
+      "required": true
     },
     {
       "key": "revision_rounds",
       "label": "Free revision rounds included",
       "type": "number",
-      "default": "2"
+      "required": true
+    },
+    {
+      "key": "termination_notice_days",
+      "label": "Days of notice either party must give to terminate",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "breach_cure_days",
+      "label": "Days allowed to fix a serious breach after notice",
+      "type": "number",
+      "required": true
     },
     {
       "key": "jurisdiction_city",
@@ -125,6 +143,27 @@
       "min": 0,
       "max": 20,
       "message": "Revision rounds must be between 0 and 20."
+    },
+    {
+      "type": "range",
+      "field": "late_interest_percent",
+      "min": 0,
+      "max": 100,
+      "message": "Monthly interest on overdue payments (enter 0 for none) must be between 0 and 100."
+    },
+    {
+      "type": "range",
+      "field": "termination_notice_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days of notice either party must give to terminate must be between 0 and 365."
+    },
+    {
+      "type": "range",
+      "field": "breach_cure_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days allowed to fix a serious breach after notice must be between 0 and 365."
     }
   ],
   "preamble": [
@@ -141,7 +180,7 @@
       "title": "Subcontracted Work",
       "risk": "medium",
       "variants": {
-        "balanced": "The Contractor engages the Subcontractor to perform the following tasks and deliverables: {{project_description}}. The Subcontractor will follow the project requirements and reasonable directions supplied by the Contractor, and will promptly raise any conflict or delay."
+        "balanced": "The Contractor engages the Subcontractor to perform the following tasks and deliverables: {{project_description}}. The Subcontractor shall follow the project requirements and reasonable directions supplied by the Contractor, and shall promptly raise any conflict or delay."
       }
     },
     {
@@ -149,7 +188,7 @@
       "title": "Timeline and Delays",
       "risk": "low",
       "variants": {
-        "balanced": "(a) The Services begin on {{start_date}} and are to be completed by {{end_date}} (the \"Completion Date\").\n(b) The Completion Date is extended by the period of any delay caused by the Subcontractor, including late feedback, approvals, information or payments.\n(c) The Contractor will tell the Subcontractor promptly if a delay is likely."
+        "balanced": "(a) The Services begin on {{start_date}} and are to be completed by {{end_date}} (the \"Completion Date\").\n(b) The Completion Date is extended by the period of any delay caused by the Subcontractor, including late feedback, approvals, information or payments.\n(c) The Contractor shall tell the Subcontractor promptly if a delay is likely."
       }
     },
     {
@@ -157,7 +196,7 @@
       "title": "Fee and Payment",
       "risk": "high",
       "variants": {
-        "balanced": "The Contractor will pay the Subcontractor a fee of Rs. {{total_fee}} (Rupees {{total_fee_words}}). The Contractor will pay {{advance_percent}}% in advance before work begins and the balance within {{payment_days}} days after delivery of the agreed work and receipt of an invoice. The Subcontractor will raise invoices and identify any applicable taxes."
+        "balanced": "(a) The fee for the Subcontracted Work is Rs. {{total_fee}} (Rupees {{total_fee_words}}).\n(b) The Contractor shall pay {{advance_percent}}% in advance before work begins and the balance within {{payment_days}} days after delivery of the agreed work and receipt of an invoice.\n(c) The Subcontractor shall identify applicable taxes on each invoice. Any interest expressly agreed by the Parties on an overdue amount shall be {{late_interest_percent}}% per month.\n(d) The Subcontractor may pause work on an overdue invoice after written notice, and the schedule shall be adjusted for the resulting delay."
       }
     },
     {
@@ -165,7 +204,7 @@
       "title": "Taxes",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Fee is exclusive of GST. If the Contractor is registered under GST, the Subcontractor will pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Subcontractor to deduct tax at source (TDS) from any payment, the Subcontractor may deduct it and will give the Contractor the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
+        "balanced": "(a) The Fee is exclusive of GST. If the Contractor is registered under GST, the Subcontractor shall pay GST on the Fee at the applicable rate against a valid tax invoice.\n(b) If the law requires the Subcontractor to deduct tax at source (TDS) from any payment, the Subcontractor may deduct it and shall give the Contractor the tax deduction certificate.\n(c) Each Party is responsible for its own income tax."
       }
     },
     {
@@ -173,7 +212,7 @@
       "title": "Subcontractor Responsibilities",
       "risk": "low",
       "variants": {
-        "balanced": "The Subcontractor will give the Contractor the information, access, materials and decisions reasonably needed for the Services, will give feedback within 3 working days of a request, and confirms that any material it supplies may lawfully be used for the Services."
+        "balanced": "The Subcontractor shall give the Contractor the information, access, materials and decisions reasonably needed for the Services, shall give feedback promptly after a request, and confirms that any material it supplies may lawfully be used for the Services."
       }
     },
     {
@@ -182,8 +221,8 @@
       "risk": "medium",
       "variants": {
         "a": "(a) The Fee includes one round of minor revisions to each deliverable. Further revisions are charged at the Contractor's then-current rates.\n(b) A deliverable is treated as accepted if the Subcontractor does not give written reasons for rejecting it within 5 days of delivery.",
-        "balanced": "(a) The Fee includes up to {{revision_rounds}} rounds of reasonable revisions within the agreed scope. Further revisions are charged separately.\n(b) The Subcontractor will review each deliverable and either accept it or give specific written feedback within 7 days of delivery. A deliverable is treated as accepted if the Subcontractor does not respond within that time.",
-        "b": "(a) The Contractor will make revisions until the work matches the description of the Services.\n(b) A deliverable is accepted only when the Subcontractor confirms acceptance in writing."
+        "balanced": "(a) The Fee includes up to {{revision_rounds}} rounds of reasonable revisions within the agreed scope. Further revisions require the Parties to agree in writing on any additional fee and schedule change.\n(b) The Contractor shall review each deliverable and provide any specific written feedback. A deliverable is accepted only when the Contractor confirms acceptance in writing.",
+        "b": "(a) The Contractor shall make revisions until the work matches the description of the Services.\n(b) A deliverable is accepted only when the Subcontractor confirms acceptance in writing."
       }
     },
     {
@@ -191,7 +230,7 @@
       "title": "Deliverable Ownership and Rights",
       "risk": "high",
       "variants": {
-        "balanced": "To the extent permitted by law, on full payment of the agreed Fee the Subcontractor assigns to the Contractor the rights it owns in deliverables created specifically under this Agreement. The Subcontractor retains pre-existing tools and materials, and grants the Contractor a licence to use any that are incorporated in the deliverables. The Subcontractor will identify third-party materials and applicable licence terms."
+        "balanced": "To the extent permitted by law, on full payment of the agreed Fee the Subcontractor assigns to the Contractor the rights it owns in deliverables created specifically under this Agreement. The Subcontractor retains pre-existing tools and materials, and grants the Contractor a licence to use any that are incorporated in the deliverables. The Subcontractor shall identify third-party materials and applicable licence terms."
       }
     },
     {
@@ -199,7 +238,7 @@
       "title": "Subcontractor Assurances",
       "risk": "medium",
       "variants": {
-        "balanced": "The Subcontractor confirms that it will perform the work with reasonable skill and care and that any materials it supplies are original or used with permission. The Subcontractor will promptly disclose any third-party materials or restrictions that affect the deliverables."
+        "balanced": "The Subcontractor confirms that it shall perform the work with reasonable skill and care and that any materials it supplies are original or used with permission. The Subcontractor shall promptly disclose any third-party materials or restrictions that affect the deliverables."
       }
     },
     {
@@ -207,7 +246,7 @@
       "title": "Confidentiality and Client Information",
       "risk": "medium",
       "variants": {
-        "balanced": "The Subcontractor will keep confidential all non-public information received from the Contractor or its client, use it only to perform the subcontracted work, and return or delete it when the work ends, subject to any legal retention requirement."
+        "balanced": "(a) Each Party shall protect the other Party's non-public information and use it only to perform or receive the Services. These duties continue after this Agreement ends for as long as the information remains non-public.\n(b) These duties do not apply to information that becomes public without breach of this Agreement or that a Party is required by law to disclose."
       }
     },
     {
@@ -223,7 +262,7 @@
       "title": "Term and Termination",
       "risk": "high",
       "variants": {
-        "balanced": "Either Party may terminate this Agreement by giving 14 days’ written notice. On termination, the Contractor will pay for work completed up to the termination date and any agreed expenses already incurred. Either Party may terminate for a material breach that remains uncorrected 7 days after written notice."
+        "balanced": "(a) This Agreement continues until the Services are completed and paid for, unless ended earlier under this clause.\n(b) Either Party may terminate this Agreement by giving {{termination_notice_days}} days' written notice.\n(c) On termination, the Contractor shall pay for work completed up to the termination date and any expenses approved in writing.\n(d) Either Party may terminate this Agreement for a serious breach if the other Party does not remedy it within {{breach_cure_days}} days after written notice describing the breach."
       }
     },
     {
@@ -232,7 +271,7 @@
       "risk": "medium",
       "variants": {
         "a": "The Contractor's total liability under this Agreement is limited to the fees it has actually received for the work giving rise to the claim, and excludes indirect or consequential losses such as lost profit.",
-        "balanced": "Each Party's total liability under this Agreement is limited to the Fee, except for breach of confidentiality or wilful misconduct. Neither Party is liable for indirect or consequential losses.",
+        "balanced": "Before signing, the Parties should expressly agree any liability cap, excluded categories of loss and exceptions to those limits. This Agreement supplies no liability cap or exclusion.",
         "b": "The Contractor is liable for all losses the Subcontractor suffers because of defects in the work."
       }
     },
@@ -241,7 +280,7 @@
       "title": "Expenses and Third-Party Costs",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Fee does not include travel, stock assets, licences, software, hosting or other third-party costs unless the Parties agree in writing that the Contractor will cover them.\n(b) The Contractor will get the Subcontractor's written approval before incurring any cost that the Subcontractor is to reimburse.\n(c) The Subcontractor will reimburse approved costs within 15 days of receiving the Contractor's invoice with receipts."
+        "balanced": "(a) The Fee does not include travel, stock assets, licences, software, hosting or other third-party costs unless the Parties agree in writing that the Contractor shall cover them.\n(b) The Contractor shall get the Subcontractor's written approval before incurring any cost that the Subcontractor is to reimburse.\n(c) The Subcontractor shall reimburse approved costs within the payment period set out in the Fee and Payment clause after receiving the Contractor's invoice with receipts."
       }
     },
     {
@@ -249,7 +288,7 @@
       "title": "Communication and Working Arrangements",
       "risk": "low",
       "variants": {
-        "balanced": "(a) Each Party will name one contact person for day-to-day communication on the Services.\n(b) The Parties will reply to messages about the Services within 2 working days, and the Contractor will give a short written progress update on request.\n(c) The Contractor will keep working files in a reasonable form so that the work can be handed over on completion."
+        "balanced": "(a) Each Party shall name one contact person for day-to-day communication on the Services.\n(b) The Parties shall reply to messages about the Services promptly, and the Contractor shall give a short written progress update on request.\n(c) The Contractor shall keep working files in a reasonable form so that the work can be handed over on completion."
       }
     },
     {
@@ -257,7 +296,7 @@
       "title": "Subcontracting and Delegation",
       "risk": "medium",
       "variants": {
-        "balanced": "The Subcontractor may not further subcontract or delegate the work without the Contractor’s prior written consent. The Subcontractor remains responsible for approved assistants and will ensure they follow the confidentiality and ownership terms of this Agreement."
+        "balanced": "The Subcontractor may not further subcontract or delegate the work without the Contractor’s prior written consent. The Subcontractor remains responsible for approved assistants and shall ensure they follow the confidentiality and ownership terms of this Agreement."
       }
     },
     {
@@ -265,7 +304,7 @@
       "title": "Third-Party Materials and Licences",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Subcontractor will pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Contractor to use, unless the Parties agree otherwise in writing.\n(b) The Contractor will tell the Subcontractor about any third-party licence terms that affect how the final work may be used."
+        "balanced": "(a) The Subcontractor shall pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Contractor to use, unless the Parties agree otherwise in writing.\n(b) The Contractor shall tell the Subcontractor about any third-party licence terms that affect how the final work may be used."
       }
     },
     {
@@ -273,7 +312,7 @@
       "title": "Personal Data and Privacy",
       "risk": "medium",
       "variants": {
-        "balanced": "If the Services involve personal data, each Party will handle it only as needed for the Services and in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies. The Subcontractor will make sure it is entitled to share that data, and the Contractor will keep it secure and delete or return it when the Services end."
+        "balanced": "If the Services involve personal data, each Party shall handle it only as needed for the Services and in line with the data protection law that applies, including the Digital Personal Data Protection Act, 2023 where it applies. The Subcontractor shall make sure it is entitled to share that data, and the Contractor shall keep it secure and delete or return it when the Services end."
       }
     },
     {
@@ -281,7 +320,7 @@
       "title": "Events Beyond Control",
       "risk": "low",
       "variants": {
-        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. If the event lasts more than 30 days, either Party may end this Agreement by written notice."
+        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. The Parties shall discuss in good faith any reasonable change to the schedule or scope. Any termination shall be governed by the Term and Termination clause or a written agreement between the Parties."
       }
     },
     {
@@ -289,7 +328,7 @@
       "title": "Indemnity",
       "risk": "high",
       "variants": {
-        "balanced": "Each Party will compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation will tell the other promptly and allow it to help defend the claim. This is subject to the limit on liability in this Agreement."
+        "balanced": "Each Party shall compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation shall tell the other promptly and allow it to help defend the claim. Any limitation of liability applies only if the Parties expressly agree it in the Liability clause."
       }
     },
     {
@@ -297,7 +336,7 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
       }
     },
     {
@@ -305,7 +344,31 @@
       "title": "Notices",
       "risk": "low",
       "variants": {
-        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+        "balanced": "Notices under this Agreement shall be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. The sender shall retain reasonable evidence of delivery."
+      }
+    },
+    {
+      "id": "change_control",
+      "title": "Change Control and Written Approvals",
+      "risk": "medium",
+      "variants": {
+        "balanced": "Any change to the Services, deliverables, schedule, fees or acceptance criteria shall be recorded in a writing approved by both Parties before the changed work begins. A change to one item does not change any other term unless the writing expressly says so."
+      }
+    },
+    {
+      "id": "flow_down",
+      "title": "Main Contract Requirements",
+      "risk": "medium",
+      "variants": {
+        "balanced": "Before the Subcontractor begins work, the Contractor shall provide any main-contract requirements that apply to the Subcontracted Work. A requirement binds the Subcontractor only to the extent it is supplied in writing and identified as applicable to that work. Any conflict shall be referred to the Parties for written resolution."
+      }
+    },
+    {
+      "id": "written_records",
+      "title": "Written Approvals and Records",
+      "risk": "low",
+      "variants": {
+        "balanced": "Each Party shall retain copies of written approvals, instructions, notices, invoices and payment records relevant to this Agreement. A record of an operational instruction does not amend this Agreement unless the change is made in the manner required by the General clause."
       }
     },
     {
@@ -321,7 +384,7 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place of signing. The stamp duty and related costs will be shared equally by the Parties unless the law requires otherwise."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
   ]

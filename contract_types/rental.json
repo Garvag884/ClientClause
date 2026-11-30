@@ -87,6 +87,18 @@
       "default": "3"
     },
     {
+      "key": "lockin_exit_terms",
+      "label": "Agreed consequences of ending the tenancy during the lock-in (enter None if none)",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "breach_cure_days",
+      "label": "Days allowed to remedy a serious breach after notice",
+      "type": "number",
+      "required": true
+    },
+    {
       "key": "notice_period_days",
       "label": "Notice period in days",
       "type": "number",
@@ -97,6 +109,24 @@
       "label": "Yearly rent increase (percent)",
       "type": "number",
       "default": "5"
+    },
+    {
+      "key": "late_rent_grace_days",
+      "label": "Days after rent due date before late interest applies",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "late_interest_percent",
+      "label": "Monthly interest on overdue rent (enter 0 for none)",
+      "type": "number",
+      "required": true
+    },
+    {
+      "key": "deposit_return_days",
+      "label": "Days to return the deposit balance after handover",
+      "type": "number",
+      "required": true
     },
     {
       "key": "maintenance_payer",
@@ -160,6 +190,34 @@
       "min": 0,
       "max": 25,
       "message": "The yearly rent increase should be between 0 and 25 percent."
+    },
+    {
+      "type": "range",
+      "field": "late_rent_grace_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days after rent due date before late interest applies must be between 0 and 365."
+    },
+    {
+      "type": "range",
+      "field": "late_interest_percent",
+      "min": 0,
+      "max": 100,
+      "message": "Monthly interest on overdue rent (enter 0 for none) must be between 0 and 100."
+    },
+    {
+      "type": "range",
+      "field": "deposit_return_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days to return the deposit balance after handover must be between 0 and 365."
+    },
+    {
+      "type": "range",
+      "field": "breach_cure_days",
+      "min": 0,
+      "max": 365,
+      "message": "Days allowed to remedy a serious breach after notice must be between 0 and 365."
     }
   ],
   "preamble": [
@@ -176,7 +234,7 @@
       "title": "Property and Permitted Use",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Landlord lets, and the Tenant takes on rent, the {{property_type}} situated at {{property_address}} (the \"Property\"), together with the fixtures and fittings listed in the inventory that both Parties sign at handover.\n(b) The Tenant will use the Property only for {{property_use}}.\n(c) The Tenant will not sublet the Property, share it for payment, or transfer this tenancy to anyone without the Landlord's written consent.\n(d) The Tenant will not carry on any illegal or dangerous activity and will not cause nuisance to neighbours."
+        "balanced": "(a) The Landlord lets, and the Tenant takes on rent, the {{property_type}} situated at {{property_address}} (the \"Property\"), together with the fixtures and fittings listed in the inventory that both Parties sign at handover.\n(b) The Tenant shall use the Property only for {{property_use}}.\n(c) The Tenant shall not sublet the Property, share it for payment, or transfer this tenancy to anyone without the Landlord's written consent.\n(d) The Tenant shall not carry on any illegal or dangerous activity and shall not cause nuisance to neighbours."
       }
     },
     {
@@ -192,9 +250,9 @@
       "title": "Rent",
       "risk": "high",
       "variants": {
-        "a": "(a) The Tenant will pay rent of Rs. {{monthly_rent}} (Rupees {{monthly_rent_words}}) per month, {{rent_due}}, by bank transfer or another traceable method agreed in writing.\n(b) Rent that is not paid by the due date carries a late charge of 2% per month on the overdue amount until it is paid.\n(c) The rent increases by {{annual_increase_percent}}% at the end of every 12 months of the tenancy.\n(d) If rent remains unpaid 15 days after the due date, the Landlord may end the tenancy by giving 7 days' written notice.",
-        "balanced": "(a) The Tenant will pay rent of Rs. {{monthly_rent}} (Rupees {{monthly_rent_words}}) per month, {{rent_due}}, by bank transfer or another traceable method agreed in writing.\n(b) The Landlord will give a written receipt for each payment, or the bank record will serve as proof of payment.\n(c) The rent increases by {{annual_increase_percent}}% at the end of every 12 months of the tenancy.\n(d) Rent not paid within 7 days after the due date carries interest at 1% per month on the overdue amount until it is paid.",
-        "b": "(a) The Tenant will pay rent of Rs. {{monthly_rent}} (Rupees {{monthly_rent_words}}) per month, {{rent_due}}, by bank transfer or another traceable method agreed in writing.\n(b) The Landlord will give a written receipt for every payment.\n(c) The rent will not increase during the first 12 months. Any later increase will be at most {{annual_increase_percent}}% a year and must be agreed in writing at least 60 days before it applies.\n(d) Rent paid within 10 days after the due date carries no penalty."
+        "a": "(a) The Tenant shall pay rent of Rs. {{monthly_rent}} (Rupees {{monthly_rent_words}}) per month, {{rent_due}}, by bank transfer or another traceable method agreed in writing.\n(b) Rent that is not paid by the due date carries a late charge of 2% per month on the overdue amount until it is paid.\n(c) The rent increases by {{annual_increase_percent}}% at the end of every 12 months of the tenancy.\n(d) If rent remains unpaid 15 days after the due date, the Landlord may end the tenancy by giving 7 days' written notice.",
+        "balanced": "(a) The Tenant shall pay rent of Rs. {{monthly_rent}} (Rupees {{monthly_rent_words}}) per month, {{rent_due}}, by bank transfer or another traceable method agreed in writing.\n(b) The Landlord shall give a written receipt for each payment, or the bank record shall serve as proof of payment.\n(c) The rent shall increase by {{annual_increase_percent}}% on each anniversary of the start date.\n(d) Rent not paid within {{late_rent_grace_days}} days after the due date shall carry any late interest agreed by the Parties, at {{late_interest_percent}}% per month on the overdue amount.",
+        "b": "(a) The Tenant shall pay rent of Rs. {{monthly_rent}} (Rupees {{monthly_rent_words}}) per month, {{rent_due}}, by bank transfer or another traceable method agreed in writing.\n(b) The Landlord shall give a written receipt for every payment.\n(c) The rent shall not increase during the first 12 months. Any later increase shall be at most {{annual_increase_percent}}% a year and shall be agreed in writing at least 60 days before it applies.\n(d) Rent paid within 10 days after the due date carries no penalty."
       }
     },
     {
@@ -202,9 +260,9 @@
       "title": "Security Deposit",
       "risk": "high",
       "variants": {
-        "a": "(a) The Tenant will pay a refundable, interest-free security deposit of Rs. {{security_deposit}} (Rupees {{security_deposit_words}}) before taking possession.\n(b) The Landlord may deduct unpaid rent, unpaid utility bills and the cost of damage beyond normal wear and tear, and will refund the balance within 30 days after the Tenant returns vacant possession.\n(c) The Tenant may not treat the deposit as rent for the last months of the tenancy.",
-        "balanced": "(a) The Tenant will pay a refundable, interest-free security deposit of Rs. {{security_deposit}} (Rupees {{security_deposit_words}}) before taking possession.\n(b) The Landlord may deduct unpaid rent, unpaid utility bills and the cost of damage beyond normal wear and tear. The Landlord will give an itemised written statement of any deduction and refund the balance within 15 days after the Tenant returns vacant possession and the keys.\n(c) The Tenant may not treat the deposit as rent for the last months of the tenancy.",
-        "b": "(a) The Tenant will pay a refundable, interest-free security deposit of Rs. {{security_deposit}} (Rupees {{security_deposit_words}}) before taking possession, and the Landlord will give a written receipt for it.\n(b) The Landlord may deduct only unpaid rent, unpaid utility bills and proven damage beyond normal wear and tear, and must give receipts or estimates for any deduction.\n(c) The Landlord will refund the balance within 7 days after the Tenant returns vacant possession. If the refund is late, the unpaid amount carries interest at 1% per month."
+        "a": "(a) The Tenant shall pay a refundable, interest-free security deposit of Rs. {{security_deposit}} (Rupees {{security_deposit_words}}) before taking possession.\n(b) The Landlord may deduct unpaid rent, unpaid utility bills and the cost of damage beyond normal wear and tear, and shall refund the balance within 30 days after the Tenant returns vacant possession.\n(c) The Tenant may not treat the deposit as rent for the last months of the tenancy.",
+        "balanced": "(a) The Tenant shall pay a refundable security deposit of Rs. {{security_deposit}} (Rupees {{security_deposit_words}}) before taking possession.\n(b) The Landlord may deduct unpaid rent, unpaid utility bills and the reasonable cost of damage beyond normal wear and tear. The Landlord shall give an itemised written statement of any deduction and return the balance within {{deposit_return_days}} days after the Tenant returns vacant possession and the keys.\n(c) The Tenant shall not treat the deposit as rent for the last months of the tenancy.",
+        "b": "(a) The Tenant shall pay a refundable, interest-free security deposit of Rs. {{security_deposit}} (Rupees {{security_deposit_words}}) before taking possession, and the Landlord shall give a written receipt for it.\n(b) The Landlord may deduct only unpaid rent, unpaid utility bills and proven damage beyond normal wear and tear, and shall give receipts or estimates for any deduction.\n(c) The Landlord shall refund the balance within 7 days after the Tenant returns vacant possession. If the refund is late, the unpaid amount carries interest at 1% per month."
       }
     },
     {
@@ -212,9 +270,9 @@
       "title": "Lock-in Period and Termination",
       "risk": "high",
       "variants": {
-        "a": "(a) Neither Party may end this Agreement during the first {{lock_in_months}} months (the \"Lock-in Period\"). If the Tenant leaves earlier, the Tenant will pay the rent for the rest of the Lock-in Period.\n(b) After the Lock-in Period, either Party may end this Agreement by giving {{notice_period_days}} days' written notice. If the Tenant leaves without giving full notice, the Tenant will pay rent for the unserved part of the notice period, which the Landlord may deduct from the security deposit.\n(c) The Landlord may end this Agreement immediately by written notice if the Tenant seriously breaches it and does not fix the breach within 7 days of notice.",
-        "balanced": "(a) Neither Party may end this Agreement during the first {{lock_in_months}} months (the \"Lock-in Period\"). A Party that does so will pay the other one month's rent as compensation.\n(b) After the Lock-in Period, either Party may end this Agreement by giving {{notice_period_days}} days' written notice.\n(c) Either Party may end this Agreement by giving 15 days' written notice if the other seriously breaches it and does not fix the breach within that period.",
-        "b": "(a) The Landlord may not end this Agreement during the Term, except for non-payment of rent for two months in a row or a serious breach that the Tenant does not fix within 15 days of written notice.\n(b) The Tenant may end this Agreement at any time after the first {{lock_in_months}} months by giving {{notice_period_days}} days' written notice.\n(c) The Landlord will not cut off water, electricity or access, or remove the Tenant's belongings, to force the Tenant out, and must use lawful process to recover the Property."
+        "a": "(a) Neither Party may end this Agreement during the first {{lock_in_months}} months (the \"Lock-in Period\"). If the Tenant leaves earlier, the Tenant shall pay the rent for the rest of the Lock-in Period.\n(b) After the Lock-in Period, either Party may end this Agreement by giving {{notice_period_days}} days' written notice. If the Tenant leaves without giving full notice, the Tenant shall pay rent for the unserved part of the notice period, which the Landlord may deduct from the security deposit.\n(c) The Landlord may end this Agreement immediately by written notice if the Tenant seriously breaches it and does not fix the breach within 7 days of notice.",
+        "balanced": "(a) The Parties agree to a lock-in period of {{lock_in_months}} months. The agreed consequences of ending this Agreement during that period are: {{lockin_exit_terms}}.\n(b) After the lock-in period, either Party may end this Agreement by giving {{notice_period_days}} days' written notice.\n(c) Either Party may terminate this Agreement for a serious breach if the other Party does not remedy it within {{breach_cure_days}} days after written notice describing the breach.",
+        "b": "(a) The Landlord may not end this Agreement during the Term, except for non-payment of rent for two months in a row or a serious breach that the Tenant does not fix within 15 days of written notice.\n(b) The Tenant may end this Agreement at any time after the first {{lock_in_months}} months by giving {{notice_period_days}} days' written notice.\n(c) The Landlord shall not cut off water, electricity or access, or remove the Tenant's belongings, to force the Tenant out, and shall use lawful process to recover the Property."
       }
     },
     {
@@ -222,7 +280,7 @@
       "title": "Utilities and Maintenance Charges",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Tenant will pay electricity, water, gas, internet and similar bills for its own use directly to the provider, and will keep them paid.\n(b) Society or association maintenance charges will be paid by {{maintenance_payer}}.\n(c) Property tax and other charges that belong to ownership of the Property will be paid by the Landlord."
+        "balanced": "(a) The Tenant shall pay electricity, water, gas, internet and similar bills for its own use directly to the provider, and shall keep them paid.\n(b) Society or association maintenance charges shall be paid by {{maintenance_payer}}.\n(c) Property tax and other charges that belong to ownership of the Property shall be paid by the Landlord."
       }
     },
     {
@@ -230,7 +288,7 @@
       "title": "Repairs and Care of the Property",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Tenant will take reasonable care of the Property, will pay for repairs to damage caused by the Tenant or its visitors, and will pay for day-to-day minor repairs such as bulbs, taps and switches.\n(b) The Landlord will pay for major and structural repairs and for faults that the Tenant did not cause, and will carry them out within a reasonable time after written notice.\n(c) The Tenant will not make structural changes or alter the layout without the Landlord's written consent, and will restore any permitted change when leaving unless the Landlord agrees otherwise."
+        "balanced": "(a) The Tenant shall take reasonable care of the Property, shall pay for repairs to damage caused by the Tenant or its visitors, and shall pay for day-to-day minor repairs such as bulbs, taps and switches.\n(b) The Landlord shall pay for major and structural repairs and for faults that the Tenant did not cause, and shall carry them out within a reasonable time after written notice.\n(c) The Tenant shall not make structural changes or alter the layout without the Landlord's written consent, and shall restore any permitted change when leaving unless the Landlord agrees otherwise."
       }
     },
     {
@@ -238,7 +296,7 @@
       "title": "Inspection and Privacy",
       "risk": "low",
       "variants": {
-        "balanced": "(a) The Landlord may inspect the Property at reasonable times after giving at least 24 hours' notice.\n(b) The Landlord may enter without notice only in an emergency, such as fire or flooding, and will otherwise respect the Tenant's privacy."
+        "balanced": "(a) The Landlord may inspect the Property at reasonable times after giving at least 24 hours' notice.\n(b) The Landlord may enter without notice only in an emergency, such as fire or flooding, and shall otherwise respect the Tenant's privacy."
       }
     },
     {
@@ -246,7 +304,7 @@
       "title": "Verification and Compliance",
       "risk": "low",
       "variants": {
-        "balanced": "(a) The Tenant will give the Landlord the identity documents needed for any police or local authority verification that the law requires, and the Landlord may submit them.\n(b) Each Party will follow the laws and the society or building rules that apply to the Property."
+        "balanced": "(a) The Tenant shall give the Landlord the identity documents needed for any police or local authority verification that the law requires, and the Landlord may submit them.\n(b) Each Party shall follow the laws and the society or building rules that apply to the Property."
       }
     },
     {
@@ -254,7 +312,7 @@
       "title": "Handover and Return of the Property",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Landlord will hand over vacant possession of the Property on the start date, together with an inventory of fixtures and fittings signed by both Parties.\n(b) When the tenancy ends, the Tenant will return vacant possession and the keys in the same condition as at handover, apart from normal wear and tear, and will clear all dues."
+        "balanced": "(a) The Landlord shall hand over vacant possession of the Property on the start date, together with an inventory of fixtures and fittings signed by both Parties.\n(b) When the tenancy ends, the Tenant shall return vacant possession and the keys in the same condition as at handover, apart from normal wear and tear, and shall clear all dues."
       }
     },
     {
@@ -262,7 +320,7 @@
       "title": "House Rules and Conduct",
       "risk": "low",
       "variants": {
-        "balanced": "(a) The Tenant will follow the rules of the building or society, keep noise at reasonable levels, and keep the Property and shared areas clean.\n(b) Pets, smoking and similar matters will follow the building rules and any written terms the Parties agree.\n(c) The Tenant will not store hazardous or illegal materials in the Property."
+        "balanced": "(a) The Tenant shall follow the rules of the building or society, keep noise at reasonable levels, and keep the Property and shared areas clean.\n(b) Pets, smoking and similar matters shall follow the building rules and any written terms the Parties agree.\n(c) The Tenant shall not store hazardous or illegal materials in the Property."
       }
     },
     {
@@ -270,7 +328,7 @@
       "title": "Common Areas and Parking",
       "risk": "low",
       "variants": {
-        "balanced": "The Tenant may use the common areas and any parking space allotted to the Property, as allowed by the society or building rules, and will not block access or leave vehicles in a way that affects others."
+        "balanced": "The Tenant may use the common areas and any parking space allotted to the Property, as allowed by the society or building rules, and shall not block access or leave vehicles in a way that affects others."
       }
     },
     {
@@ -278,7 +336,7 @@
       "title": "Insurance and Personal Belongings",
       "risk": "low",
       "variants": {
-        "balanced": "(a) The Tenant is responsible for insuring its own belongings. The Landlord is not liable for loss of or damage to them unless caused by the Landlord's negligence.\n(b) The Landlord will tell the Tenant of any building insurance condition that affects use of the Property."
+        "balanced": "(a) The Tenant is responsible for insuring its own belongings. The Landlord is not liable for loss of or damage to them unless caused by the Landlord's negligence.\n(b) The Landlord shall tell the Tenant of any building insurance condition that affects use of the Property."
       }
     },
     {
@@ -294,7 +352,7 @@
       "title": "Taxes and Receipts",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Landlord will pay property tax and is responsible for its own income tax on the rent.\n(b) If the law requires the Tenant to deduct tax at source from the rent, the Tenant may do so and will give the Landlord the deduction certificate.\n(c) On request, the Landlord will give rent receipts, including for any claim the Tenant makes for house rent allowance."
+        "balanced": "(a) The Landlord shall pay property tax and is responsible for its own income tax on the rent.\n(b) If the law requires the Tenant to deduct tax at source from the rent, the Tenant may do so and shall give the Landlord the deduction certificate.\n(c) On request, the Landlord shall give rent receipts, including for any claim the Tenant makes for house rent allowance."
       }
     },
     {
@@ -302,7 +360,7 @@
       "title": "Sale or Transfer of the Property",
       "risk": "medium",
       "variants": {
-        "balanced": "If the Landlord sells or transfers the Property during the Term, the Landlord will make sure the new owner agrees in writing to honour this Agreement, including the return of the security deposit, and will tell the Tenant promptly."
+        "balanced": "If the Landlord sells or transfers the Property during the Term, the Landlord shall make sure the new owner agrees in writing to honour this Agreement, including the return of the security deposit, and shall tell the Tenant promptly."
       }
     },
     {
@@ -310,7 +368,7 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties will first try to settle it through good-faith discussion for 15 days after one Party gives written notice of the dispute.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
       }
     },
     {
@@ -318,7 +376,23 @@
       "title": "Notices",
       "risk": "low",
       "variants": {
-        "balanced": "Notices under this Agreement must be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. An email notice is treated as received on the next working day."
+        "balanced": "Notices under this Agreement shall be in writing and sent to the addresses at the start of this Agreement, or to an email address that the Parties have confirmed in writing. The sender shall retain reasonable evidence of delivery."
+      }
+    },
+    {
+      "id": "condition_report",
+      "title": "Condition Report and Inventory",
+      "risk": "low",
+      "variants": {
+        "balanced": "At handover, the Parties shall record the condition of the Property, fixtures, keys and any included items in a written inventory or condition report signed by both Parties. That record may be used when assessing the handover condition, subject to the terms of this Agreement."
+      }
+    },
+    {
+      "id": "written_records",
+      "title": "Written Approvals and Records",
+      "risk": "low",
+      "variants": {
+        "balanced": "Each Party shall retain copies of written approvals, instructions, notices, invoices and payment records relevant to this Agreement. A record of an operational instruction does not amend this Agreement unless the change is made in the manner required by the General clause."
       }
     },
     {
@@ -334,7 +408,7 @@
       "title": "Stamp Duty and Registration",
       "risk": "medium",
       "variants": {
-        "balanced": "This Agreement will be stamped as required by the stamp law that applies at the place where the Property is located. Where the law requires registration for the length of this tenancy, the Parties will register it, and the stamp duty and registration costs will be shared equally unless they agree otherwise in writing."
+        "balanced": "The Parties should verify the stamp duty and registration requirements that apply based on the Property location and agreed tenancy term. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
   ]

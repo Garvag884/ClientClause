@@ -2,7 +2,7 @@
 
 **AI-assisted contract drafting and review for freelancers, employees, tenants, and small businesses in India.**
 
-[Open the live prototype](https://clientclause.onrender.com/) · [View the source on GitHub](https://github.com/Garvag884/ClientClause)
+[Open the live prototype](https://clientclause.onrender.com/)
 
 ClientClause helps people prepare a clearer first draft from a plain-English description, review an existing agreement, and edit or export the result. It is a prototype and a drafting aid, not legal advice.
 
@@ -153,7 +153,6 @@ Create a JSON file in `contract_types/` with a unique `id`, party definitions, f
 - The templates have not been reviewed by a practising lawyer. Laws and formalities vary by agreement and location.
 - AI review, extraction, and rewriting can miss or misread details. Verify results against the original documents and confirm all terms before signing.
 - Provider availability, response quality, and data handling depend on the configured AI service. Free provider tiers may impose rate limits or change their terms.
-- The public Render demo is intended for evaluation. Do not use real confidential or sensitive information in it.
 
 ## Project
 

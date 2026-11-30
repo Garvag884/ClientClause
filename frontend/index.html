@@ -464,6 +464,22 @@ footer {
 .footer-links { display:flex; gap:20px }
 .footer-links a { font-size:12.5px; color:rgba(255,255,255,.4) }
 .footer-links a:hover { color:#fff }
+#siteInfoDialog {
+  width:min(720px,calc(100% - 32px)); max-height:min(84dvh,860px); padding:0;
+  border:1px solid var(--border-strong); border-radius:var(--radius-xl);
+  color:var(--text-primary); background:var(--surface); box-shadow:var(--shadow-lg);
+}
+#siteInfoDialog::backdrop { background:rgba(13,24,22,.62); backdrop-filter:blur(3px) }
+.site-info-head { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 26px; border-bottom:1px solid var(--border) }
+.site-info-head h2 { font:700 22px/1.25 var(--ui); margin:0 }
+.site-info-close { border:1px solid var(--border-strong); border-radius:999px; background:var(--surface); color:var(--text-primary); padding:8px 13px; cursor:pointer }
+.site-info-body { max-height:calc(84dvh - 80px); overflow:auto; padding:24px 28px 30px; font-size:14px; line-height:1.7 }
+.site-info-body h3 { margin:20px 0 6px; font-size:16px }
+.site-info-body h3:first-child { margin-top:0 }
+.site-info-body p,.site-info-body ul { margin:8px 0 14px }
+.site-info-body ul { padding-left:22px }
+.site-info-body a { color:var(--brand); text-decoration:underline; text-underline-offset:2px }
+.site-info-body [hidden] { display:none }
 
 /* ═══════════════════════════════════════════════════
    REVIEW SECTION
@@ -1278,28 +1294,77 @@ footer{background:#122e29;color:#fff}footer .container{padding-top:44px;padding-
       <div class="footer-col">
         <h5>Company</h5>
         <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Use</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="#featuresrow" onclick="goTo('featuresrow');return false">About</a></li>
+          <li><a href="#privacy-policy" onclick="openSiteInfo(event,'privacy-policy')">Privacy Policy</a></li>
+          <li><a href="#terms-of-use" onclick="openSiteInfo(event,'terms-of-use')">Terms of Use</a></li>
+          <li><a href="https://github.com/Garvag884/ClientClause/issues" target="_blank" rel="noopener noreferrer">Contact</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <p>© 2026 ClientClause. A drafting aid, not legal advice. Have a qualified lawyer review before signing.</p>
       <div class="footer-links">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">Cookies</a>
+        <a href="#privacy-policy" onclick="openSiteInfo(event,'privacy-policy')">Privacy</a>
+        <a href="#terms-of-use" onclick="openSiteInfo(event,'terms-of-use')">Terms</a>
+        <a href="#cookies" onclick="openSiteInfo(event,'cookies')">Cookies</a>
       </div>
     </div>
   </div>
 </footer>
 
+<dialog id="siteInfoDialog" aria-labelledby="siteInfoTitle">
+  <div class="site-info-head">
+    <h2 id="siteInfoTitle">ClientClause information</h2>
+    <form method="dialog"><button class="site-info-close" aria-label="Close">Close</button></form>
+  </div>
+  <div class="site-info-body">
+    <section id="about-info" data-site-info hidden>
+      <h3>About ClientClause</h3>
+      <p>ClientClause is an AI-assisted prototype for creating and reviewing everyday agreements. It offers guided drafting across 16 agreement types, clause-level review, local requirement checklists, draft version history, and PDF or Word export.</p>
+      <p>Structured drafts are assembled from the project's clause templates. AI helps extract details and review or improve wording. ClientClause is a drafting aid, not legal advice. <a href="#docsrow" onclick="closeSiteInfo();goTo('docsrow');return false">See supported agreements</a>.</p>
+    </section>
+    <section id="privacy-policy" data-site-info hidden>
+      <h3>Privacy Policy</h3>
+      <p><b>Information you provide.</b> You can use ClientClause without an account. Text and files submitted for drafting, extraction, review, or rewriting are sent to this app's server and may be sent to the AI provider configured for the service. The AI provider handles that data under its own terms and privacy policy.</p>
+      <p><b>Browser storage.</b> The app keeps draft recovery data and saved review text/results in your browser. Review recovery expires after seven days. Saved draft versions are kept on this device in browser storage until removed; the app keeps up to 20 versions. Use <b>Clear saved data</b> to remove recovery data from this browser.</p>
+      <p><b>Server storage.</b> ClientClause has no account system or server-side draft database. The service uses temporary in-memory request data for operation and rate limiting. Hosting and AI providers may process technical request data under their own policies.</p>
+      <p><b>Third-party services.</b> The page loads fonts from Google Fonts and sends AI requests to the provider configured for this deployment. Avoid entering confidential or sensitive information in the public demo.</p>
+      <p><b>Your choices.</b> You can avoid submitting information, clear browser-saved data using the app's control, or use the source code to run a separately configured instance. This notice describes the current prototype and may change as the app changes.</p>
+    </section>
+    <section id="terms-of-use" data-site-info hidden>
+      <h3>Terms of Use</h3>
+      <p>ClientClause is an experimental contract drafting and review tool. By using it, you understand that its output is a starting point for review and is not legal advice, a legal opinion, or a substitute for advice from a qualified lawyer.</p>
+      <ul>
+        <li>You are responsible for checking the facts, clauses, local requirements, and final document before relying on or signing it.</li>
+        <li>AI extraction, review, and rewriting can be incomplete or incorrect. Compare generated text with your source and confirm all terms with the other party.</li>
+        <li>Do not submit information you are not authorized to share. Submitted text and files may be processed by the configured AI and hosting providers.</li>
+        <li>Templates and checklists are general starting points; they do not determine whether a particular agreement is valid or complies with local law.</li>
+      </ul>
+      <p>The prototype is provided as available for evaluation. Features, providers, and availability may change. These notes describe the current prototype and are not a comprehensive legal agreement.</p>
+    </section>
+    <section id="cookies" data-site-info hidden>
+      <h3>Cookies and local storage</h3>
+      <p>ClientClause does not intentionally set advertising or analytics cookies. It uses browser local storage to recover unfinished drafts and reviews and to save draft versions and your selected state for the local-requirements checklist.</p>
+      <p>Review recovery data expires after seven days. Draft versions remain on this device until removed, with up to 20 versions kept. The page also loads fonts from Google Fonts, which may receive standard connection information from your browser.</p>
+      <p>Use <b>Clear saved data</b> in the app to remove locally saved recovery data. You can also clear site data in your browser settings; doing so may remove saved work.</p>
+    </section>
+  </div>
+</dialog>
+
 <!-- ═══ SCRIPTS ════════════════════════════════════ -->
 <script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+
+function openSiteInfo(event,sectionId){
+  if(event)event.preventDefault();
+  const dialog=$("siteInfoDialog");if(!dialog)return;
+  document.querySelectorAll("[data-site-info]").forEach(section=>section.hidden=section.id!==sectionId);
+  const titles={"privacy-policy":"Privacy Policy","terms-of-use":"Terms of Use",cookies:"Cookies and local storage"};
+  $("siteInfoTitle").textContent=titles[sectionId]||"ClientClause information";
+  if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
+}
+function closeSiteInfo(){const dialog=$("siteInfoDialog");if(dialog&&typeof dialog.close==="function")dialog.close();else if(dialog)dialog.removeAttribute("open");}
 
 /* ── Helpers ── */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1640,7 +1705,14 @@ const arr=x=>Array.isArray(x)?x:[];
 let pendingDraftText="",pendingIntake=null;
 function showDraftIntake(text,data){
   pendingDraftText=text;pendingIntake=data;const missing=arr(data.missing);
-  const host=$("msg");host.className="msg-error";host.innerHTML=`<div class="panel" style="text-align:left"><h3>Confirm key details before drafting</h3><p class="sub">Review the suggested values shown below. They are not agreed terms unless you leave them in place and continue. Clear anything undecided; it will remain blank and flagged in the draft.</p>${missing.map(f=>{const suggested=f.default&&f.default!=="@today"?f.default:(f.default_from?(data.fields||{})[f.default_from]||""):"";const value=(data.fields||{})[f.key]||suggested;const inputType=f.type==="date"?"date":f.type==="number"?"number":"text";return `<label for="intake_${esc(f.key)}">${esc(f.label)}${f.required?" *":""}</label><input id="intake_${esc(f.key)}" type="${inputType}" ${f.type==="number"?'step="any"':''} value="${esc(value)}" placeholder="Leave blank if not decided">${suggested?`<small class="sub">Suggested template value — confirm, change, or clear it.</small>`:""}`}).join("")}<div class="row"><button type="button" class="btn btn-primary btn-md" onclick="continueDraft()">Continue to draft</button><button type="button" class="btn btn-outline btn-md" onclick="cancelDraftIntake()">Back</button></div></div>`;
+  const fields=data.fields||{};
+  const inputs=missing.map(f=>{
+    const suggested=f.default&&f.default!=="@today"?f.default:(f.default_from?fields[f.default_from]:"");
+    const value=fields[f.key]||suggested;
+    const inputType=f.type==="date"?"date":f.type==="number"?"number":"text";
+    return `<label for="intake_${esc(f.key)}">${esc(f.label)}${f.required?" *":""}</label><input id="intake_${esc(f.key)}" type="${inputType}" ${f.type==="number"?'step="any"':''} value="${esc(value)}" placeholder="Leave blank if not decided">${suggested?'<small class="sub">Suggested template value — confirm, change, or clear it.</small>':""}`;
+  }).join("");
+  const host=$("msg");host.className="msg-error";host.innerHTML=`<div class="panel" style="text-align:left"><h3>Confirm key details before drafting</h3><p class="sub">Review the suggested values shown below. They are not agreed terms unless you leave them in place and continue. Clear anything undecided; it will remain blank and flagged in the draft.</p>${inputs}<div class="row"><button type="button" class="btn btn-primary btn-md" onclick="continueDraft()">Continue to draft</button><button type="button" class="btn btn-outline btn-md" onclick="cancelDraftIntake()">Back</button></div></div>`;
   host.scrollIntoView({behavior:smooth(),block:"center"});
 }
 function cancelDraftIntake(){pendingDraftText="";pendingIntake=null;$("msg").textContent="";$("go").disabled=false;$("go").textContent="Draft contract"}

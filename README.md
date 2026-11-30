@@ -4,6 +4,30 @@
 
 [Open the live prototype](https://clientclause.onrender.com/)
 
+## Screenshots
+
+Current landing page from the live prototype:
+
+![ClientClause landing page](docs/images/clientclause-home.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User] -->|Deal details or agreement file| UI[Browser interface]
+    UI -->|Draft, review, improve requests| API[FastAPI backend]
+    API -->|Classify and extract details| AI[Configured AI provider]
+    API -->|Review and wording suggestions| AI
+    API -->|Load agreement fields and clauses| T[JSON contract templates]
+    T --> D[Draft assembly and validation]
+    AI --> API
+    D --> API
+    API -->|Draft, findings, PDF or DOCX| UI
+    UI <-->|Recovery data and draft versions| LS[Browser local storage]
+```
+
+Contract text and uploaded files are processed by the backend and may be sent to the configured AI provider. Draft versions and browser recovery data are stored locally; there is no server-side draft database in the prototype.
+
 ClientClause helps people prepare a clearer first draft from a plain-English description, review an existing agreement, and edit or export the result. It is a prototype and a drafting aid, not legal advice.
 
 ## What it can do

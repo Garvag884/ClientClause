@@ -72,14 +72,22 @@
     }
   ],
   "preamble": [
-    "This MUTUAL NON-DISCLOSURE AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}} (the \"Effective Date\")",
-    "BETWEEN {{party_one}}, having its address at {{party_one_address}} (\"Party One\", which expression includes its successors and permitted assigns),",
-    "AND {{party_two}}, having its address at {{party_two_address}} (\"Party Two\", which expression includes its successors and permitted assigns).",
-    "Party One and Party Two are together called the \"Parties\" and individually a \"Party\". A Party that shares Confidential Information is the \"Disclosing Party\", and a Party that receives it is the \"Receiving Party\". Each Party may act in either role.",
-    "WHEREAS the Parties wish to share confidential information with each other for the following purpose: {{purpose}} (the \"Purpose\"), and each has agreed to protect the other's information on the terms of this Agreement.",
-    "NOW, THEREFORE, the Parties agree as follows:"
+    "THIS MUTUAL NON-DISCLOSURE AGREEMENT (hereinafter the \"Agreement\") is made and entered into at {{signing_place}} on this {{agreement_date_legal}} (hereinafter the \"Effective Date\")",
+    "BETWEEN {{party_one}}, having its address at {{party_one_address}} (hereinafter referred to as the \"Party One\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns),",
+    "AND {{party_two}}, having its address at {{party_two_address}} (hereinafter referred to as the \"Party Two\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns).",
+    "Party One and Party Two are hereinafter collectively referred to as the \"Parties\" and individually as a \"Party\". A Party that shares Confidential Information is the \"Disclosing Party\", and a Party that receives it is the \"Receiving Party\". Each Party may act in either role.",
+    "WHEREAS the Parties wish to share confidential information with each other for the following purpose: {{purpose}} (hereinafter the \"Purpose\"), and each has agreed to protect the other's information on the terms of this Agreement.",
+    "NOW, THEREFORE, THIS AGREEMENT WITNESSETH, and the Parties hereby agree as follows:"
   ],
   "clauses": [
+    {
+      "id": "interpretation",
+      "title": "Interpretation",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) Headings are for convenience only and do not affect the meaning of this Agreement.\n(b) Words in the singular include the plural and the other way round.\n(c) The word \"including\" means \"including without limitation\".\n(d) A reference to a law includes that law as amended or re-enacted from time to time.\n(e) A reference to \"writing\" includes email, and a reference to a \"day\" means a calendar day unless stated otherwise."
+      }
+    },
     {
       "id": "definition",
       "title": "Confidential Information",
@@ -125,7 +133,7 @@
       "title": "Notice of Unauthorised Use",
       "risk": "medium",
       "variants": {
-        "balanced": "A Receiving Party shall tell the Disclosing Party promptly in writing if it becomes aware of any unauthorised use or disclosure of the Confidential Information, and shall cooperate to limit the harm."
+        "balanced": "A Receiving Party shall notify the Disclosing Party promptly in writing if it becomes aware of any unauthorised use or disclosure of the Confidential Information, and shall cooperate to limit the harm."
       }
     },
     {
@@ -201,11 +209,27 @@
       }
     },
     {
+      "id": "authority",
+      "title": "Representations and Authority",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party represents and warrants to the other that it has the full legal capacity, power and authority to enter into and perform this Agreement.\n(b) Its signing and performance of this Agreement does not breach any law, order or agreement that binds it.\n(c) This Agreement constitutes its legal, valid and binding obligation, enforceable in accordance with its terms."
+      }
+    },
+    {
+      "id": "statutory",
+      "title": "Statutory References and Compliance",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) This Agreement is made under, and shall be construed in accordance with, the Indian Contract Act, 1872, and the other enactments referred to in this clause, to the extent they apply. A reference to an enactment includes that enactment as amended or re-enacted and the rules, regulations and notifications made under it from time to time.\n(b) Where a mandatory provision of law conflicts with a term of this Agreement, the mandatory provision shall prevail to that extent, and the remaining terms of this Agreement shall continue in force.\n(c) Nothing in this Agreement restrains any Party from lawfully carrying on its profession, trade or business, and no term of it shall be read as an agreement in restraint of trade within the meaning of Section 27 of the Indian Contract Act, 1872.\n(d) Personal data forming part of the confidential information shall be processed in accordance with the Digital Personal Data Protection Act, 2023.\n(e) An electronic record or electronic signature used in connection with this Agreement shall have the legal recognition provided by the Information Technology Act, 2000."
+      }
+    },
+    {
       "id": "law",
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+        "balanced": "(a) This Agreement shall be governed by, and construed in accordance with, the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
       }
     },
     {
@@ -229,7 +253,7 @@
       "title": "General",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is the entire agreement between the Parties about the Confidential Information and replaces earlier discussions on it.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) It may be signed in counterparts, including electronically."
+        "balanced": "(a) This Agreement constitutes the entire agreement between the Parties with respect to the Confidential Information and supersedes all prior discussions, offers, understandings and agreements.\n(b) It may be amended only by a written instrument signed by both Parties.\n(c) If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) This Agreement may be executed in counterparts, including by electronic means, each of which shall be deemed an original and all of which together constitute one and the same instrument."
       }
     },
     {
@@ -237,8 +261,9 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party shall arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
-  ]
+  ],
+  "legalised": true
 }

@@ -125,12 +125,20 @@
     }
   ],
   "preamble": [
-    "This PARTNERSHIP AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}.",
-    "BETWEEN {{partner_one}}, residing at {{partner_one_address}} (\"Partner One\"),",
-    "AND {{partner_two}}, residing at {{partner_two_address}} (\"Partner Two\").",
+    "THIS PARTNERSHIP AGREEMENT (hereinafter the \"Agreement\") is made and entered into at {{signing_place}} on this {{agreement_date_legal}}.",
+    "BETWEEN {{partner_one}}, residing at {{partner_one_address}} (hereinafter referred to as the \"Partner One\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns),",
+    "AND {{partner_two}}, residing at {{partner_two_address}} (hereinafter referred to as the \"Partner Two\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns).",
     "The Partners agree to carry on business under the name {{business_name}} on the terms below."
   ],
   "clauses": [
+    {
+      "id": "interpretation",
+      "title": "Interpretation",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) Headings are for convenience only and do not affect the meaning of this Agreement.\n(b) Words in the singular include the plural and the other way round.\n(c) The word \"including\" means \"including without limitation\".\n(d) A reference to a law includes that law as amended or re-enacted from time to time.\n(e) A reference to \"writing\" includes email, and a reference to a \"day\" means a calendar day unless stated otherwise."
+      }
+    },
     {
       "id": "business",
       "title": "Business and Commencement",
@@ -204,11 +212,27 @@
       }
     },
     {
+      "id": "authority",
+      "title": "Representations and Authority",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party represents and warrants to the other that it has the full legal capacity, power and authority to enter into and perform this Agreement.\n(b) Its signing and performance of this Agreement does not breach any law, order or agreement that binds it.\n(c) This Agreement constitutes its legal, valid and binding obligation, enforceable in accordance with its terms."
+      }
+    },
+    {
+      "id": "statutory",
+      "title": "Statutory References and Compliance",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) This Agreement is made under, and shall be construed in accordance with, the Indian Contract Act, 1872, and the other enactments referred to in this clause, to the extent they apply. A reference to an enactment includes that enactment as amended or re-enacted and the rules, regulations and notifications made under it from time to time.\n(b) Where a mandatory provision of law conflicts with a term of this Agreement, the mandatory provision shall prevail to that extent, and the remaining terms of this Agreement shall continue in force.\n(c) This Agreement is a partnership deed within the meaning of the Indian Partnership Act, 1932, and the rights and duties of the partners shall, except as this Agreement provides otherwise as that Act permits, be governed by that Act.\n(d) The Parties shall consider registering the firm with the Registrar of Firms under Section 58 of the Indian Partnership Act, 1932, and note that Section 69 of that Act limits the right of an unregistered firm and its partners to enforce certain rights in court.\n(e) Goods and services tax registration, and the taxation of the firm and its partners, shall be dealt with in accordance with the Central Goods and Services Tax Act, 2017 and the income-tax law for the time being in force."
+      }
+    },
+    {
       "id": "disputes",
       "title": "Governing Law and Disputes",
       "risk": "medium",
       "variants": {
-        "balanced": "This Agreement is governed by the laws of India. The Partners shall first attempt in good faith to resolve a dispute through discussion. If unresolved, the courts at {{jurisdiction_city}} shall have jurisdiction, subject to applicable law."
+        "balanced": "This Agreement shall be governed by, and construed in accordance with, the laws of India. The Partners shall first attempt in good faith to resolve a dispute through discussion. If unresolved, the courts at {{jurisdiction_city}} shall have jurisdiction, subject to applicable law."
       }
     },
     {
@@ -235,5 +259,6 @@
         "balanced": "This Agreement records the Partners’ understanding and may be changed only in a writing signed by both Partners. If any provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law."
       }
     }
-  ]
+  ],
+  "legalised": true
 }

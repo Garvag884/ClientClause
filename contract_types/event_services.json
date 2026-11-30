@@ -173,14 +173,22 @@
     }
   ],
   "preamble": [
-    "This EVENT SERVICES AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}",
-    "BETWEEN {{provider_name}}, residing at or having its address at {{provider_address}} (the \"Event Service Provider\", which expression includes legal heirs, successors and permitted assigns),",
-    "AND {{client_name}}, residing at or having its address at {{client_address}} (the \"Client\", which expression includes legal heirs, successors and permitted assigns).",
-    "The Event Service Provider and the Client are together called the \"Parties\" and individually a \"Party\".",
+    "THIS EVENT SERVICES AGREEMENT (hereinafter the \"Agreement\") is made and entered into at {{signing_place}} on this {{agreement_date_legal}}",
+    "BETWEEN {{provider_name}}, residing at or having its address at {{provider_address}} (hereinafter referred to as the \"Event Service Provider\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns),",
+    "AND {{client_name}}, residing at or having its address at {{client_address}} (hereinafter referred to as the \"Client\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns).",
+    "The Event Service Provider and the Client are hereinafter collectively referred to as the \"Parties\" and individually as a \"Party\".",
     "WHEREAS the Client wishes to engage the Event Service Provider to provide the services described in this Agreement, and the Event Service Provider has agreed to provide them on the terms below.",
-    "NOW, THEREFORE, the Parties agree as follows:"
+    "NOW, THEREFORE, THIS AGREEMENT WITNESSETH, and the Parties hereby agree as follows:"
   ],
   "clauses": [
+    {
+      "id": "interpretation",
+      "title": "Interpretation",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) Headings are for convenience only and do not affect the meaning of this Agreement.\n(b) Words in the singular include the plural and the other way round.\n(c) The word \"including\" means \"including without limitation\".\n(d) A reference to a law includes that law as amended or re-enacted from time to time.\n(e) A reference to \"writing\" includes email, and a reference to a \"day\" means a calendar day unless stated otherwise."
+      }
+    },
     {
       "id": "scope",
       "title": "Event Scope and Deliverables",
@@ -194,7 +202,7 @@
       "title": "Timeline and Delays",
       "risk": "low",
       "variants": {
-        "balanced": "(a) The Services begin on {{start_date}} and are to be completed by {{end_date}} (the \"Completion Date\").\n(b) The Completion Date is extended by the period of any delay caused by the Client, including late feedback, approvals, information or payments.\n(c) The Event Service Provider shall tell the Client promptly if a delay is likely."
+        "balanced": "(a) The Services begin on {{start_date}} and are to be completed by {{end_date}} (the \"Completion Date\").\n(b) The Completion Date is extended by the period of any delay caused by the Client, including late feedback, approvals, information or payments.\n(c) The Event Service Provider shall notify the Client promptly if a delay is likely."
       }
     },
     {
@@ -204,7 +212,7 @@
       "variants": {
         "a": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Client shall pay 50% of the Fee in advance before work begins, and the balance within 7 days of delivery of the final work.\n(c) The Event Service Provider shall raise invoices, and any amount not paid when due carries interest at 2% per month until it is paid.\n(d) The Event Service Provider may pause the Services while any invoice is overdue, and the Completion Date is extended accordingly.",
         "balanced": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Client shall pay {{advance_percent}}% of the Fee in advance before work begins, and the balance within {{payment_days}} days after delivery of the final work and receipt of an invoice.\n(c) The Event Service Provider shall raise invoices. Any interest expressly agreed by the Parties on an overdue amount shall be {{late_interest_percent}}% per month.\n(d) The Event Service Provider may pause the Services after written notice of an overdue invoice. The schedule shall be adjusted for any resulting delay.",
-        "b": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Fee is payable within 30 days of the Client's written acceptance of the final deliverables. No advance is payable.\n(c) The Client may withhold an amount that is genuinely in dispute if it tells the Event Service Provider in writing why, and shall pay the undisputed part on time."
+        "b": "(a) The total fee for the Services is Rs. {{total_fee}} (Rupees {{total_fee_words}}) (the \"Fee\").\n(b) The Fee is payable within 30 days of the Client's written acceptance of the final deliverables. No advance is payable.\n(c) The Client may withhold an amount that is genuinely in dispute if it notifies the Event Service Provider in writing why, and shall pay the undisputed part on time."
       }
     },
     {
@@ -272,9 +280,9 @@
       "title": "Term and Termination",
       "risk": "high",
       "variants": {
-        "a": "(a) This Agreement runs until the Services are completed and paid for, unless ended earlier.\n(b) Either Party may end it by giving 7 days' written notice.\n(c) On termination the Client shall pay for all work done up to the termination date, plus a kill fee of 20% of the unpaid part of the Fee. Advance payments are kept to the extent of work done.\n(d) Either Party may end it immediately by written notice if the other commits a serious breach and does not fix it within 7 days of notice.",
-        "balanced": "(a) This Agreement continues until the Services are completed and paid for, unless ended earlier under this clause.\n(b) Either Party may terminate this Agreement by giving {{termination_notice_days}} days' written notice.\n(c) On termination, the Client shall pay for work completed up to the termination date and any expenses approved in writing.\n(d) Either Party may terminate this Agreement for a serious breach if the other Party does not remedy it within {{breach_cure_days}} days after written notice describing the breach.",
-        "b": "(a) This Agreement runs until the Services are completed, unless ended earlier.\n(b) The Client may end it at any time by written notice. The Event Service Provider may end it only if the Client does not pay an undisputed invoice within 15 days of a written reminder.\n(c) On termination the Event Service Provider is paid only for deliverables accepted by the Client before the termination date."
+        "a": "(a) This Agreement runs until the Services are completed and paid for, unless terminated earlier.\n(b) Either Party may terminate it by giving 7 days' written notice.\n(c) On termination the Client shall pay for all work done up to the termination date, plus a kill fee of 20% of the unpaid part of the Fee. Advance payments are kept to the extent of work done.\n(d) Either Party may terminate it immediately by written notice if the other commits a serious breach and does not fix it within 7 days of notice.",
+        "balanced": "(a) This Agreement continues until the Services are completed and paid for, unless terminated earlier under this clause.\n(b) Either Party may terminate this Agreement by giving {{termination_notice_days}} days' written notice.\n(c) On termination, the Client shall pay for work completed up to the termination date and any expenses approved in writing.\n(d) Either Party may terminate this Agreement for a serious breach if the other Party does not remedy it within {{breach_cure_days}} days after written notice describing the breach.",
+        "b": "(a) This Agreement runs until the Services are completed, unless terminated earlier.\n(b) The Client may terminate it at any time by written notice. The Event Service Provider may terminate it only if the Client does not pay an undisputed invoice within 15 days of a written reminder.\n(c) On termination the Event Service Provider is paid only for deliverables accepted by the Client before the termination date."
       }
     },
     {
@@ -316,7 +324,7 @@
       "title": "Third-Party Materials and Licences",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Client shall pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Event Service Provider to use, unless the Parties agree otherwise in writing.\n(b) The Event Service Provider shall tell the Client about any third-party licence terms that affect how the final work may be used."
+        "balanced": "(a) The Client shall pay for and hold licences for any third-party materials, such as fonts, stock images, plugins or software, that it asks the Event Service Provider to use, unless the Parties agree otherwise in writing.\n(b) The Event Service Provider shall notify the Client about any third-party licence terms that affect how the final work may be used."
       }
     },
     {
@@ -332,7 +340,7 @@
       "title": "Events Beyond Control",
       "risk": "low",
       "variants": {
-        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. The Parties shall discuss in good faith any reasonable change to the schedule or scope. Any termination shall be governed by the Term and Termination clause or a written agreement between the Parties."
+        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it notifies the other Party promptly. The Parties shall discuss in good faith any reasonable change to the schedule or scope. Any termination shall be governed by the Term and Termination clause or a written agreement between the Parties."
       }
     },
     {
@@ -340,7 +348,23 @@
       "title": "Indemnity",
       "risk": "high",
       "variants": {
-        "balanced": "Each Party shall compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation shall tell the other promptly and allow it to help defend the claim. Any limitation of liability applies only if the Parties expressly agree it in the Liability clause."
+        "balanced": "Each Party shall compensate the other for losses, damages and reasonable legal costs arising from a claim by a third party that is caused by its own breach of this Agreement, its wilful misconduct, or its infringement of that third party's rights. The Party seeking compensation shall notify the other promptly and allow it to help defend the claim. Any limitation of liability applies only if the Parties expressly agree it in the Liability clause."
+      }
+    },
+    {
+      "id": "authority",
+      "title": "Representations and Authority",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party represents and warrants to the other that it has the full legal capacity, power and authority to enter into and perform this Agreement.\n(b) Its signing and performance of this Agreement does not breach any law, order or agreement that binds it.\n(c) This Agreement constitutes its legal, valid and binding obligation, enforceable in accordance with its terms."
+      }
+    },
+    {
+      "id": "statutory",
+      "title": "Statutory References and Compliance",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) This Agreement is made under, and shall be construed in accordance with, the Indian Contract Act, 1872, and the other enactments referred to in this clause, to the extent they apply. A reference to an enactment includes that enactment as amended or re-enacted and the rules, regulations and notifications made under it from time to time.\n(b) Where a mandatory provision of law conflicts with a term of this Agreement, the mandatory provision shall prevail to that extent, and the remaining terms of this Agreement shall continue in force.\n(c) Goods and services tax, where applicable, shall be charged and paid in accordance with the Central Goods and Services Tax Act, 2017, the Integrated Goods and Services Tax Act, 2017 and the applicable State law, and tax shall be deducted at source as required by the income-tax law for the time being in force.\n(d) Public performance of copyright works at the event, such as music, shall be licensed as the Copyright Act, 1957 requires, and the Party responsible for it under this Agreement shall obtain the licence.\n(e) Permissions, licences and safety approvals required by law for the event, including from the police or municipal authorities, shall be obtained by the Party responsible for them under this Agreement.\n(f) Where performance becomes impossible or unlawful after this Agreement is made, Section 56 of the Indian Contract Act, 1872 applies, except as this Agreement provides otherwise.\n(g) Personal data shall be processed in accordance with the Digital Personal Data Protection Act, 2023."
       }
     },
     {
@@ -348,7 +372,7 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
+        "balanced": "(a) This Agreement shall be governed by, and construed in accordance with, the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have exclusive jurisdiction."
       }
     },
     {
@@ -388,7 +412,7 @@
       "title": "General",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is the entire agreement between the Parties about the Services and replaces earlier discussions.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) A failure to enforce a right is not a waiver of it.\n(f) It may be signed in counterparts, including electronically."
+        "balanced": "(a) This Agreement constitutes the entire agreement between the Parties with respect to the Services and supersedes all prior discussions, offers, understandings and agreements.\n(b) It may be amended only by a written instrument signed by both Parties.\n(c) If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) No failure or delay in exercising any right under this Agreement shall operate as a waiver of that right.\n(f) This Agreement may be executed in counterparts, including by electronic means, each of which shall be deemed an original and all of which together constitute one and the same instrument."
       }
     },
     {
@@ -396,8 +420,9 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party shall arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
-  ]
+  ],
+  "legalised": true
 }

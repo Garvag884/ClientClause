@@ -167,14 +167,22 @@
     }
   ],
   "preamble": [
-    "This SUPPLY AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}",
-    "BETWEEN {{supplier_name}}, having its address at {{supplier_address}} (the \"Supplier\", which expression includes its successors and permitted assigns),",
-    "AND {{buyer_name}}, having its address at {{buyer_address}} (the \"Buyer\", which expression includes its successors and permitted assigns).",
-    "The Supplier and the Buyer are together called the \"Parties\" and individually a \"Party\".",
+    "THIS SUPPLY AGREEMENT (hereinafter the \"Agreement\") is made and entered into at {{signing_place}} on this {{agreement_date_legal}}",
+    "BETWEEN {{supplier_name}}, having its address at {{supplier_address}} (hereinafter referred to as the \"Supplier\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns),",
+    "AND {{buyer_name}}, having its address at {{buyer_address}} (hereinafter referred to as the \"Buyer\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns).",
+    "The Supplier and the Buyer are hereinafter collectively referred to as the \"Parties\" and individually as a \"Party\".",
     "WHEREAS the Supplier has agreed to sell, and the Buyer has agreed to purchase, the goods described below on the terms of this Agreement.",
-    "NOW, THEREFORE, the Parties agree as follows:"
+    "NOW, THEREFORE, THIS AGREEMENT WITNESSETH, and the Parties hereby agree as follows:"
   ],
   "clauses": [
+    {
+      "id": "interpretation",
+      "title": "Interpretation",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) Headings are for convenience only and do not affect the meaning of this Agreement.\n(b) Words in the singular include the plural and the other way round.\n(c) The word \"including\" means \"including without limitation\".\n(d) A reference to a law includes that law as amended or re-enacted from time to time.\n(e) A reference to \"writing\" includes email, and a reference to a \"day\" means a calendar day unless stated otherwise."
+      }
+    },
     {
       "id": "supply",
       "title": "Supply of Goods",
@@ -212,7 +220,7 @@
       "title": "Inspection and Rejection",
       "risk": "medium",
       "variants": {
-        "a": "(a) The Buyer shall inspect each delivery within 3 days of receipt and tell the Supplier in writing about any shortage, damage or defect.\n(b) Goods not rejected within that time are treated as accepted.",
+        "a": "(a) The Buyer shall inspect each delivery within 3 days of receipt and notify the Supplier in writing about any shortage, damage or defect.\n(b) Goods not rejected within that time are treated as accepted.",
         "balanced": "(a) The Buyer shall inspect each delivery within {{inspection_days}} days of receipt and notify the Supplier in writing of any shortage, damage or visible defect, with supporting details.\n(b) Failure to report a visible issue within that period does not limit rights concerning hidden defects covered by the warranty.\n(c) The Supplier shall repair, replace or credit rejected Goods as the Parties agree in writing.",
         "b": "(a) The Buyer may inspect each delivery within 15 days of receipt and reject Goods that are short, damaged, defective or different from the order.\n(b) The Supplier shall collect rejected Goods at its own cost and, at the Buyer's choice, replace them or refund their price within 15 days."
       }
@@ -248,7 +256,7 @@
       "title": "Events Beyond Control",
       "risk": "low",
       "variants": {
-        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it tells the other Party promptly. If the event prevents delivery, the Parties shall discuss in good faith whether to reschedule or cancel the affected order."
+        "balanced": "Neither Party is liable for delay or failure caused by events beyond its reasonable control, such as natural disasters, war, strikes, government orders or pandemics, if it notifies the other Party promptly. If the event prevents delivery, the Parties shall discuss in good faith whether to reschedule or cancel the affected order."
       }
     },
     {
@@ -306,7 +314,7 @@
       "title": "Defects and Recall",
       "risk": "medium",
       "variants": {
-        "balanced": "If any batch of Goods turns out to be unsafe or non-compliant, the Supplier shall tell the Buyer immediately, cooperate in any recall or withdrawal, and bear the reasonable cost of recalling and replacing the affected Goods."
+        "balanced": "If any batch of Goods turns out to be unsafe or non-compliant, the Supplier shall notify the Buyer immediately, cooperate in any recall or withdrawal, and bear the reasonable cost of recalling and replacing the affected Goods."
       }
     },
     {
@@ -326,11 +334,27 @@
       }
     },
     {
+      "id": "authority",
+      "title": "Representations and Authority",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party represents and warrants to the other that it has the full legal capacity, power and authority to enter into and perform this Agreement.\n(b) Its signing and performance of this Agreement does not breach any law, order or agreement that binds it.\n(c) This Agreement constitutes its legal, valid and binding obligation, enforceable in accordance with its terms."
+      }
+    },
+    {
+      "id": "statutory",
+      "title": "Statutory References and Compliance",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) This Agreement is made under, and shall be construed in accordance with, the Indian Contract Act, 1872, and the other enactments referred to in this clause, to the extent they apply. A reference to an enactment includes that enactment as amended or re-enacted and the rules, regulations and notifications made under it from time to time.\n(b) Where a mandatory provision of law conflicts with a term of this Agreement, the mandatory provision shall prevail to that extent, and the remaining terms of this Agreement shall continue in force.\n(c) The sale and delivery of goods under this Agreement are governed by the Sale of Goods Act, 1930, including as to the passing of property, delivery and the conditions and warranties implied by that Act, except to the extent this Agreement provides otherwise as the law permits.\n(d) Where the buyer is a consumer within the meaning of the Consumer Protection Act, 2019, nothing in this Agreement limits the buyer's rights under that Act.\n(e) Goods and services tax, where applicable, shall be charged and paid in accordance with the Central Goods and Services Tax Act, 2017, the Integrated Goods and Services Tax Act, 2017 and the applicable State law, and tax shall be deducted at source as required by the income-tax law for the time being in force.\n(f) Goods that are pre-packaged commodities shall comply with the Legal Metrology Act, 2009 and the rules made under it."
+      }
+    },
+    {
       "id": "law",
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+        "balanced": "(a) This Agreement shall be governed by, and construed in accordance with, the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
       }
     },
     {
@@ -362,7 +386,7 @@
       "title": "General",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is the entire agreement between the Parties about the supply of the Goods and replaces earlier discussions.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) A failure to enforce a right is not a waiver of it.\n(f) It may be signed in counterparts, including electronically."
+        "balanced": "(a) This Agreement constitutes the entire agreement between the Parties with respect to the supply of the Goods and supersedes all prior discussions, offers, understandings and agreements.\n(b) It may be amended only by a written instrument signed by both Parties.\n(c) If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect.\n(d) Neither Party may transfer its rights or duties under it without the other's written consent.\n(e) No failure or delay in exercising any right under this Agreement shall operate as a waiver of that right.\n(f) This Agreement may be executed in counterparts, including by electronic means, each of which shall be deemed an original and all of which together constitute one and the same instrument."
       }
     },
     {
@@ -370,8 +394,9 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party shall arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
-  ]
+  ],
+  "legalised": true
 }

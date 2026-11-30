@@ -168,14 +168,22 @@
     }
   ],
   "preamble": [
-    "This EMPLOYMENT AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}",
-    "BETWEEN {{employer_name}}, having its office at {{employer_address}} (the \"Employer\", which expression includes its successors and permitted assigns),",
-    "AND {{employee_name}}, residing at {{employee_address}} (the \"Employee\").",
-    "The Employer and the Employee are together called the \"Parties\" and individually a \"Party\".",
+    "THIS EMPLOYMENT AGREEMENT (hereinafter the \"Agreement\") is made and entered into at {{signing_place}} on this {{agreement_date_legal}}",
+    "BETWEEN {{employer_name}}, having its office at {{employer_address}} (hereinafter referred to as the \"Employer\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns),",
+    "AND {{employee_name}}, residing at {{employee_address}} (hereinafter referred to as the \"Employee\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns).",
+    "The Employer and the Employee are hereinafter collectively referred to as the \"Parties\" and individually as a \"Party\".",
     "WHEREAS the Employer wishes to employ the Employee as {{job_title}}, and the Employee has agreed to accept that employment on the terms of this Agreement.",
-    "NOW, THEREFORE, the Parties agree as follows:"
+    "NOW, THEREFORE, THIS AGREEMENT WITNESSETH, and the Parties hereby agree as follows:"
   ],
   "clauses": [
+    {
+      "id": "interpretation",
+      "title": "Interpretation",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) Headings are for convenience only and do not affect the meaning of this Agreement.\n(b) Words in the singular include the plural and the other way round.\n(c) The word \"including\" means \"including without limitation\".\n(d) A reference to a law includes that law as amended or re-enacted from time to time.\n(e) A reference to \"writing\" includes email, and a reference to a \"day\" means a calendar day unless stated otherwise."
+      }
+    },
     {
       "id": "appointment",
       "title": "Appointment",
@@ -246,7 +254,7 @@
       "title": "Duties, Conduct and Outside Work",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The Employee shall devote their full working time to the Employer's business and follow the Employer's lawful instructions and written policies.\n(b) The Employee shall not take other paid work, or run a business that competes with or conflicts with the Employer's business, without the Employer's written consent.\n(c) The Employee shall tell the Employer promptly about any conflict of interest."
+        "balanced": "(a) The Employee shall devote their full working time to the Employer's business and follow the Employer's lawful instructions and written policies.\n(b) The Employee shall not take other paid work, or run a business that competes with or conflicts with the Employer's business, without the Employer's written consent.\n(c) The Employee shall notify the Employer promptly about any conflict of interest."
       }
     },
     {
@@ -272,9 +280,9 @@
       "title": "Notice and Termination",
       "risk": "high",
       "variants": {
-        "a": "(a) Either Party may end this Agreement by giving {{notice_period_days}} days' written notice, or by paying salary in place of notice for the part of the notice period not served.\n(b) The Employer may end it without notice only for serious misconduct, and only after giving the Employee a written statement of the allegations and a fair chance to respond.\n(c) All salary and dues up to the last working day shall be paid within 30 days after it.",
-        "balanced": "(a) Either Party may end this Agreement by giving {{notice_period_days}} days' written notice, or by paying salary in place of notice for the part of the notice period not served.\n(b) The Employer may end it without notice for serious misconduct, after giving the Employee a chance to respond.\n(c) All salary and dues up to the last working day shall be paid in the final settlement.",
-        "b": "(a) The Employee shall give {{notice_period_days}} days' written notice. The Employer may end this Agreement with the same notice, or by paying salary in place of notice.\n(b) The Employer may end it without notice for misconduct or breach of this Agreement.\n(c) The Employer may complete the final settlement after clearance formalities, within the time the law allows."
+        "a": "(a) Either Party may terminate this Agreement by giving {{notice_period_days}} days' written notice, or by paying salary in place of notice for the part of the notice period not served.\n(b) The Employer may terminate it without notice only for serious misconduct, and only after giving the Employee a written statement of the allegations and a fair chance to respond.\n(c) All salary and dues up to the last working day shall be paid within 30 days after it.",
+        "balanced": "(a) Either Party may terminate this Agreement by giving {{notice_period_days}} days' written notice, or by paying salary in place of notice for the part of the notice period not served.\n(b) The Employer may terminate it without notice for serious misconduct, after giving the Employee a chance to respond.\n(c) All salary and dues up to the last working day shall be paid in the final settlement.",
+        "b": "(a) The Employee shall give {{notice_period_days}} days' written notice. The Employer may terminate this Agreement with the same notice, or by paying salary in place of notice.\n(b) The Employer may terminate it without notice for misconduct or breach of this Agreement.\n(c) The Employer may complete the final settlement after clearance formalities, within the time the law allows."
       }
     },
     {
@@ -342,11 +350,27 @@
       }
     },
     {
+      "id": "authority",
+      "title": "Representations and Authority",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party represents and warrants to the other that it has the full legal capacity, power and authority to enter into and perform this Agreement.\n(b) Its signing and performance of this Agreement does not breach any law, order or agreement that binds it.\n(c) This Agreement constitutes its legal, valid and binding obligation, enforceable in accordance with its terms."
+      }
+    },
+    {
+      "id": "statutory",
+      "title": "Statutory References and Compliance",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) This Agreement is made under, and shall be construed in accordance with, the Indian Contract Act, 1872, and the other enactments referred to in this clause, to the extent they apply. A reference to an enactment includes that enactment as amended or re-enacted and the rules, regulations and notifications made under it from time to time.\n(b) Where a mandatory provision of law conflicts with a term of this Agreement, the mandatory provision shall prevail to that extent, and the remaining terms of this Agreement shall continue in force.\n(c) To the extent that the applicable labour law requires the Employer to issue a written letter of appointment, this Agreement shall be read together with that letter, and the Parties shall ensure that the two are consistent.\n(d) The Employee's wages, bonus, overtime, working hours and leave shall be governed by the Code on Wages, 2019, the Occupational Safety, Health and Working Conditions Code, 2020, the rules made under them and the shops and establishments law of the State, to the extent they apply. Nothing in this Agreement shall provide less than the minimum those laws require.\n(e) Provident fund, employees' state insurance, gratuity, maternity benefit and other social security benefits shall be provided as required by the Code on Social Security, 2020 and the rules made under it.\n(f) The notice and termination provisions of this Agreement do not reduce any notice, compensation or other protection that the Industrial Relations Code, 2020 gives to the Employee where that Code applies.\n(g) Under Section 17 of the Copyright Act, 1957, the Employer is the first owner of copyright in a work made by the Employee in the course of employment under a contract of service, in the absence of an agreement to the contrary.\n(h) This Agreement does not impose any restraint on the Employee's lawful profession, trade or business after the employment ends, other than the confidentiality obligations in this Agreement, and any such restraint would in any event be subject to Section 27 of the Indian Contract Act, 1872.\n(i) Personal data of the Employee shall be processed in accordance with the Digital Personal Data Protection Act, 2023, and the Employer shall comply with the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 where it applies."
+      }
+    },
+    {
       "id": "law",
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+        "balanced": "(a) This Agreement shall be governed by, and construed in accordance with, the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
       }
     },
     {
@@ -378,8 +402,9 @@
       "title": "General",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is the entire agreement between the Parties about the employment and replaces earlier offers and discussions.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) A failure to enforce a right is not a waiver of it.\n(e) It may be signed in counterparts, including electronically."
+        "balanced": "(a) This Agreement constitutes the entire agreement between the Parties with respect to the employment and supersedes all prior discussions, offers, understandings and agreements.\n(b) It may be amended only by a written instrument signed by both Parties.\n(c) If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect.\n(d) No failure or delay in exercising any right under this Agreement shall operate as a waiver of that right.\n(e) This Agreement may be executed in counterparts, including by electronic means, each of which shall be deemed an original and all of which together constitute one and the same instrument."
       }
     }
-  ]
+  ],
+  "legalised": true
 }

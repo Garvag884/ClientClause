@@ -221,14 +221,22 @@
     }
   ],
   "preamble": [
-    "This RENT AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}",
-    "BETWEEN {{landlord_name}}, residing at or having its address at {{landlord_address}} (the \"Landlord\", which expression includes legal heirs, successors and permitted assigns),",
-    "AND {{tenant_name}}, residing at or having its address at {{tenant_address}} (the \"Tenant\", which expression includes legal heirs, successors and permitted assigns).",
-    "The Landlord and the Tenant are together called the \"Parties\" and individually a \"Party\".",
+    "THIS RENT AGREEMENT (hereinafter the \"Agreement\") is made and entered into at {{signing_place}} on this {{agreement_date_legal}}",
+    "BETWEEN {{landlord_name}}, residing at or having its address at {{landlord_address}} (hereinafter referred to as the \"Landlord\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns),",
+    "AND {{tenant_name}}, residing at or having its address at {{tenant_address}} (hereinafter referred to as the \"Tenant\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns).",
+    "The Landlord and the Tenant are hereinafter collectively referred to as the \"Parties\" and individually as a \"Party\".",
     "WHEREAS the Landlord is entitled to let out the {{property_type}} situated at {{property_address}}, and the Tenant wishes to take it on rent on the terms of this Agreement.",
-    "NOW, THEREFORE, the Parties agree as follows:"
+    "NOW, THEREFORE, THIS AGREEMENT WITNESSETH, and the Parties hereby agree as follows:"
   ],
   "clauses": [
+    {
+      "id": "interpretation",
+      "title": "Interpretation",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) Headings are for convenience only and do not affect the meaning of this Agreement.\n(b) Words in the singular include the plural and the other way round.\n(c) The word \"including\" means \"including without limitation\".\n(d) A reference to a law includes that law as amended or re-enacted from time to time.\n(e) A reference to \"writing\" includes email, and a reference to a \"day\" means a calendar day unless stated otherwise."
+      }
+    },
     {
       "id": "property",
       "title": "Property and Permitted Use",
@@ -242,7 +250,7 @@
       "title": "Term of Tenancy",
       "risk": "medium",
       "variants": {
-        "balanced": "(a) The tenancy starts on {{start_date}} and continues for {{tenancy_months}} months (the \"Term\"), unless it is ended earlier under this Agreement.\n(b) The Parties may renew the tenancy by a written agreement signed before the Term ends, on terms they agree at that time.\n(c) If the Tenant stays on after the Term without a written renewal, the tenancy continues month to month on the same terms, and either Party may end it by giving the notice required under this Agreement."
+        "balanced": "(a) The tenancy starts on {{start_date}} and continues for {{tenancy_months}} months (the \"Term\"), unless it is terminated earlier under this Agreement.\n(b) The Parties may renew the tenancy by a written agreement signed before the Term ends, on terms they agree at that time.\n(c) If the Tenant stays on after the Term without a written renewal, the tenancy continues month to month on the same terms, and either Party may terminate it by giving the notice required under this Agreement."
       }
     },
     {
@@ -270,9 +278,9 @@
       "title": "Lock-in Period and Termination",
       "risk": "high",
       "variants": {
-        "a": "(a) Neither Party may end this Agreement during the first {{lock_in_months}} months (the \"Lock-in Period\"). If the Tenant leaves earlier, the Tenant shall pay the rent for the rest of the Lock-in Period.\n(b) After the Lock-in Period, either Party may end this Agreement by giving {{notice_period_days}} days' written notice. If the Tenant leaves without giving full notice, the Tenant shall pay rent for the unserved part of the notice period, which the Landlord may deduct from the security deposit.\n(c) The Landlord may end this Agreement immediately by written notice if the Tenant seriously breaches it and does not fix the breach within 7 days of notice.",
-        "balanced": "(a) The Parties agree to a lock-in period of {{lock_in_months}} months. The agreed consequences of ending this Agreement during that period are: {{lockin_exit_terms}}.\n(b) After the lock-in period, either Party may end this Agreement by giving {{notice_period_days}} days' written notice.\n(c) Either Party may terminate this Agreement for a serious breach if the other Party does not remedy it within {{breach_cure_days}} days after written notice describing the breach.",
-        "b": "(a) The Landlord may not end this Agreement during the Term, except for non-payment of rent for two months in a row or a serious breach that the Tenant does not fix within 15 days of written notice.\n(b) The Tenant may end this Agreement at any time after the first {{lock_in_months}} months by giving {{notice_period_days}} days' written notice.\n(c) The Landlord shall not cut off water, electricity or access, or remove the Tenant's belongings, to force the Tenant out, and shall use lawful process to recover the Property."
+        "a": "(a) Neither Party may terminate this Agreement during the first {{lock_in_months}} months (the \"Lock-in Period\"). If the Tenant leaves earlier, the Tenant shall pay the rent for the rest of the Lock-in Period.\n(b) After the Lock-in Period, either Party may terminate this Agreement by giving {{notice_period_days}} days' written notice. If the Tenant leaves without giving full notice, the Tenant shall pay rent for the unserved part of the notice period, which the Landlord may deduct from the security deposit.\n(c) The Landlord may terminate this Agreement immediately by written notice if the Tenant seriously breaches it and does not fix the breach within 7 days of notice.",
+        "balanced": "(a) The Parties agree to a lock-in period of {{lock_in_months}} months. The agreed consequences of ending this Agreement during that period are: {{lockin_exit_terms}}.\n(b) After the lock-in period, either Party may terminate this Agreement by giving {{notice_period_days}} days' written notice.\n(c) Either Party may terminate this Agreement for a serious breach if the other Party does not remedy it within {{breach_cure_days}} days after written notice describing the breach.",
+        "b": "(a) The Landlord may not terminate this Agreement during the Term, except for non-payment of rent for two months in a row or a serious breach that the Tenant does not fix within 15 days of written notice.\n(b) The Tenant may terminate this Agreement at any time after the first {{lock_in_months}} months by giving {{notice_period_days}} days' written notice.\n(c) The Landlord shall not cut off water, electricity or access, or remove the Tenant's belongings, to force the Tenant out, and shall use lawful process to recover the Property."
       }
     },
     {
@@ -336,7 +344,7 @@
       "title": "Insurance and Personal Belongings",
       "risk": "low",
       "variants": {
-        "balanced": "(a) The Tenant is responsible for insuring its own belongings. The Landlord is not liable for loss of or damage to them unless caused by the Landlord's negligence.\n(b) The Landlord shall tell the Tenant of any building insurance condition that affects use of the Property."
+        "balanced": "(a) The Tenant is responsible for insuring its own belongings. The Landlord is not liable for loss of or damage to them unless caused by the Landlord's negligence.\n(b) The Landlord shall notify the Tenant of any building insurance condition that affects use of the Property."
       }
     },
     {
@@ -360,7 +368,23 @@
       "title": "Sale or Transfer of the Property",
       "risk": "medium",
       "variants": {
-        "balanced": "If the Landlord sells or transfers the Property during the Term, the Landlord shall make sure the new owner agrees in writing to honour this Agreement, including the return of the security deposit, and shall tell the Tenant promptly."
+        "balanced": "If the Landlord sells or transfers the Property during the Term, the Landlord shall make sure the new owner agrees in writing to honour this Agreement, including the return of the security deposit, and shall notify the Tenant promptly."
+      }
+    },
+    {
+      "id": "authority",
+      "title": "Representations and Authority",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party represents and warrants to the other that it has the full legal capacity, power and authority to enter into and perform this Agreement.\n(b) Its signing and performance of this Agreement does not breach any law, order or agreement that binds it.\n(c) This Agreement constitutes its legal, valid and binding obligation, enforceable in accordance with its terms."
+      }
+    },
+    {
+      "id": "statutory",
+      "title": "Statutory References and Compliance",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) This Agreement is made under, and shall be construed in accordance with, the Indian Contract Act, 1872, and the other enactments referred to in this clause, to the extent they apply. A reference to an enactment includes that enactment as amended or re-enacted and the rules, regulations and notifications made under it from time to time.\n(b) Where a mandatory provision of law conflicts with a term of this Agreement, the mandatory provision shall prevail to that extent, and the remaining terms of this Agreement shall continue in force.\n(c) To the extent that the tenancy created by this Agreement is a lease within the meaning of Section 105 of the Transfer of Property Act, 1882, the rights and liabilities of the Landlord and the Tenant shall, in addition to this Agreement, be governed by that Act, including Section 108, except where this Agreement provides otherwise as the law permits.\n(d) The periods of notice stated in this Agreement shall apply in place of the periods stated in Section 106 of the Transfer of Property Act, 1882, to the extent the law permits the Parties to agree otherwise.\n(e) A lease of immovable property from year to year, for a term exceeding one year, or reserving a yearly rent is required to be registered under Section 17(1)(d) of the Registration Act, 1908. The Parties shall register this Agreement where that requirement applies. An instrument that is not duly stamped or, where required, registered may be inadmissible in evidence or ineffective for the purpose for which it is made.\n(f) Nothing in this Agreement waives any right or protection that the rent control or tenancy law of the State in which the property is situated gives to either Party and that cannot be waived by agreement."
       }
     },
     {
@@ -368,7 +392,7 @@
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+        "balanced": "(a) This Agreement shall be governed by, and construed in accordance with, the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
       }
     },
     {
@@ -400,7 +424,7 @@
       "title": "General",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is the entire agreement between the Parties about the Property and replaces earlier discussions.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) A failure to enforce a right is not a waiver of it.\n(e) It may be signed in counterparts, including electronically."
+        "balanced": "(a) This Agreement constitutes the entire agreement between the Parties with respect to the Property and supersedes all prior discussions, offers, understandings and agreements.\n(b) It may be amended only by a written instrument signed by both Parties.\n(c) If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect.\n(d) No failure or delay in exercising any right under this Agreement shall operate as a waiver of that right.\n(e) This Agreement may be executed in counterparts, including by electronic means, each of which shall be deemed an original and all of which together constitute one and the same instrument."
       }
     },
     {
@@ -408,8 +432,9 @@
       "title": "Stamp Duty and Registration",
       "risk": "medium",
       "variants": {
-        "balanced": "The Parties should verify the stamp duty and registration requirements that apply based on the Property location and agreed tenancy term. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
+        "balanced": "The Parties should verify the stamp duty and registration requirements that apply based on the Property location and agreed tenancy term. Before signing, they should record which Party shall arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
-  ]
+  ],
+  "legalised": true
 }

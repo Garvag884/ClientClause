@@ -161,14 +161,22 @@
     }
   ],
   "preamble": [
-    "This LOAN AGREEMENT (the \"Agreement\") is made at {{signing_place}} on {{agreement_date}}",
-    "BETWEEN {{lender_name}}, residing at {{lender_address}} (the \"Lender\", which expression includes legal heirs and permitted assigns),",
-    "AND {{borrower_name}}, residing at {{borrower_address}} (the \"Borrower\", which expression includes legal heirs).",
-    "The Lender and the Borrower are together called the \"Parties\" and individually a \"Party\".",
+    "THIS LOAN AGREEMENT (hereinafter the \"Agreement\") is made and entered into at {{signing_place}} on this {{agreement_date_legal}}",
+    "BETWEEN {{lender_name}}, residing at {{lender_address}} (hereinafter referred to as the \"Lender\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns),",
+    "AND {{borrower_name}}, residing at {{borrower_address}} (hereinafter referred to as the \"Borrower\", which expression shall, unless repugnant to the context or meaning thereof, be deemed to include its/his/her successors, legal heirs, executors, administrators and permitted assigns).",
+    "The Lender and the Borrower are hereinafter collectively referred to as the \"Parties\" and individually as a \"Party\".",
     "WHEREAS the Borrower has asked the Lender for a loan for {{purpose}}, and the Lender has agreed to lend the money on the terms of this Agreement.",
-    "NOW, THEREFORE, the Parties agree as follows:"
+    "NOW, THEREFORE, THIS AGREEMENT WITNESSETH, and the Parties hereby agree as follows:"
   ],
   "clauses": [
+    {
+      "id": "interpretation",
+      "title": "Interpretation",
+      "risk": "low",
+      "variants": {
+        "balanced": "(a) Headings are for convenience only and do not affect the meaning of this Agreement.\n(b) Words in the singular include the plural and the other way round.\n(c) The word \"including\" means \"including without limitation\".\n(d) A reference to a law includes that law as amended or re-enacted from time to time.\n(e) A reference to \"writing\" includes email, and a reference to a \"day\" means a calendar day unless stated otherwise."
+      }
+    },
     {
       "id": "loan",
       "title": "The Loan",
@@ -230,7 +238,7 @@
       "title": "Borrower's Assurances",
       "risk": "medium",
       "variants": {
-        "balanced": "The Borrower confirms that the information it has given about itself is true, and that it shall tell the Lender promptly if its address or contact details change, or if it anticipates difficulty paying an instalment when due."
+        "balanced": "The Borrower confirms that the information it has given about itself is true, and that it shall notify the Lender promptly if its address or contact details change, or if it anticipates difficulty paying an instalment when due."
       }
     },
     {
@@ -292,11 +300,27 @@
       }
     },
     {
+      "id": "authority",
+      "title": "Representations and Authority",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) Each Party represents and warrants to the other that it has the full legal capacity, power and authority to enter into and perform this Agreement.\n(b) Its signing and performance of this Agreement does not breach any law, order or agreement that binds it.\n(c) This Agreement constitutes its legal, valid and binding obligation, enforceable in accordance with its terms."
+      }
+    },
+    {
+      "id": "statutory",
+      "title": "Statutory References and Compliance",
+      "risk": "medium",
+      "variants": {
+        "balanced": "(a) This Agreement is made under, and shall be construed in accordance with, the Indian Contract Act, 1872, and the other enactments referred to in this clause, to the extent they apply. A reference to an enactment includes that enactment as amended or re-enacted and the rules, regulations and notifications made under it from time to time.\n(b) Where a mandatory provision of law conflicts with a term of this Agreement, the mandatory provision shall prevail to that extent, and the remaining terms of this Agreement shall continue in force.\n(c) Any late charge payable under this Agreement is intended as reasonable compensation for the loss caused by delay, as contemplated by Section 74 of the Indian Contract Act, 1872.\n(d) The Borrower may from time to time acknowledge the debt in writing, and any such acknowledgement shall have the effect stated in Section 18 of the Limitation Act, 1963. Nothing in this Agreement otherwise extends the period of limitation.\n(e) The Lender represents that it is not engaged in the business of lending money, and that the loan is made occasionally and not as a business, so that no licence under any State money-lending law is required.\n(f) The giving, receiving and repayment of the loan, and the tax on any interest, shall be in accordance with the income-tax law for the time being in force, including any limit on loans made or repaid in cash."
+      }
+    },
+    {
       "id": "law",
       "title": "Governing Law and Dispute Resolution",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is governed by the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
+        "balanced": "(a) This Agreement shall be governed by, and construed in accordance with, the laws of India.\n(b) If a dispute arises, the Parties shall first seek to resolve it through good-faith discussion after written notice. Either Party may pursue any remedy available under applicable law if the dispute is not resolved.\n(c) If it is not settled, the courts at {{jurisdiction_city}} have jurisdiction."
       }
     },
     {
@@ -328,7 +352,7 @@
       "title": "General",
       "risk": "low",
       "variants": {
-        "balanced": "(a) This Agreement is the entire agreement between the Parties about the Loan and replaces earlier discussions.\n(b) It can be changed only in writing signed by both Parties.\n(c) If any part is found unenforceable, the rest continues in force.\n(d) A failure to enforce a right is not a waiver of it.\n(e) It may be signed in counterparts, including electronically."
+        "balanced": "(a) This Agreement constitutes the entire agreement between the Parties with respect to the Loan and supersedes all prior discussions, offers, understandings and agreements.\n(b) It may be amended only by a written instrument signed by both Parties.\n(c) If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall continue in full force and effect.\n(d) No failure or delay in exercising any right under this Agreement shall operate as a waiver of that right.\n(e) This Agreement may be executed in counterparts, including by electronic means, each of which shall be deemed an original and all of which together constitute one and the same instrument."
       }
     },
     {
@@ -336,8 +360,9 @@
       "title": "Stamp Duty",
       "risk": "low",
       "variants": {
-        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party will arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
+        "balanced": "The Parties should verify the stamp duty and execution requirements that apply to this Agreement based on the place of signing. Before signing, they should record which Party shall arrange and pay any required duty or fee. This template does not determine those requirements or allocate those costs."
       }
     }
-  ]
+  ],
+  "legalised": true
 }

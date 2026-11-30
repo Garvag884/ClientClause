@@ -557,6 +557,18 @@ input.flash { animation:flash 1.4s }
 
 .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px }
 .row .btn { flex:1 1 auto; justify-content:center }
+.final-check { display:flex; align-items:flex-start; gap:10px; margin:12px 0; color:var(--text-secondary); font-size:13px; line-height:1.5; text-transform:none; letter-spacing:0; font-weight:400 }
+.final-check input { flex:0 0 17px; width:17px; height:17px; margin:1px 0 0; accent-color:var(--brand) }
+.btn:disabled { opacity:.5; cursor:not-allowed; box-shadow:none; transform:none }
+.diff-section { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; margin-top:12px }
+.diff-section h4 { margin:0 0 10px; font:700 14px/1.4 var(--ui) }
+.diff-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.diff-pane { min-width:0; padding:12px; border-radius:var(--radius-sm); background:var(--surface-muted,#f5f6f4) }
+.diff-pane b { display:block; margin-bottom:6px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted) }
+.diff-pane p { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:12.5px; line-height:1.6 }
+.diff-pane del { background:#ffe5e3; color:#812e2b; text-decoration-color:#a53b35 }
+.diff-pane ins { background:#dff3e8; color:#17593c; text-decoration:none }
+@media(max-width:560px){.diff-pair{grid-template-columns:1fr}}
 
 /* Status */
 .status { display:flex; align-items:center; gap:8px; font:600 14px var(--ui); margin-bottom:10px }
@@ -961,7 +973,7 @@ footer{background:#122e29;color:#fff}footer .container{padding-top:44px;padding-
                 <label class="filebtn" style="margin:0;cursor:pointer;font:600 13px var(--ui);color:var(--text-muted);display:flex;align-items:center;gap:6px">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           Choose a file
-          <input id="reviewfile" type="file" accept=".pdf,.txt,.png,.jpg,.jpeg,.webp,.tif,.tiff,application/pdf,text/plain,image/*" style="position:absolute;opacity:0;width:0;height:0">
+          <input id="reviewfile" type="file" accept=".pdf,.txt,.png,.jpg,.jpeg,.webp,.tif,.tiff,application/pdf,text/plain,image/png,image/jpeg,image/webp,image/tiff" aria-describedby="reviewUploadLimits" style="position:absolute;opacity:0;width:0;height:0">
         </label>
                 <span class="filename" id="reviewfilebox" hidden><span id="reviewfilename"></span><button type="button" class="link-btn" id="reviewfileclear">Remove</button></span>
                 <button type="button" class="btn btn-primary btn-md" id="reviewgo" onclick="reviewExisting()">Review contract</button>
@@ -972,7 +984,7 @@ footer{background:#122e29;color:#fff}footer .container{padding-top:44px;padding-
             <button type="button" class="chip" onclick="useReviewSample()">Try a sample contract</button>
           </div>
           <p class="hero-note">The example uses made-up details. Replace them before using a contract.</p>
-          <p class="hero-note">PDF, TXT or image files. Scanned pages are read with OCR, so verify extracted text against the original.</p>
+          <p class="hero-note" id="reviewUploadLimits">Accepted: PDF (up to 30 pages), TXT, PNG, JPG/JPEG, WEBP, or TIFF. Maximum file size: 12 MB. OCR supports up to 20 scanned PDF pages per file. Verify extracted text against the original.</p>
           <div class="msg-error" id="reviewmsg" role="alert"></div>
           <div id="reviewout" class="reviewout" aria-live="polite"></div>
         </div>
@@ -1326,7 +1338,7 @@ footer{background:#122e29;color:#fff}footer .container{padding-top:44px;padding-
     <section id="privacy-policy" data-site-info hidden>
       <h3>Privacy Policy</h3>
       <p><b>Information you provide.</b> You can use ClientClause without an account. Text and files submitted for drafting, extraction, review, or rewriting are sent to this app's server and may be sent to the AI provider configured for the service. The AI provider handles that data under its own terms and privacy policy.</p>
-      <p><b>Browser storage.</b> The app keeps draft recovery data and saved review text/results in your browser. Review recovery expires after seven days. Saved draft versions are kept on this device in browser storage until removed; the app keeps up to 20 versions. Use <b>Clear saved data</b> to remove recovery data from this browser.</p>
+      <p><b>Browser storage.</b> The app keeps draft recovery data and saved review text/results in your browser. Review recovery expires after seven days. Saved draft versions are kept on this device in browser storage until removed; the app keeps up to 20 versions. Use <b>Clear saved data</b> to remove ClientClause recovery data, saved draft versions, and the saved checklist choice from this browser.</p>
       <p><b>Server storage.</b> ClientClause has no account system or server-side draft database. The service uses temporary in-memory request data for operation and rate limiting. Hosting and AI providers may process technical request data under their own policies.</p>
       <p><b>Third-party services.</b> The page loads fonts from Google Fonts and sends AI requests to the provider configured for this deployment. Avoid entering confidential or sensitive information in the public demo.</p>
       <p><b>Your choices.</b> You can avoid submitting information, clear browser-saved data using the app's control, or use the source code to run a separately configured instance. This notice describes the current prototype and may change as the app changes.</p>
@@ -1346,7 +1358,7 @@ footer{background:#122e29;color:#fff}footer .container{padding-top:44px;padding-
       <h3>Cookies and local storage</h3>
       <p>ClientClause does not intentionally set advertising or analytics cookies. It uses browser local storage to recover unfinished drafts and reviews and to save draft versions and your selected state for the local-requirements checklist.</p>
       <p>Review recovery data expires after seven days. Draft versions remain on this device until removed, with up to 20 versions kept. The page also loads fonts from Google Fonts, which may receive standard connection information from your browser.</p>
-      <p>Use <b>Clear saved data</b> in the app to remove locally saved recovery data. You can also clear site data in your browser settings; doing so may remove saved work.</p>
+      <p>Use <b>Clear saved data</b> in the app to remove locally saved recovery data, saved draft versions, and the saved checklist choice. You can also clear site data in your browser settings; doing so may remove saved work.</p>
     </section>
   </div>
 </dialog>
@@ -1495,20 +1507,70 @@ function versionSnapshot(label){
   try{localStorage.setItem(CC_VERSION_KEY,JSON.stringify(all.slice(0,20)))}catch(e){const m=$("workmsg");if(m)m.textContent="Browser storage is full; this version could not be saved."}
 }
 function saveDraftVersion(){versionSnapshot("Manual save");render();const m=$("workmsg");if(m)m.textContent="Version saved on this device."}
-function compareDraftVersion(){
+function highlightedDiff(before,after,side){
+  const a=Array.from(String(before||"")),b=Array.from(String(after||""));let start=0;
+  while(start<a.length&&start<b.length&&a[start]===b[start])start++;
+  let endA=a.length,endB=b.length;
+  while(endA>start&&endB>start&&a[endA-1]===b[endB-1]){endA--;endB--;}
+  const unchanged=esc(a.slice(0,start).join(""));
+  const tail=esc(a.slice(endA).join(""));
+  const changed=side==="before"?a.slice(start,endA).join(""):b.slice(start,endB).join("");
+  const mark=side==="before"?"del":"ins";
+  return unchanged+(changed?`<${mark}>${esc(changed)}</${mark}>`:"")+tail;
+}
+function signatureText(d){
+  const s=d.signature||{};
+  return [s.closing||"",...(s.parties||[]).map(p=>`${p.role||"Party"}: ${p.name||"[name]"}\nDate: ${s.date||"[date]"}\nPlace: ${s.place||"[place]"}`),
+    ...(s.witnesses?Array.from({length:s.witnesses},(_,i)=>`Witness ${i+1}: [name and signature]`):[])].filter(Boolean).join("\n\n");
+}
+async function compareDraftVersion(){
   const versions=getVersions(),id=$("versionSelect")?.value,v=versions.find(x=>x.id===id);if(!v)return;
   const now={...S.fields};S.field_defs.forEach(f=>{const el=$("f_"+f.key);if(el)now[f.key]=el.value.trim()});
-  const changed=S.field_defs.filter(f=>String(v.fields[f.key]??"")!==String(now[f.key]??""));
-  const prefs=Object.keys({...v.variants,...(S.variants||{})}).filter(k=>((v.variants||{})[k]||"balanced")!==((S.variants||{})[k]||"balanced"));
-  const customChanged=JSON.stringify(v.custom||{})!==JSON.stringify(S.custom||{});
-  const box=$("versionCompare");box.innerHTML=changed.length||prefs.length||customChanged?`<b>Changed since this version</b><ul>${changed.map(f=>`<li><b>${esc(f.label)}:</b> “${esc(v.fields[f.key]||"(blank)")}” → “${esc(now[f.key]||"(blank)")}”</li>`).join("")}${prefs.map(k=>`<li>Wording preference changed for ${esc(S.clauses.find(c=>c.id===k)?.title||k)}.</li>`).join("")}${customChanged?"<li>Custom clause edits changed.</li>":""}</ul>`:`No changes since this version.`;
+  const box=$("versionCompare");box.setAttribute("aria-live","polite");box.textContent="Building both versions to compare the contract wording…";
+  try{
+    const oldInput={type_id:v.type_id,fields:v.fields||{},variants:v.variants||{},custom:v.custom||{},use_defaults:false};
+    const currentInput={type_id:S.type_id,fields:now,variants:S.variants||{},custom:S.custom||{},use_defaults:false};
+    const [oldDraft,currentDraft]=await Promise.all([post("/api/build",oldInput),post("/api/build",currentInput)]);
+    const sections=[{title:"Opening and recitals",before:(oldDraft.preamble||[]).join("\n\n"),after:(currentDraft.preamble||[]).join("\n\n")}];
+    const oldClauses=new Map((oldDraft.clauses||[]).map(c=>[c.id,c])),newClauses=new Map((currentDraft.clauses||[]).map(c=>[c.id,c]));
+    const ids=[...new Set([...(currentDraft.clauses||[]).map(c=>c.id),...(oldDraft.clauses||[]).map(c=>c.id)])];
+    ids.forEach(cid=>{
+      const before=oldClauses.get(cid),after=newClauses.get(cid);
+      sections.push({title:after?.title||before?.title||"Clause",before:before?.text||"",after:after?.text||""});
+    });
+    sections.push({title:"Signature block",before:signatureText(oldDraft),after:signatureText(currentDraft)});
+    const changed=sections.filter(s=>s.before!==s.after);
+    const fieldChanges=S.field_defs.filter(f=>String(v.fields?.[f.key]??"")!==String(now[f.key]??""));
+    if(!changed.length){box.innerHTML="<p>No contract wording changed since this version.</p>";return;}
+    box.innerHTML=`<p class="sub">Red highlights show wording in the saved version; green highlights show the current draft. Review every change before sharing or signing.</p>${fieldChanges.length?`<p><b>Changed details:</b> ${fieldChanges.map(f=>esc(f.label)).join(", ")}</p>`:""}${changed.map(s=>`<section class="diff-section"><h4>${esc(s.title)}</h4><div class="diff-pair"><div class="diff-pane"><b>Saved version</b><p>${s.before?highlightedDiff(s.before,s.after,"before"):"<i>Clause not present</i>"}</p></div><div class="diff-pane"><b>Current draft</b><p>${s.after?highlightedDiff(s.before,s.after,"after"):"<i>Clause removed</i>"}</p></div></div></section>`).join("")}`;
+  }catch(e){box.textContent=`Could not compare these versions: ${e.message}`;}
 }
 async function restoreDraftVersion(){
   const versions=getVersions(),v=versions.find(x=>x.id===$("versionSelect")?.value);if(!v)return;
   try{const d=await post("/api/build",{type_id:v.type_id,fields:v.fields,variants:v.variants,custom:v.custom,use_defaults:false});S={...d,variants:v.variants||{},custom:v.custom||{}};render();$("workmsg").textContent="Saved version restored. Save it as a new version after editing."}
   catch(e){const m=$("workmsg");if(m)m.textContent=e.message}
 }
+function deleteDraftVersion(){
+  const id=$("versionSelect")?.value;if(!id)return;
+  if(!confirm("Delete this saved draft version from this browser?"))return;
+  try{
+    const all=JSON.parse(localStorage.getItem(CC_VERSION_KEY)||"[]");
+    localStorage.setItem(CC_VERSION_KEY,JSON.stringify(all.filter(v=>v&&v.id!==id)));
+    render();const m=$("workmsg");if(m)m.textContent="Saved version deleted from this browser.";
+  }catch(e){const m=$("workmsg");if(m)m.textContent="Could not delete the saved version. Check your browser storage settings."}
+}
+function updateExportReadiness(){
+  const checks=[...document.querySelectorAll(".finalReviewCheck")],done=checks.filter(x=>x.checked).length,ready=checks.length>0&&done===checks.length;
+  ["exportPdf","exportDocx"].forEach(id=>{const b=$(id);if(b)b.disabled=!ready;});
+  const status=$("finalReviewStatus");if(status)status.textContent=ready?"Checklist complete. PDF and Word export are ready.":`Review ${checks.length-done} remaining item${checks.length-done===1?"":"s"} to enable export.`;
+  return ready;
+}
+function invalidateFinalReview(){
+  document.querySelectorAll(".finalReviewCheck").forEach(x=>x.checked=false);
+  updateExportReadiness();
+}
 async function downloadContract(format){
+  if(!updateExportReadiness()){$("finalReviewStatus")?.scrollIntoView({behavior:smooth(),block:"center"});return;}
   const fields={...S.fields};S.field_defs.forEach(f=>{const el=$("f_"+f.key);if(el)fields[f.key]=el.value.trim()});
   try{const r=await fetch((window.API_BASE||"")+`/api/${format}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type_id:S.type_id,fields,variants:S.variants||{},custom:S.custom||{},use_defaults:false})});if(!r.ok){let d={};try{d=await r.json()}catch(e){}throw new Error(d.detail||"Could not create the file.")};const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(S.type_name||"contract").toLowerCase().replace(/[^a-z0-9]+/g,"-")+ (format==="docx"?".docx":".pdf");a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){const m=$("workmsg");if(m)m.textContent=e.message}
 }
@@ -1717,11 +1779,12 @@ function showDraftIntake(text,data){
 }
 function cancelDraftIntake(){pendingDraftText="";pendingIntake=null;$("msg").textContent="";$("go").disabled=false;$("go").textContent="Draft contract"}
 async function continueDraft(){
-  if(!pendingIntake)return;const fields={...pendingIntake.fields};$("go").disabled=true;$("go").textContent="Drafting…";
+  if(!pendingIntake)return;const btn=$("go"),originalLabel=btn.innerHTML,fields={...pendingIntake.fields};btn.disabled=true;btn.textContent="Drafting…";
   arr(pendingIntake.missing).forEach(f=>{const el=$("intake_"+f.key);if(el&&el.value.trim())fields[f.key]=el.value.trim()});
   const text=pendingDraftText,type_id=pendingIntake.type_id;pendingIntake=null;pendingDraftText="";
   try{S=await post("/api/draft",{text,fields,type_id,use_defaults:false});S.variants={};render();document.body.classList.add("has-draft");$("work").scrollIntoView({behavior:smooth()})}
-  catch(e){$("msg").textContent=e.message;$("go").disabled=false;$("go").textContent="Draft contract"}
+  catch(e){$("msg").textContent=e.message}
+  finally{btn.disabled=false;btn.innerHTML=originalLabel}
 }
 async function draft(){
   if($("go").disabled) return;
@@ -1747,6 +1810,7 @@ async function reviewExisting(updatedText=null){
   const isUpdate=typeof updatedText==="string";
   const text=isUpdate?updatedText.trim():$("reviewtext").value.trim();
   const file=isUpdate?null:$("reviewfile").files[0];
+  if(file){const issue=reviewFileIssue(file);if(issue){showUploadIssue(issue);return;}}
   if(!text&&!file){$("reviewmsg").textContent="Paste contract text or choose a file first.";return;}
   const btn=$("reviewgo");btn.disabled=true;btn.textContent="Reviewing…";
   const previousOutput=$("reviewout").innerHTML;
@@ -1895,7 +1959,16 @@ function syncFile(){
   const f=$("reviewfile").files[0];
   $("reviewfilebox").hidden=!f;
   $("reviewfilename").textContent=f?f.name:"";
+  const issue=f?reviewFileIssue(f):"";
+  if(issue)showUploadIssue(issue);
+  else if($("reviewmsg").dataset.fileValidation){$("reviewmsg").textContent="";delete $("reviewmsg").dataset.fileValidation;}
 }
+function reviewFileIssue(file){
+  if(file.size>12_000_000)return "This file is over the 12 MB limit. Choose a smaller file or paste the contract text.";
+  if(!/\.(pdf|txt|png|jpe?g|webp|tiff?)$/i.test(file.name))return "Unsupported file type. Choose a PDF, TXT, PNG, JPG/JPEG, WEBP, or TIFF file.";
+  return "";
+}
+function showUploadIssue(message){const el=$("reviewmsg");el.textContent=message;el.dataset.fileValidation="true";}
 $("reviewfile").addEventListener("change",syncFile);
 $("reviewfileclear").addEventListener("click",()=>{$("reviewfile").value="";syncFile();});
 
@@ -1968,8 +2041,16 @@ function render(){
   const defaults=s.report.filter(r=>r.message.startsWith("Standard defaults were filled in for:"));
   if(defaults.length)h+=`<div class="issue"><b>Still to decide</b><p>${esc(defaults.map(r=>r.message.replace(/^Standard defaults were filled in for: /,"").replace(/\. Review them before signing\.?$/,"")).join("; "))}</p><small>These are template defaults, not terms you confirmed. Review and change them in the fields above.</small></div>`;
   const versions=getVersions();
-  h+=`<div class="row"><button class="btn btn-primary btn-md" onclick="rebuild()">Update contract</button><button class="btn btn-outline btn-md" onclick="downloadContract('pdf')">Download PDF</button><button class="btn btn-outline btn-md" onclick="downloadContract('docx')">Download Word</button></div><div class="msg-error" id="workmsg" role="alert" style="text-align:left"></div></div>`;
-  h+=`<div class="panel"><h3>Draft versions</h3><p class="sub">Versions stay in this browser on this device.</p><button type="button" class="btn btn-outline btn-md" onclick="saveDraftVersion()">Save version</button>${versions.length?`<label for="versionSelect">Saved versions</label><select id="versionSelect">${versions.map(v=>`<option value="${esc(v.id)}">${esc(v.label)} · ${new Date(v.at).toLocaleString()}</option>`).join("")}</select><div class="row"><button class="btn btn-outline btn-md" onclick="compareDraftVersion()">Compare with current</button><button class="btn btn-outline btn-md" onclick="restoreDraftVersion()">Restore</button></div><div id="versionCompare" class="sub"></div>`:`<p class="sub">No saved versions yet.</p>`}</div>`;
+  const finalChecks=[
+    "Party names and roles are correct, including the legal names of people or businesses.",
+    "Dates, deadlines, renewal periods, and notice periods match what the parties agreed.",
+    "Fees, payment timing, taxes, deposits, and any late-payment terms are correct.",
+    "Any referenced schedules, specifications, statements of work, or other attachments are included and identified; mark this checked if none apply.",
+    "The correct people will sign, and signature blocks, dates, places, and any witness details are complete."
+  ];
+  h+=`<div class="panel"><h3>Final check before export</h3><p class="sub">Review the generated text and check each item. These confirmations do not validate legal effect.</p>${finalChecks.map((text,i)=>`<label class="final-check"><input class="finalReviewCheck" type="checkbox" onchange="updateExportReadiness()"><span>${esc(text)}</span></label>`).join("")}<small id="finalReviewStatus" role="status" aria-live="polite"></small></div>`;
+  h+=`<div class="row"><button class="btn btn-primary btn-md" onclick="rebuild()">Update contract</button><button class="btn btn-outline btn-md" id="exportPdf" onclick="downloadContract('pdf')" disabled>Download PDF</button><button class="btn btn-outline btn-md" id="exportDocx" onclick="downloadContract('docx')" disabled>Download Word</button></div><div class="msg-error" id="workmsg" role="alert" style="text-align:left"></div></div>`;
+  h+=`<div class="panel"><h3>Draft versions</h3><p class="sub">Versions stay in this browser on this device.</p><button type="button" class="btn btn-outline btn-md" onclick="saveDraftVersion()">Save version</button>${versions.length?`<label for="versionSelect">Saved versions</label><select id="versionSelect">${versions.map(v=>`<option value="${esc(v.id)}">${esc(v.label)} · ${new Date(v.at).toLocaleString()}</option>`).join("")}</select><div class="row"><button class="btn btn-outline btn-md" onclick="compareDraftVersion()">Compare with current</button><button class="btn btn-outline btn-md" onclick="restoreDraftVersion()">Restore</button><button class="btn btn-outline btn-md" onclick="deleteDraftVersion()">Delete version</button></div><div id="versionCompare" class="sub"></div>`:`<p class="sub">No saved versions yet.</p>`}</div>`;
   h+=`<div class="panel"><h3>Local requirements checklist</h3><div id="stateChecklist"></div></div>`;
   h+=`<div class="panel"><h3>Improve the wording</h3><p class="sub">Create a clearer, more consistent version while keeping the stated deal terms. Review every change before using it.</p><button type="button" class="btn btn-outline btn-md" onclick="polishCurrentDraft()">Polish draft language</button><div id="polishout"></div></div>`;
   h+=`<div class="panel"><div class="status"><span class="dot ${head[1]}"></span>${head[0]}</div><ul class="items">${[...errs,...warns,...s.report.filter(r=>r.level==="ok")].map(item).join("")}</ul></div></aside>`;
@@ -1986,6 +2067,8 @@ function render(){
 
   $("work").innerHTML=h;
   $("work").hidden=false;
+  s.field_defs.forEach(f=>$("f_"+f.key)?.addEventListener("input",invalidateFinalReview));
+  updateExportReadiness();
   renderStateChecklist();
 }
 </script>

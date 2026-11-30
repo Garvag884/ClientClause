@@ -15,8 +15,17 @@
     put("t_reviewtext", { text: String(record.text) });
   };
   function wipe() {
-    try { Object.keys(store()).filter(function (k) { return k.indexOf(P) === 0; })
-      .forEach(function (k) { store().removeItem(k); }); } catch (e) {}
+    var s = store();
+    if (!s) return false;
+    try {
+      for (var i = s.length - 1; i >= 0; i--) {
+        var k = s.key(i);
+        if (k && k.indexOf(P) === 0) s.removeItem(k);
+      }
+      ["clientclause.draftVersions.v1", "clientclause.legalState"]
+        .forEach(function (k) { s.removeItem(k); });
+      return true;
+    } catch (e) { return false; }
   }
   function debounce(f, ms) { var t; return function () { clearTimeout(t); t = setTimeout(f, ms); }; }
   function esc(s) {
@@ -33,6 +42,7 @@
     "#ccresume small{opacity:.8}" +
     "#ccbar{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;gap:6px;flex-wrap:wrap}" +
     "#ccbar button{box-shadow:0 2px 8px rgba(0,0,0,.15)}" +
+    "#ccstatus{align-self:center;max-width:240px;color:#17233b;font:12px/1.4 system-ui,sans-serif}" +
     ".ccretry{margin-left:8px}" +
     "@media print{#ccresume,#ccbar{display:none!important}}";
   document.head.appendChild(css);
@@ -117,7 +127,7 @@
   var tools = document.createElement("div");
   tools.id = "ccbar";
   tools.innerHTML = "<button id='ccsave' style='display:none'>Save draft file</button><button id='ccopen'>Open draft file</button>" +
-    "<button id='ccwipe'>Clear saved data</button><input type='file' id='ccfile' accept='.json,application/json' hidden>";
+    "<button id='ccwipe'>Clear saved data</button><span id='ccstatus' role='status' aria-live='polite'></span><input type='file' id='ccfile' accept='.json,application/json' hidden>";
   document.body.appendChild(tools);
   $("ccsave").onclick = function () {
     var s = snap(); if (!s) return;
@@ -144,7 +154,11 @@
     rd.readAsText(f);
   };
   $("ccwipe").onclick = function () {
-    if (confirm("Delete saved drafts, review results, and text from this browser?")) { wipe(); var b = $("ccresume"); if (b) b.remove(); }
+    if (confirm("Delete saved drafts, draft versions, review results, text, and checklist choice from this browser?")) {
+      var cleared = wipe();
+      var b = $("ccresume"); if (b) b.remove();
+      $("ccstatus").textContent = cleared ? "ClientClause data cleared from this browser." : "Browser storage could not be cleared. Check your browser settings.";
+    }
   };
   toggleBar();
 

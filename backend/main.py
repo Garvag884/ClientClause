@@ -729,6 +729,8 @@ async def review_upload(request: Request, file: UploadFile = File(...)):
             from pypdf import PdfReader
             import io
             reader = PdfReader(io.BytesIO(data))
+            if reader.is_encrypted:
+                raise HTTPException(400, "This PDF is password-protected. Remove the password, then upload it again or paste the contract text.")
             if len(reader.pages) > 30:
                 raise HTTPException(400, "Please upload a PDF with 30 pages or fewer.")
             page_text = [(page.extract_text() or "").strip() for page in reader.pages]
@@ -759,10 +761,24 @@ async def review_upload(request: Request, file: UploadFile = File(...)):
             raise HTTPException(400, "Upload a PDF, TXT, or image (PNG, JPG, WEBP, or TIFF) file.")
     except HTTPException:
         raise
+    except UnicodeDecodeError:
+        raise HTTPException(400, "This TXT file isn't UTF-8 encoded. Save it as UTF-8 or paste the contract text.")
     except Exception as e:
         if "ocr" in str(e).lower() or "executable" in str(e).lower():
             raise HTTPException(503, "OCR is not installed on this server. Paste the extracted text or contact the site administrator.")
-        raise HTTPException(400, "Could not read this file. Try a text-based PDF or paste the contract.")
+        if name.endswith((".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff")) or (file.content_type or "").startswith("image/"):
+            raise HTTPException(400, "This image couldn't be read. Use a clear PNG, JPG/JPEG, WEBP, or TIFF image, or paste the contract text.")
+        if name.endswith(".pdf") or file.content_type == "application/pdf":
+            if "password" in str(e).lower() or "decrypt" in str(e).lower():
+                raise HTTPException(400, "This PDF is password-protected. Remove the password, then upload it again or paste the contract text.")
+            raise HTTPException(400, "This PDF couldn't be read. It may be damaged or use an unsupported format; try re-saving it or paste the contract text.")
+        raise HTTPException(400, "Could not read this TXT file. Save it as UTF-8 or paste the contract text.")
+    if not text.strip():
+        if name.endswith(".pdf") or file.content_type == "application/pdf":
+            raise HTTPException(422, "No text could be extracted from this PDF. If it is scanned, try a clearer scan with no more than 20 scanned pages, or paste the text.")
+        if name.endswith((".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff")) or (file.content_type or "").startswith("image/"):
+            raise HTTPException(422, "No readable text was found in this image. Use a clear, straight-on image or paste the contract text.")
+        raise HTTPException(422, "This TXT file is empty. Choose a file with contract text or paste the text.")
     if confidence and sum(confidence) / len(confidence) < 45:
         warning += " OCR confidence is low; the review may miss or misread important wording. Try a clearer, straight-on image or paste corrected text."
     try:
